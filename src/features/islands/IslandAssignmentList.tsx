@@ -2,14 +2,15 @@ import { useMemo } from 'react'
 
 import { CHAIN_BY_ID_WITH_OVERRIDES } from '../../data/supplyChains/plannerChains'
 import type { Island } from '../../domain/model'
-import { usePlannerFacade } from '../../state'
+import { usePlannerActions, usePlannerSession } from '../../state'
 import { getAssignmentPrimaryOutputGood } from '../supplyChains/supplyChainSelection'
 import { GoodsIcon } from '../supplyChains/GoodsIcon'
 
 const CHAIN_BY_ID = CHAIN_BY_ID_WITH_OVERRIDES
 
 export function IslandAssignmentList({ island }: { island: Island }) {
-  const { session, removeAssignment } = usePlannerFacade()
+  const session = usePlannerSession()
+  const { removeAssignment } = usePlannerActions()
 
   const assignments = useMemo(
     () => session.assignments.filter((assignment) => assignment.islandId === island.id),

@@ -1,12 +1,13 @@
 import { useMemo } from "react";
 
-import { usePlannerFacade } from "../../state";
+import { usePlannerSession, usePlannerUi } from "../../state";
 
 import { IslandEditor } from "./IslandEditor";
 import { IslandList } from "./IslandList";
 
 export function IslandsTab() {
-  const { session, editingIslandId } = usePlannerFacade();
+  const session = usePlannerSession();
+  const { editingIslandId } = usePlannerUi();
 
   const editingIsland = useMemo(() => {
     if (!editingIslandId) {

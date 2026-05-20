@@ -125,8 +125,124 @@ describe("IslandEditor", () => {
     expect(screen.getByText("Grain")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Remove island" }));
-    expect(confirm).toHaveBeenCalled();
+    expect(confirm).toHaveBeenCalledWith(
+      "Are you sure you want to delete this island (Rome)? Assignments and routes using it will be removed too.",
+    );
     expect(removeIsland).toHaveBeenCalledWith("lat-1");
     confirm.mockRestore();
+  });
+
+  it("does not remove the island when deletion confirmation is cancelled", () => {
+    const removeIsland = vi.fn();
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+    const island = { id: "lat-1", name: "Rome", region: "Latium" as const, x: 40, y: 40, fertilities: [], ownerId: null };
+    render(
+      <PlannerContext.Provider
+        value={{
+          state: {
+            ...initialPlannerState,
+            session: {
+              ...initialPlannerState.session,
+              islands: [island],
+            },
+          },
+          actions: {
+            setMapImage: vi.fn(),
+            setMapLocked: vi.fn(),
+            setHoveredRoute: vi.fn(),
+            setMapViewRegion: vi.fn(),
+            setSelectedIsland: vi.fn(),
+            selectIslandToggleEditor: vi.fn(),
+            setRegionFilter: vi.fn(),
+            setTierFilter: vi.fn(),
+            addIsland: vi.fn(),
+            addPlayer: vi.fn(),
+            updatePlayer: vi.fn(),
+            removePlayer: vi.fn(),
+            removeIsland,
+            updateIsland: vi.fn(),
+            moveIsland: vi.fn(),
+            createAssignment: vi.fn(),
+            removeAssignment: vi.fn(),
+            createRoute: vi.fn(),
+            updateRoute: vi.fn(),
+            removeRoute: vi.fn(),
+            replaceSession: vi.fn(),
+            clearRouteError: vi.fn(),
+          },
+        }}
+      >
+        <IslandEditor island={island} />
+      </PlannerContext.Provider>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Remove island" }));
+
+    expect(confirm).toHaveBeenCalledWith(
+      "Are you sure you want to delete this island (Rome)? Assignments and routes using it will be removed too.",
+    );
+    expect(removeIsland).not.toHaveBeenCalled();
+    confirm.mockRestore();
+  });
+
+  it("opens production chains in a tier-grouped dropdown", () => {
+    const createAssignment = vi.fn();
+    const island = { id: "lat-1", name: "Rome", region: "Latium" as const, x: 40, y: 40, fertilities: [], ownerId: null };
+    render(
+      <PlannerContext.Provider
+        value={{
+          state: {
+            ...initialPlannerState,
+            session: {
+              ...initialPlannerState.session,
+              islands: [island],
+            },
+            ui: {
+              ...initialPlannerState.ui,
+              selectedIslandId: island.id,
+            },
+          },
+          actions: {
+            setMapImage: vi.fn(),
+            setMapLocked: vi.fn(),
+            setHoveredRoute: vi.fn(),
+            setMapViewRegion: vi.fn(),
+            setSelectedIsland: vi.fn(),
+            selectIslandToggleEditor: vi.fn(),
+            setRegionFilter: vi.fn(),
+            setTierFilter: vi.fn(),
+            addIsland: vi.fn(),
+            addPlayer: vi.fn(),
+            updatePlayer: vi.fn(),
+            removePlayer: vi.fn(),
+            removeIsland: vi.fn(),
+            updateIsland: vi.fn(),
+            moveIsland: vi.fn(),
+            createAssignment,
+            removeAssignment: vi.fn(),
+            createRoute: vi.fn(),
+            updateRoute: vi.fn(),
+            removeRoute: vi.fn(),
+            replaceSession: vi.fn(),
+            clearRouteError: vi.fn(),
+          },
+        }}
+      >
+        <IslandEditor island={island} />
+      </PlannerContext.Provider>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "+ Add production" }));
+
+    const listbox = screen.getByRole("listbox", { name: "Production chains" });
+    expect(within(listbox).getByText("Liberti")).toBeInTheDocument();
+
+    fireEvent.click(within(listbox).getByRole("option", { name: /Pileus/ }));
+    expect(createAssignment).toHaveBeenCalledWith(
+      "lat-1",
+      "latium-pileus",
+      "full",
+      expect.arrayContaining(["latium-pileus-sheep-farm", "latium-pileus-pileus-felter"]),
+    );
   });
 });

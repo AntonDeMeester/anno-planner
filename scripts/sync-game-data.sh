@@ -8,7 +8,7 @@
 #
 # Steps:
 #   1. scripts/download-icons.sh  → public/game-assets/{goods,icons,regions,tiers}
-#   2. scripts/extract-chains.mjs → src/data/supplyChains/chains.ts, src/data/game/gameData.json
+#   2. scripts/extract-chains.mjs → src/data/supplyChains/chains.json, src/data/game/gameData.json
 #
 # Do NOT invoke from CI, Docker builds, deploy hooks, or app startup.
 
@@ -32,7 +32,7 @@ echo "==> Sync game assets (icons, goods, regions, tiers)"
 bash "${ROOT}/scripts/download-icons.sh"
 
 echo ""
-echo "==> Regenerate chains.ts + game/gameData.json from calculator params"
+echo "==> Regenerate chains.json + game/gameData.json from calculator params"
 node "${ROOT}/scripts/extract-chains.mjs"
 
 echo ""

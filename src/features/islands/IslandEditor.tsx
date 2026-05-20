@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import type { Island } from "../../domain/model";
-import { usePlannerFacade } from "../../state";
+import { usePlannerActions, usePlannerSession } from "../../state";
 import { SelectPopover, type SelectPopoverOption } from "../../ui/SelectPopover";
 import { SupplyChainPanel } from "../supplyChains/SupplyChainPanel";
 import { summarizeRoute } from "../tradeRoutes/routeSummary";
@@ -14,8 +14,8 @@ type IslandEditorProps = {
 };
 
 export function IslandEditor({ island }: IslandEditorProps) {
-  const { session, updateIsland, removeIsland, selectIslandToggleEditor } = usePlannerFacade();
-  const [showProduction, setShowProduction] = useState(false);
+  const session = usePlannerSession();
+  const { updateIsland, removeIsland, selectIslandToggleEditor } = usePlannerActions();
   const touchingRouteSummaries = useMemo(
     () =>
       session.routes
@@ -113,32 +113,13 @@ export function IslandEditor({ island }: IslandEditorProps) {
           )}
         </section>
 
-        {showProduction ? (
-          <div className="island-editor__production">
-            <div className="island-editor__production-toolbar">
-              <span className="island-editor__production-toolbar-label">Add production</span>
-              <button
-                type="button"
-                className="island-editor__production-close"
-                onClick={() => setShowProduction(false)}
-                aria-label="Close production chain list"
-              >
-                Close
-              </button>
-            </div>
-            <SupplyChainPanel />
-          </div>
-        ) : (
-          <button type="button" className="island-editor__add-production" onClick={() => setShowProduction(true)}>
-            + Add production
-          </button>
-        )}
+        <SupplyChainPanel />
 
         <button
           type="button"
           className="island-editor__remove-island"
           onClick={() => {
-            if (window.confirm(`Remove ${island.name}? Assignments and routes using it will be removed too.`)) {
+            if (window.confirm(`Are you sure you want to delete this island (${island.name})? Assignments and routes using it will be removed too.`)) {
               removeIsland(island.id);
             }
           }}

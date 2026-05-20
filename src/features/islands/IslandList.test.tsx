@@ -168,4 +168,33 @@ describe("IslandList", () => {
     expect(fertilityList.getAllByRole("option", { name: "Resin" })).toHaveLength(1);
     expect(screen.queryByRole("option", { name: /Resin \(/ })).not.toBeInTheDocument();
   });
+
+  it("sorts islands by player order and keeps unowned islands last within each region", () => {
+    renderIslandList({
+      state: {
+        ...initialPlannerState,
+        session: {
+          ...initialPlannerState.session,
+          players: [
+            { id: "player-a", name: "Anton", color: "#c9a227", type: "human" },
+            { id: "player-b", name: "Bianca", color: "#78a0dc", type: "custom" },
+          ],
+          islands: [
+            { id: "lat-unowned-a", name: "Alpha Unowned", region: "Latium", x: 10, y: 10, fertilities: [], ownerId: null },
+            { id: "lat-b", name: "B Port", region: "Latium", x: 20, y: 20, fertilities: [], ownerId: "player-b" },
+            { id: "lat-a", name: "A Port", region: "Latium", x: 30, y: 30, fertilities: [], ownerId: "player-a" },
+            { id: "lat-unowned-z", name: "Zeta Unowned", region: "Latium", x: 40, y: 40, fertilities: [], ownerId: undefined },
+          ],
+        },
+      },
+    });
+
+    const latiumRows = within(screen.getByRole("list", { name: "Latium islands" })).getAllByRole("button");
+    expect(latiumRows.map((row) => row.querySelector(".island-index__name")?.textContent)).toEqual([
+      "A Port",
+      "B Port",
+      "Alpha Unowned",
+      "Zeta Unowned",
+    ]);
+  });
 });

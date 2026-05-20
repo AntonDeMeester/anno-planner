@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useReducer, type ReactNode } from "react";
 
 import { migrateSession } from "../lib/sessionIO";
-import { PlannerContext } from "./plannerContext";
+import { PlannerActionsContext, PlannerSessionContext, PlannerUiContext } from "./plannerContext";
 import { initialPlannerState, plannerReducer, SESSION_STORAGE_KEY, type PlannerActionApi, type PlannerState } from "./plannerReducer";
 
 type PlannerProviderProps = {
@@ -79,5 +79,11 @@ export function PlannerProvider({ children }: PlannerProviderProps) {
     [dispatch],
   );
 
-  return <PlannerContext.Provider value={{ state, actions }}>{children}</PlannerContext.Provider>;
+  return (
+    <PlannerActionsContext.Provider value={actions}>
+      <PlannerSessionContext.Provider value={state.session}>
+        <PlannerUiContext.Provider value={state.ui}>{children}</PlannerUiContext.Provider>
+      </PlannerSessionContext.Provider>
+    </PlannerActionsContext.Provider>
+  );
 }

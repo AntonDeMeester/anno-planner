@@ -1,11 +1,12 @@
 import { useState } from "react";
 
-import { usePlannerFacade } from "../../state";
+import { usePlannerActions, usePlannerSession } from "../../state";
 
 import "./playersTab.css";
 
 export function PlayersTab() {
-  const { session, addPlayer, updatePlayer, removePlayer } = usePlannerFacade();
+  const session = usePlannerSession();
+  const { addPlayer, updatePlayer, removePlayer } = usePlannerActions();
   const [editingPlayerId, setEditingPlayerId] = useState<string | null>(null);
   const [draftPlayerName, setDraftPlayerName] = useState("");
   const [editNewestPlayer, setEditNewestPlayer] = useState(false);

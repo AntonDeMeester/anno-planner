@@ -2,38 +2,64 @@ import { useContext } from "react";
 
 import { plannerSessionSchema, type PlannerSession } from "../domain/model";
 import { parseSession } from "../lib/sessionIO";
-import type { PlannerContextValue } from "./plannerContext";
-import { PlannerContext } from "./plannerContext";
-import type { PlannerFilter } from "./plannerReducer";
+import { PlannerActionsContext, PlannerContext, PlannerSessionContext, PlannerUiContext } from "./plannerContext";
+import type { PlannerActionApi, PlannerFilter, PlannerState, PlannerUiState } from "./plannerReducer";
 
-function usePlannerContext(): PlannerContextValue {
-  const context = useContext(PlannerContext);
-  if (!context) {
-    throw new Error("Planner context is unavailable outside PlannerProvider.");
+function useLegacyPlannerContext() {
+  return useContext(PlannerContext);
+}
+
+export function usePlannerSession(): PlannerSession {
+  const session = useContext(PlannerSessionContext);
+  const legacy = useLegacyPlannerContext();
+  const resolved = session ?? legacy?.state.session;
+  if (!resolved) {
+    throw new Error("Planner session context is unavailable outside PlannerProvider.");
   }
-  return context;
+  return resolved;
 }
 
-export function usePlannerState() {
-  return usePlannerContext().state;
+export function usePlannerUi(): PlannerUiState {
+  const ui = useContext(PlannerUiContext);
+  const legacy = useLegacyPlannerContext();
+  const resolved = ui ?? legacy?.state.ui;
+  if (!resolved) {
+    throw new Error("Planner UI context is unavailable outside PlannerProvider.");
+  }
+  return resolved;
 }
 
-export function usePlannerActions() {
-  return usePlannerContext().actions;
+export function usePlannerState(): PlannerState {
+  const legacy = useLegacyPlannerContext();
+  const session = usePlannerSession();
+  const ui = usePlannerUi();
+  return legacy?.state ?? { session, ui };
+}
+
+export function usePlannerActions(): PlannerActionApi {
+  const actions = useContext(PlannerActionsContext);
+  const legacy = useLegacyPlannerContext();
+  const resolved = actions ?? legacy?.actions;
+  if (!resolved) {
+    throw new Error("Planner actions context is unavailable outside PlannerProvider.");
+  }
+  return resolved;
 }
 
 export function usePlannerFacade() {
-  const { state, actions } = usePlannerContext();
+  const session = usePlannerSession();
+  const ui = usePlannerUi();
+  const actions = usePlannerActions();
   return {
-    session: state.session,
-    mapViewRegion: state.ui.mapViewRegion,
-    mapLocked: state.ui.mapLocked,
-    hoveredRouteId: state.ui.hoveredRouteId,
-    selectedIslandId: state.ui.selectedIslandId,
-    editingIslandId: state.ui.editingIslandId,
-    selectedRegion: state.ui.selectedRegion as PlannerSession["islands"][number]["region"] | PlannerFilter,
-    selectedTier: state.ui.selectedTier,
-    lastRouteError: state.ui.lastRouteError,
+    session,
+    mapViewRegion: ui.mapViewRegion,
+    mapLocked: ui.mapLocked,
+    hoveredRouteId: ui.hoveredRouteId,
+    selectedIslandId: ui.selectedIslandId,
+    editingIslandId: ui.editingIslandId,
+    selectedRegion: ui.selectedRegion as PlannerSession["islands"][number]["region"] | PlannerFilter,
+    selectedTier: ui.selectedTier,
+    lastRouteError: ui.lastRouteError,
     ...actions,
   };
 }

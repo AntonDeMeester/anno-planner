@@ -4,11 +4,29 @@ import { FERTILITIES_BY_REGION, sortFertilityIdsForDisplay, type FertilityEntry 
 import { CHAIN_BY_ID_WITH_OVERRIDES } from "../../data/supplyChains/plannerChains";
 import type { Island, Player, Region, SupplyChainAssignment } from "../../domain/model";
 import { goodsIconPath } from "../../lib/goodsIcons";
-import { usePlannerFacade } from "../../state";
+import { usePlannerActions, usePlannerSession, usePlannerUi } from "../../state";
 import { SelectPopover, type SelectPopoverOption } from "../../ui/SelectPopover";
 import { getAssignmentPrimaryOutputGood } from "../supplyChains/supplyChainSelection";
 
 const CHAIN_BY_ID = CHAIN_BY_ID_WITH_OVERRIDES;
+const UNKNOWN_OWNER_ORDER = Number.MAX_SAFE_INTEGER;
+
+function ownerOrderIndex(island: Island, playersById: Map<string, Player>, playerOrderById: Map<string, number>): number {
+  if (!island.ownerId || !playersById.has(island.ownerId)) {
+    return UNKNOWN_OWNER_ORDER;
+  }
+  return playerOrderById.get(island.ownerId) ?? UNKNOWN_OWNER_ORDER;
+}
+
+function sortIslandsByOwnerThenName(islands: Island[], playersById: Map<string, Player>, playerOrderById: Map<string, number>): Island[] {
+  return [...islands].sort((a, b) => {
+    const ownerDelta = ownerOrderIndex(a, playersById, playerOrderById) - ownerOrderIndex(b, playersById, playerOrderById);
+    if (ownerDelta !== 0) {
+      return ownerDelta;
+    }
+    return a.name.localeCompare(b.name, undefined, { sensitivity: "base" });
+  });
+}
 
 function IslandFertilityIcon({ entry }: { entry: FertilityEntry }) {
   const [showImage, setShowImage] = useState(true);
@@ -189,7 +207,9 @@ function IslandRows({
 }
 
 export function IslandList() {
-  const { session, mapViewRegion, selectedIslandId, editingIslandId, selectIslandToggleEditor } = usePlannerFacade();
+  const session = usePlannerSession();
+  const { mapViewRegion, selectedIslandId, editingIslandId } = usePlannerUi();
+  const { selectIslandToggleEditor } = usePlannerActions();
   const scrollRootRef = useRef<HTMLDivElement>(null);
   const latiumGroupRef = useRef<HTMLDivElement>(null);
   const albionGroupRef = useRef<HTMLDivElement>(null);
@@ -218,6 +238,7 @@ export function IslandList() {
   }, [session.assignments]);
 
   const playersById = useMemo(() => new Map(session.players.map((player) => [player.id, player])), [session.players]);
+  const playerOrderById = useMemo(() => new Map(session.players.map((player, index) => [player.id, index])), [session.players]);
 
   const productionOptions = useMemo(() => {
     const goods = new Set<string>();
@@ -307,8 +328,14 @@ export function IslandList() {
     [assignmentsByIsland, fertilityFilter, ownerFilter, productionFilter],
   );
 
-  const filteredLatium = useMemo(() => latium.filter(islandMatchesFilters), [latium, islandMatchesFilters]);
-  const filteredAlbion = useMemo(() => albion.filter(islandMatchesFilters), [albion, islandMatchesFilters]);
+  const filteredLatium = useMemo(
+    () => sortIslandsByOwnerThenName(latium.filter(islandMatchesFilters), playersById, playerOrderById),
+    [latium, islandMatchesFilters, playerOrderById, playersById],
+  );
+  const filteredAlbion = useMemo(
+    () => sortIslandsByOwnerThenName(albion.filter(islandMatchesFilters), playersById, playerOrderById),
+    [albion, islandMatchesFilters, playerOrderById, playersById],
+  );
 
   useEffect(() => {
     if (!selectedIslandId || !scrollRootRef.current) {
@@ -342,10 +369,6 @@ export function IslandList() {
   return (
     <section className="panel-card island-list-card">
       <h3>All islands</h3>
-      <p className="muted island-index__hint">
-        Click an island here or on the map to select it, show it on the map, and open the editor below (the map switches region if needed).
-        Click the same island again to close the editor. Changes apply as you type.
-      </p>
 
       <div className="island-index__filters">
         <SelectPopover label="Production" value={productionFilter} options={productionSelectOptions} onChange={setProductionFilter} />

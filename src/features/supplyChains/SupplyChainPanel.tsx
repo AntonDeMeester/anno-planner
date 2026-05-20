@@ -1,18 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 
 import { PLANNER_SUPPLY_CHAINS } from "../../data/supplyChains/plannerChains";
 import type { PopulationTier, Region, SupplyChain } from "../../domain/model";
-import { usePlannerFacade } from "../../state";
-import { missingFertilityStepIds } from "./fertilityRequirements";
-import {
-  assignmentModeForStepIds,
-  filterProducibleSupplyChains,
-  filterSupplyChains,
-  stepIdsThroughChainStep,
-} from "./supplyChainSelection";
-
-import { ChainGraph } from "./ChainGraph";
-import type { ChainGraphEdge } from "./chainGraphLayout";
+import { usePlannerActions, usePlannerSession, usePlannerUi } from "../../state";
+import { filterProducibleSupplyChains, filterSupplyChains } from "./supplyChainSelection";
 import { GoodsIcon } from "./GoodsIcon";
 
 const TIER_ORDER_BY_REGION: Record<Region, PopulationTier[]> = {
@@ -21,21 +13,15 @@ const TIER_ORDER_BY_REGION: Record<Region, PopulationTier[]> = {
 };
 
 export function SupplyChainPanel() {
-  const { session, selectedIslandId, createAssignment } = usePlannerFacade();
-  const [expandedChainId, setExpandedChainId] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!expandedChainId) {
-      return;
-    }
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setExpandedChainId(null);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [expandedChainId]);
+  const session = usePlannerSession();
+  const { selectedIslandId } = usePlannerUi();
+  const { createAssignment } = usePlannerActions();
+  const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
+  const listId = useId();
+  const titleId = useId();
+  const [popoverStyle, setPopoverStyle] = useState<CSSProperties | undefined>(undefined);
 
   const selectedIsland = session.islands.find((island) => island.id === selectedIslandId) ?? null;
 
@@ -91,87 +77,144 @@ export function SupplyChainPanel() {
     }
     const stepIds = chain.steps.map((step) => step.id);
     createAssignment(selectedIslandId, chain.id, "full", stepIds);
+    setOpen(false);
   };
 
-  const addProductionThroughStep =
-    (chain: SupplyChain) =>
-    (payload: { stepId: string; edges: ChainGraphEdge[] | null }) => {
-      if (!selectedIslandId) {
-        return;
-      }
-      const stepIds = stepIdsThroughChainStep(chain, payload.stepId, payload.edges);
-      if (stepIds.length === 0) {
-        return;
-      }
-      const mode = assignmentModeForStepIds(chain, stepIds);
-      createAssignment(selectedIslandId, chain.id, mode, stepIds);
+  const visible = open && groupedChains.length > 0;
+
+  const updatePopoverPosition = useCallback(() => {
+    const trigger = triggerRef.current;
+    if (!trigger || !visible) {
+      setPopoverStyle(undefined);
+      return;
+    }
+    const rect = trigger.getBoundingClientRect();
+    const gap = 6;
+    const margin = 8;
+    const maxWidth = Math.min(24 * 16, window.innerWidth - margin * 2);
+    const left = Math.max(margin, Math.min(rect.left, window.innerWidth - maxWidth - margin));
+    const spaceAbove = rect.top - margin;
+    const maxHeight = Math.min(28 * 16, Math.max(180, spaceAbove - gap));
+    setPopoverStyle({
+      position: "fixed",
+      zIndex: 5001,
+      left,
+      width: maxWidth,
+      bottom: window.innerHeight - rect.top + gap,
+      maxHeight,
+    });
+  }, [visible]);
+
+  useLayoutEffect(() => {
+    queueMicrotask(() => {
+      updatePopoverPosition();
+    });
+  }, [visible, groupedChains.length, updatePopoverPosition]);
+
+  useEffect(() => {
+    if (!visible) {
+      return;
+    }
+    const onResize = () => updatePopoverPosition();
+    window.addEventListener("resize", onResize);
+    window.addEventListener("scroll", onResize, true);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", onResize, true);
     };
+  }, [visible, updatePopoverPosition]);
+
+  useEffect(() => {
+    if (!visible) {
+      return;
+    }
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (!triggerRef.current?.contains(target) && !popoverRef.current?.contains(target)) {
+        setOpen(false);
+      }
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [visible]);
+
+  const popover =
+    visible && typeof document !== "undefined"
+      ? createPortal(
+          <div ref={popoverRef} className="production-picker-popover" style={popoverStyle}>
+            <div className="production-picker-popover__panel" role="group" aria-labelledby={titleId}>
+              <div className="production-picker-popover__head">
+                <h4 id={titleId} className="production-picker-popover__title">
+                  Add production
+                </h4>
+                <button type="button" className="production-picker-popover__close" onClick={() => setOpen(false)} aria-label="Close">
+                  ×
+                </button>
+              </div>
+              <div id={listId} className="production-picker-popover__list" role="listbox" aria-label="Production chains">
+                {groupedChains.map((group) => (
+                  <section key={group.tier} className="production-picker-popover__group" aria-label={group.tier}>
+                    <h5 className="production-picker-popover__subheading">{group.tier}</h5>
+                    <ul className="production-picker-popover__options" role="none">
+                      {group.chains.map((chain) => {
+                        const outputGood = chain.steps[chain.steps.length - 1]?.outputGood ?? chain.name;
+                        return (
+                          <li key={chain.id} role="none">
+                            <button
+                              type="button"
+                              className="production-picker-popover__option"
+                              role="option"
+                              aria-selected={false}
+                              onClick={() => applyAssignment(chain)}
+                            >
+                              <GoodsIcon goodName={outputGood} />
+                              <span className="production-picker-popover__option-main">
+                                <span className="production-picker-popover__option-title">{outputGood}</span>
+                                <span className="production-picker-popover__option-sub">{chain.steps.length} production steps</span>
+                              </span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )
+      : null;
 
   return (
     <section className="panel-card supply-chain-panel">
+      <button
+        ref={triggerRef}
+        type="button"
+        className="production-picker__trigger"
+        aria-expanded={visible}
+        aria-controls={visible ? listId : undefined}
+        aria-haspopup="listbox"
+        disabled={groupedChains.length === 0}
+        onClick={() => setOpen((value) => !value)}
+      >
+        {selectedIsland ? (groupedChains.length === 0 ? "All production assigned" : "+ Add production") : "Open an island first"}
+      </button>
       {groupedChains.length === 0 ? (
-        <p className="muted">
-          {selectedIsland
-            ? "All chains for this region are already assigned to this island."
-            : "Open an island and use Add production to pick chains for that region."}
+        <p className="muted production-picker__hint">
+          {selectedIsland ? "All chains for this region are already assigned to this island." : "Open an island to pick production chains."}
         </p>
-      ) : (
-        <div className="chain-tier-groups">
-          {groupedChains.map((group) => (
-            <div key={group.tier} className="chain-tier-group">
-              <h4 className="chain-tier-group__title">{group.tier}</h4>
-              <ul className="chain-list">
-                {group.chains.map((chain) => {
-                  const outputGood = chain.steps[chain.steps.length - 1]?.outputGood ?? "—";
-                  const expanded = expandedChainId === chain.id;
-                  const flowRegionId = `chain-flow-${chain.id}`;
-                  const assignDisabled = !selectedIslandId;
-                  const missingStepIds = selectedIsland
-                    ? missingFertilityStepIds(chain, selectedIsland.region, selectedIsland.fertilities)
-                    : undefined;
-
-                  return (
-                    <li key={chain.id}>
-                      <div className="chain-list__row chain-list__row--with-toggle">
-                        <button
-                          type="button"
-                          className="chain-list__row-toggle"
-                          aria-expanded={expanded}
-                          aria-controls={flowRegionId}
-                          title={expanded ? "Hide production chain" : "Show production chain"}
-                          onClick={() => setExpandedChainId((id) => (id === chain.id ? null : chain.id))}
-                        >
-                          <GoodsIcon goodName={outputGood} />
-                          <div className="chain-list__row-text">
-                            <span className="chain-list__end-good">{outputGood}</span>
-                          </div>
-                        </button>
-                        <div className="chain-list__row-actions">
-                          <button type="button" disabled={assignDisabled} onClick={() => applyAssignment(chain)}>
-                            Add
-                          </button>
-                        </div>
-                      </div>
-                      {expanded ? (
-                        <div id={flowRegionId} className="chain-list__expand">
-                          <p className="muted chain-list__hint">
-                            Click a building to add production up to that good (including intermediates).
-                          </p>
-                          <ChainGraph
-                            chain={chain}
-                            missingFertilityStepIds={missingStepIds}
-                            onAddThroughStep={selectedIslandId ? addProductionThroughStep(chain) : undefined}
-                          />
-                        </div>
-                      ) : null}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-        </div>
-      )}
+      ) : null}
+      {popover}
     </section>
   );
 }
