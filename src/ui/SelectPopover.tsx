@@ -30,12 +30,21 @@ export function SelectPopover({
   className,
 }: SelectPopoverProps) {
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
   const listId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
   const selected = options.find((option) => option.value === value);
+  const normalizedSearch = search.trim().toLocaleLowerCase();
+  const filteredOptions = useMemo(() => {
+    if (!normalizedSearch) {
+      return options;
+    }
+    return options.filter((option) => option.label.toLocaleLowerCase().includes(normalizedSearch));
+  }, [normalizedSearch, options]);
   const groupedOptions = useMemo(() => {
     const groups: { label: string | null; options: SelectPopoverOption[] }[] = [];
-    for (const option of options) {
+    for (const option of filteredOptions) {
       const groupLabel = option.group ?? null;
       const group = groups.find((entry) => entry.label === groupLabel);
       if (group) {
@@ -45,7 +54,15 @@ export function SelectPopover({
       }
     }
     return groups;
-  }, [options]);
+  }, [filteredOptions]);
+
+  useEffect(() => {
+    if (!open) {
+      setSearch("");
+      return;
+    }
+    queueMicrotask(() => searchRef.current?.focus());
+  }, [open]);
 
   useEffect(() => {
     if (!open) {
@@ -94,38 +111,55 @@ export function SelectPopover({
 
       {open && options.length > 0 ? (
         <div className="select-popover__panel">
+          <div className="select-popover__search-wrap">
+            <input
+              ref={searchRef}
+              type="text"
+              className="select-popover__search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search..."
+              aria-label={`Search ${label}`}
+            />
+          </div>
           <ul id={listId} className="select-popover__list" role="listbox" aria-label={label}>
-            {groupedOptions.map((group) => (
-              <li key={group.label ?? "__ungrouped"} className="select-popover__group" role="presentation">
-                {group.label ? <div className="select-popover__group-label">{group.label}</div> : null}
-                <ul className="select-popover__group-list" role="presentation">
-                  {group.options.map((option) => {
-                    const selectedOption = option.value === value;
-                    return (
-                      <li key={option.value} role="presentation">
-                        <button
-                          type="button"
-                          role="option"
-                          aria-selected={selectedOption}
-                          className={`select-popover__option${selectedOption ? " select-popover__option--selected" : ""}`}
-                          onClick={() => {
-                            onChange(option.value);
-                            setOpen(false);
-                          }}
-                        >
-                          <span className="select-popover__option-main">{option.content ?? option.label}</span>
-                          {selectedOption ? (
-                            <span className="select-popover__option-check" aria-hidden="true">
-                              <CheckIcon />
-                            </span>
-                          ) : null}
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
+            {groupedOptions.length > 0 ? (
+              groupedOptions.map((group) => (
+                <li key={group.label ?? "__ungrouped"} className="select-popover__group" role="presentation">
+                  {group.label ? <div className="select-popover__group-label">{group.label}</div> : null}
+                  <ul className="select-popover__group-list" role="presentation">
+                    {group.options.map((option) => {
+                      const selectedOption = option.value === value;
+                      return (
+                        <li key={option.value} role="presentation">
+                          <button
+                            type="button"
+                            role="option"
+                            aria-selected={selectedOption}
+                            className={`select-popover__option${selectedOption ? " select-popover__option--selected" : ""}`}
+                            onClick={() => {
+                              onChange(option.value);
+                              setOpen(false);
+                            }}
+                          >
+                            <span className="select-popover__option-main">{option.content ?? option.label}</span>
+                            {selectedOption ? (
+                              <span className="select-popover__option-check" aria-hidden="true">
+                                <CheckIcon />
+                              </span>
+                            ) : null}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </li>
+              ))
+            ) : (
+              <li className="select-popover__empty" role="presentation">
+                No matches found.
               </li>
-            ))}
+            )}
           </ul>
         </div>
       ) : null}

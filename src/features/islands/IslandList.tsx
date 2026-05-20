@@ -161,6 +161,7 @@ export function IslandList() {
   const latiumGroupRef = useRef<HTMLDivElement>(null);
   const albionGroupRef = useRef<HTMLDivElement>(null);
   const [collapsedRegions, setCollapsedRegions] = useState<Record<Region, boolean>>({ Latium: false, Albion: false });
+  const [hasVerticalScrollbar, setHasVerticalScrollbar] = useState(false);
   const [productionFilter, setProductionFilter] = useState("All");
   const [fertilityFilter, setFertilityFilter] = useState("All");
   const [ownerFilter, setOwnerFilter] = useState("All");
@@ -288,6 +289,27 @@ export function IslandList() {
   );
 
   useEffect(() => {
+    const root = scrollRootRef.current;
+    if (!root) {
+      setHasVerticalScrollbar(false);
+      return;
+    }
+
+    const updateScrollbarState = () => {
+      setHasVerticalScrollbar(root.scrollHeight - root.clientHeight > 1);
+    };
+
+    updateScrollbarState();
+    if (typeof ResizeObserver === "undefined") {
+      return;
+    }
+
+    const observer = new ResizeObserver(updateScrollbarState);
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, [collapsedRegions.Albion, collapsedRegions.Latium, filteredAlbion.length, filteredLatium.length]);
+
+  useEffect(() => {
     if (!selectedIslandId || !scrollRootRef.current) {
       return;
     }
@@ -326,7 +348,7 @@ export function IslandList() {
         <SelectPopover label="Owner" value={ownerFilter} options={ownerSelectOptions} onChange={setOwnerFilter} />
       </div>
 
-      <div ref={scrollRootRef} className="island-index-wrapper">
+      <div ref={scrollRootRef} className={`island-index-wrapper${hasVerticalScrollbar ? " island-index-wrapper--scrolling" : ""}`}>
         {latium.length > 0 ? (
           <div ref={latiumGroupRef} className="island-index__group">
             <div className="island-index__group-header">

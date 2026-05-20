@@ -1,4 +1,4 @@
-import { useCallback, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { PLANNER_SUPPLY_CHAINS } from "../../data/supplyChains/plannerChains";
@@ -19,8 +19,10 @@ export function SupplyChainPanel() {
   const { selectedIslandId } = usePlannerUi();
   const { createAssignment } = usePlannerActions();
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
   const listId = useId();
   const titleId = useId();
 
@@ -69,6 +71,25 @@ export function SupplyChainPanel() {
 
     return orderedTiers.map((tier) => ({ tier, chains: byTier.get(tier) ?? [] })).filter((group) => group.chains.length > 0);
   }, [filteredChains, selectedIsland?.region]);
+  const normalizedSearch = search.trim().toLocaleLowerCase();
+  const filteredGroupedChains = useMemo(() => {
+    if (!normalizedSearch) {
+      return groupedChains;
+    }
+    return groupedChains
+      .map((group) => ({
+        ...group,
+        chains: group.chains.filter((chain) => {
+          const outputGood = chain.steps[chain.steps.length - 1]?.outputGood ?? chain.name;
+          return (
+            outputGood.toLocaleLowerCase().includes(normalizedSearch) ||
+            chain.name.toLocaleLowerCase().includes(normalizedSearch) ||
+            group.tier.toLocaleLowerCase().includes(normalizedSearch)
+          );
+        }),
+      }))
+      .filter((group) => group.chains.length > 0);
+  }, [groupedChains, normalizedSearch]);
 
   const applyAssignment = (chain: SupplyChain) => {
     if (!selectedIslandId) {
@@ -86,6 +107,14 @@ export function SupplyChainPanel() {
       ? "All production assigned"
       : "Add production"
     : "Open an island first";
+
+  useEffect(() => {
+    if (!open) {
+      setSearch("");
+      return;
+    }
+    queueMicrotask(() => searchRef.current?.focus());
+  }, [open]);
 
   const popoverStyle = useAnchoredPopover({
     visible,
@@ -108,8 +137,19 @@ export function SupplyChainPanel() {
                   <CloseIcon />
                 </button>
               </div>
+              <div className="production-picker-popover__search-wrap">
+                <input
+                  ref={searchRef}
+                  type="text"
+                  className="production-picker-popover__search"
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                  placeholder="Search production..."
+                  aria-label="Search production"
+                />
+              </div>
               <div id={listId} className="production-picker-popover__list" role="listbox" aria-label="Production chains">
-                {groupedChains.map((group) => (
+                {filteredGroupedChains.map((group) => (
                   <section key={group.tier} className="production-picker-popover__group" aria-label={group.tier}>
                     <h5 className="production-picker-popover__subheading">{group.tier}</h5>
                     <ul className="production-picker-popover__options" role="none">
@@ -136,6 +176,11 @@ export function SupplyChainPanel() {
                     </ul>
                   </section>
                 ))}
+                {filteredGroupedChains.length === 0 ? (
+                  <p className="production-picker-popover__empty" role="presentation">
+                    No production chains match.
+                  </p>
+                ) : null}
               </div>
             </div>
           </div>,

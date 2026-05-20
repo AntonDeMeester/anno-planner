@@ -68,6 +68,27 @@
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
 }
 
+.select-popover__search-wrap {
+  padding: 0.35rem 0.35rem 0.3rem;
+  border-bottom: 1px solid rgba(201, 162, 72, 0.16);
+}
+
+.select-popover__search {
+  width: 100%;
+  font: inherit;
+  font-size: 0.74rem;
+  padding: 0.35rem 0.45rem;
+  border-radius: 5px;
+  border: 1px solid rgba(201, 162, 72, 0.25);
+  background: rgba(6, 8, 12, 0.82);
+  color: #e8eef5;
+}
+
+.select-popover__search:focus-visible {
+  outline: 2px solid rgba(201, 162, 72, 0.45);
+  outline-offset: 1px;
+}
+
 .select-popover__list,
 .select-popover__group-list {
   list-style: none;
@@ -76,9 +97,15 @@
 }
 
 .select-popover__list {
-  max-height: 18rem;
+  max-height: 15rem;
   overflow: auto;
   padding: 0.3rem 0.35rem 0.45rem;
+}
+
+.select-popover__empty {
+  padding: 0.45rem;
+  font-size: 0.72rem;
+  color: #9aa4b2;
 }
 
 .select-popover__group + .select-popover__group {

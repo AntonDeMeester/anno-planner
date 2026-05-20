@@ -63,6 +63,7 @@ describe("IslandEditor", () => {
     const addFertilityButton = screen.getByRole("button", { name: "Add fertility" });
     expect(addFertilityButton.textContent).toBe("");
     fireEvent.click(addFertilityButton);
+    expect(screen.getByRole("textbox", { name: "Search fertilities" })).toBeInTheDocument();
     expect(document.querySelector(".fertility-ms-popover-layer__backdrop")).not.toBeInTheDocument();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.queryByLabelText("Custom player name")).not.toBeInTheDocument();
@@ -131,8 +132,8 @@ describe("IslandEditor", () => {
     expect(screen.getByText("Rome -> Ostia")).toBeInTheDocument();
     expect(screen.getByText("Grain")).toBeInTheDocument();
 
-    const removeIslandButton = screen.getByRole("button", { name: "Remove island" });
-    expect(removeIslandButton.textContent).toBe("");
+    const removeIslandButton = screen.getByRole("button", { name: "Remove Island" });
+    expect(removeIslandButton).toHaveTextContent("Remove Island");
     fireEvent.click(removeIslandButton);
     expect(confirm).toHaveBeenCalledWith(
       "Are you sure you want to delete this island (Rome)? Assignments and routes using it will be removed too.",
@@ -141,7 +142,7 @@ describe("IslandEditor", () => {
     confirm.mockRestore();
   });
 
-  it("removes assigned production with an icon-only row action", () => {
+  it("renders assigned production as removable chips", () => {
     const removeAssignment = vi.fn();
     const island = { id: "lat-1", name: "Rome", region: "Latium" as const, x: 40, y: 40, fertilities: [], ownerId: null };
     render(
@@ -199,7 +200,7 @@ describe("IslandEditor", () => {
     );
 
     const removeButton = screen.getByRole("button", { name: "Remove Porridge (Porridge)" });
-    expect(removeButton.textContent).toBe("");
+    expect(removeButton).toHaveTextContent("Porridge");
 
     fireEvent.click(removeButton);
     expect(removeAssignment).toHaveBeenCalledWith("assignment-1");
@@ -250,8 +251,8 @@ describe("IslandEditor", () => {
       </PlannerContext.Provider>,
     );
 
-    const removeIslandButton = screen.getByRole("button", { name: "Remove island" });
-    expect(removeIslandButton.textContent).toBe("");
+    const removeIslandButton = screen.getByRole("button", { name: "Remove Island" });
+    expect(removeIslandButton).toHaveTextContent("Remove Island");
     fireEvent.click(removeIslandButton);
 
     expect(confirm).toHaveBeenCalledWith(
@@ -312,6 +313,7 @@ describe("IslandEditor", () => {
     const addProductionButton = screen.getByRole("button", { name: "Add production" });
     expect(addProductionButton.textContent).toBe("");
     fireEvent.click(addProductionButton);
+    fireEvent.change(screen.getByRole("textbox", { name: "Search production" }), { target: { value: "pile" } });
 
     const listbox = screen.getByRole("listbox", { name: "Production chains" });
     expect(within(listbox).getByText("Liberti")).toBeInTheDocument();

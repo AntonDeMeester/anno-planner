@@ -1,4 +1,4 @@
-import { useCallback, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { FERTILITIES_BY_REGION, sortFertilityIdsForDisplay, type FertilityEntry } from "../../data/fertilities/catalog";
@@ -16,8 +16,10 @@ type FertilityMultiselectProps = {
 
 export function FertilityMultiselect({ label, region, selectedIds, onToggle }: FertilityMultiselectProps) {
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
   const listId = useId();
   const titleId = useId();
 
@@ -38,9 +40,24 @@ export function FertilityMultiselect({ label, region, selectedIds, onToggle }: F
       .map((id) => entries.find((e) => e.id === id))
       .filter((e): e is FertilityEntry => Boolean(e));
   }, [region, selectedIds, entries]);
+  const normalizedSearch = search.trim().toLocaleLowerCase();
+  const filteredEntries = useMemo(() => {
+    if (!normalizedSearch) {
+      return orderedEntries;
+    }
+    return orderedEntries.filter((entry) => entry.label.toLocaleLowerCase().includes(normalizedSearch));
+  }, [normalizedSearch, orderedEntries]);
 
   const menuVisible = open && orderedEntries.length > 0;
   const closePopover = useCallback(() => setOpen(false), []);
+
+  useEffect(() => {
+    if (!open) {
+      setSearch("");
+      return;
+    }
+    queueMicrotask(() => searchRef.current?.focus());
+  }, [open]);
 
   const popoverStyle = useAnchoredPopover({
     visible: menuVisible,
@@ -65,6 +82,17 @@ export function FertilityMultiselect({ label, region, selectedIds, onToggle }: F
                   <CloseIcon />
                 </button>
               </div>
+              <div className="fertility-ms-popover__search-wrap">
+                <input
+                  ref={searchRef}
+                  type="text"
+                  className="fertility-ms-popover__search"
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                  placeholder="Search fertilities..."
+                  aria-label="Search fertilities"
+                />
+              </div>
               <ul
                 id={listId}
                 className="fertility-ms-popover__list"
@@ -72,7 +100,7 @@ export function FertilityMultiselect({ label, region, selectedIds, onToggle }: F
                 aria-label="Fertilities for this island"
                 aria-multiselectable="true"
               >
-                {orderedEntries.map((entry) => {
+                {filteredEntries.map((entry) => {
                   const isSelected = selectedSet.has(entry.id);
                   return (
                     <li key={entry.id} role="none">
@@ -94,6 +122,11 @@ export function FertilityMultiselect({ label, region, selectedIds, onToggle }: F
                     </li>
                   );
                 })}
+                {filteredEntries.length === 0 ? (
+                  <li className="fertility-ms-popover__empty" role="presentation">
+                    No fertilities match.
+                  </li>
+                ) : null}
               </ul>
             </div>
           </div>,

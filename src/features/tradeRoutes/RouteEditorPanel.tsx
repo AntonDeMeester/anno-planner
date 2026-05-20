@@ -1,4 +1,4 @@
-import { useCallback, useId, useMemo, useRef, useState, type Dispatch, type SetStateAction } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { createPortal } from "react-dom";
 
 import { FERTILITIES_BY_REGION } from "../../data/fertilities/catalog";
@@ -130,39 +130,40 @@ function LegEditor({ legIndex, leg, islands, players, assignments, canRemoveLeg,
           )}
         </div>
         <ul className="trade-routes-tab__chip-list">
-          {leg.cargoLines.map((line, idx) => (
-            <li key={`${line.pickup.source}-${idx}`}>
-              <GoodsIcon goodName={line.pickup.good} size="sm" />
-              <span className="trade-routes-tab__chip-main">
-                <span className="trade-routes-tab__chip-good">{line.pickup.good}</span>
-                <span className="trade-routes-tab__chip-sub muted">
-                  {(() => {
-                    const p = line.pickup;
-                    if (p.source === "fertility") {
-                      return "Fertility";
-                    }
-                    return (
-                      CHAIN_BY_ID_WITH_OVERRIDES.get(islandAssignments.find((a) => a.id === p.assignmentId)?.chainId ?? "")?.name ??
-                      "Production"
-                    );
-                  })()}
-                </span>
-              </span>
-              <button
-                type="button"
-                className="ui-btn ui-btn--link trade-routes-tab__linkish"
-                aria-label={`Remove ${line.pickup.good}`}
-                onClick={() =>
-                  onChangeLeg({
-                    ...leg,
-                    cargoLines: leg.cargoLines.filter((_, i) => i !== idx),
-                  })
-                }
-              >
-                <CloseIcon />
-              </button>
-            </li>
-          ))}
+          {leg.cargoLines.map((line, idx) => {
+            const sourceLabel = (() => {
+              const pickup = line.pickup;
+              if (pickup.source === "fertility") {
+                return "Fertility";
+              }
+              return (
+                CHAIN_BY_ID_WITH_OVERRIDES.get(islandAssignments.find((a) => a.id === pickup.assignmentId)?.chainId ?? "")?.name ??
+                "Production"
+              );
+            })();
+            return (
+              <li key={`${line.pickup.source}-${idx}`}>
+                <button
+                  type="button"
+                  className="trade-routes-tab__cargo-chip"
+                  aria-label={`Remove ${line.pickup.good}`}
+                  title={`${line.pickup.good} · ${sourceLabel}`}
+                  onClick={() =>
+                    onChangeLeg({
+                      ...leg,
+                      cargoLines: leg.cargoLines.filter((_, i) => i !== idx),
+                    })
+                  }
+                >
+                  <GoodsIcon goodName={line.pickup.good} size="sm" />
+                  <span className="trade-routes-tab__cargo-chip-label">{line.pickup.good}</span>
+                  <span className="trade-routes-tab__cargo-chip-x" aria-hidden="true">
+                    <CloseIcon />
+                  </span>
+                </button>
+              </li>
+            );
+          })}
         </ul>
         <CargoPicker
           disabled={!fromIsland || !toIsland}
@@ -185,20 +186,41 @@ function islandSelectOptions(islands: Island[], players: Player[]): SelectPopove
 
 function CargoPicker({ disabled, options, onPick }: { disabled: boolean; options: CargoOption[]; onPick: (pickup: RoutePickup) => void }) {
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
   const listId = useId();
   const titleId = useId();
+  const normalizedSearch = search.trim().toLocaleLowerCase();
+  const filteredOptions = useMemo(() => {
+    if (!normalizedSearch) {
+      return options;
+    }
+    return options.filter((option) => {
+      const haystack = `${option.label} ${option.subtitle ?? ""} ${option.group}`;
+      return haystack.toLocaleLowerCase().includes(normalizedSearch);
+    });
+  }, [normalizedSearch, options]);
 
   const grouped = useMemo(
     () => ({
-      Fertility: options.filter((option) => option.group === "Fertility"),
-      Production: options.filter((option) => option.group === "Production"),
+      Fertility: filteredOptions.filter((option) => option.group === "Fertility"),
+      Production: filteredOptions.filter((option) => option.group === "Production"),
     }),
-    [options],
+    [filteredOptions],
   );
   const visible = open && !disabled && options.length > 0;
   const closePopover = useCallback(() => setOpen(false), []);
+  const hasResults = grouped.Fertility.length + grouped.Production.length > 0;
+
+  useEffect(() => {
+    if (!open) {
+      setSearch("");
+      return;
+    }
+    queueMicrotask(() => searchRef.current?.focus());
+  }, [open]);
 
   const popoverStyle = useAnchoredPopover({
     visible,
@@ -220,6 +242,17 @@ function CargoPicker({ disabled, options, onPick }: { disabled: boolean; options
                 <button type="button" className="trade-cargo-picker__close" onClick={() => setOpen(false)} aria-label="Close">
                   <CloseIcon />
                 </button>
+              </div>
+              <div className="trade-cargo-picker__search-wrap">
+                <input
+                  ref={searchRef}
+                  type="text"
+                  className="trade-cargo-picker__search"
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                  placeholder="Search cargo..."
+                  aria-label="Search cargo options"
+                />
               </div>
               <ul id={listId} className="trade-cargo-picker__list" role="listbox" aria-label="Cargo options">
                 {(["Fertility", "Production"] as const).map((groupName) => {
@@ -253,6 +286,11 @@ function CargoPicker({ disabled, options, onPick }: { disabled: boolean; options
                     </li>
                   );
                 })}
+                {!hasResults ? (
+                  <li className="trade-cargo-picker__empty" role="presentation">
+                    No cargo options match.
+                  </li>
+                ) : null}
               </ul>
             </div>
           </div>,

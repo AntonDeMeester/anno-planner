@@ -117,7 +117,7 @@ export function IslandEditor({ island }: IslandEditorProps) {
 
         <button
           type="button"
-          className="ui-btn ui-btn--icon ui-btn--danger island-editor__remove-island"
+          className="ui-btn ui-btn--danger island-editor__remove-island"
           onClick={() => {
             if (
               window.confirm(
@@ -127,10 +127,11 @@ export function IslandEditor({ island }: IslandEditorProps) {
               removeIsland(island.id);
             }
           }}
-          aria-label="Remove island"
-          title="Remove island"
+          aria-label="Remove Island"
+          title="Remove Island"
         >
           <TrashIcon />
+          Remove Island
         </button>
       </div>
     </section>

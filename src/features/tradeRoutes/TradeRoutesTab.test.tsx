@@ -338,6 +338,7 @@ describe("TradeRoutesTab", () => {
     expect(screen.queryByLabelText("Filter islands")).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Add fertility or production" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Search cargo options" }), { target: { value: "res" } });
     expect(document.querySelector(".trade-cargo-picker__backdrop")).not.toBeInTheDocument();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     fireEvent.click(await screen.findByRole("option", { name: /Resin/ }));

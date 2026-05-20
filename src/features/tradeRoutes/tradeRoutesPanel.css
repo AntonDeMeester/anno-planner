@@ -120,16 +120,6 @@
   min-width: 0;
 }
 
-.trade-routes-tab__linkish {
-  border: none;
-  background: none;
-  color: #90b8e8;
-  cursor: pointer;
-  font: inherit;
-  text-decoration: underline;
-  padding: 0;
-}
-
 .trade-routes-tab__icon-action {
   align-self: center;
 }
@@ -239,21 +229,6 @@
   grid-template-columns: 1fr;
 }
 
-.trade-routes-tab__chip-main {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  align-items: flex-start;
-}
-
-.trade-routes-tab__chip-good {
-  font-weight: 600;
-}
-
-.trade-routes-tab__chip-sub {
-  font-size: 0.68rem;
-}
-
 .trade-routes-tab__add-combined {
   margin-top: 0.35rem;
 }
@@ -268,14 +243,49 @@
   list-style: none;
   padding: 0;
   margin: 0 0 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .trade-routes-tab__chip-list li {
-  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+.trade-routes-tab__cargo-chip {
+  display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.78rem;
-  margin-bottom: 0.2rem;
+  gap: 0.48rem;
+  max-width: min(100%, 18rem);
+  min-width: 0;
+  font: inherit;
+  font-size: 0.72rem;
+  padding: 0.48rem 0.75rem 0.48rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 72, 0.45);
+  background: rgba(8, 10, 16, 0.85);
+  color: #f4f0e6;
+  cursor: pointer;
+}
+
+.trade-routes-tab__cargo-chip:hover {
+  border-color: rgba(201, 162, 72, 0.65);
+  background: rgba(201, 162, 72, 0.12);
+}
+
+.trade-routes-tab__cargo-chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.trade-routes-tab__cargo-chip-x {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  line-height: 1;
+  opacity: 0.85;
 }
 
 .trade-routes-tab__add-row {
@@ -328,6 +338,27 @@
   border-bottom: 1px solid rgba(201, 162, 72, 0.2);
 }
 
+.trade-cargo-picker__search-wrap {
+  padding: 0.4rem 0.55rem 0.3rem;
+  border-bottom: 1px solid rgba(201, 162, 72, 0.16);
+}
+
+.trade-cargo-picker__search {
+  width: 100%;
+  font: inherit;
+  font-size: 0.74rem;
+  padding: 0.35rem 0.45rem;
+  border-radius: 5px;
+  border: 1px solid rgba(201, 162, 72, 0.28);
+  background: rgba(6, 8, 12, 0.82);
+  color: #e8eef5;
+}
+
+.trade-cargo-picker__search:focus-visible {
+  outline: 2px solid rgba(201, 162, 72, 0.45);
+  outline-offset: 1px;
+}
+
 .trade-cargo-picker__title {
   margin: 0;
   font-size: 0.74rem;
@@ -349,6 +380,12 @@
   margin: 0;
   padding: 0.3rem 0.35rem 0.45rem;
   overflow: auto;
+}
+
+.trade-cargo-picker__empty {
+  padding: 0.45rem;
+  font-size: 0.72rem;
+  color: #9aa4b2;
 }
 
 .trade-cargo-picker__group + .trade-cargo-picker__group {
