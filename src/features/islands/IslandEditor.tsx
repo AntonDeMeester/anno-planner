@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import type { Island } from "../../domain/model";
 import { usePlannerActions, usePlannerSession } from "../../state";
 import { SelectPopover, type SelectPopoverOption } from "../../ui/SelectPopover";
+import { playerOwnerOptions } from "../players/playerSelectOptions";
 import { SupplyChainPanel } from "../supplyChains/SupplyChainPanel";
 import { summarizeRoute } from "../tradeRoutes/routeSummary";
 
@@ -23,10 +24,7 @@ export function IslandEditor({ island }: IslandEditorProps) {
         .filter((summary) => summary.touchedIslandIds.includes(island.id)),
     [island.id, session.islands, session.routes],
   );
-  const ownerOptions = useMemo<SelectPopoverOption[]>(
-    () => [{ value: "", label: "Unowned" }, ...session.players.map((player) => ({ value: player.id, label: player.name }))],
-    [session.players],
-  );
+  const ownerOptions = useMemo<SelectPopoverOption[]>(() => playerOwnerOptions(session.players, ""), [session.players]);
 
   const toggleFertility = (id: string) => {
     if (island.fertilities.includes(id)) {
@@ -84,15 +82,17 @@ export function IslandEditor({ island }: IslandEditorProps) {
           <p className="muted">Add or rename players from the Players tab.</p>
         </fieldset>
 
-        <fieldset className="fertility-field">
-          <legend className="fertility-field__label island-editor__section-label">Fertilities</legend>
-          <p className="muted fertility-field__hint">
-            Use the list to add fertilities; chips show what is selected (click a chip to remove).
-          </p>
-          <FertilityMultiselect region={island.region} selectedIds={island.fertilities} onToggle={toggleFertility} />
-        </fieldset>
+        <section className="fertility-field">
+          <FertilityMultiselect label="Fertilities" region={island.region} selectedIds={island.fertilities} onToggle={toggleFertility} />
+        </section>
 
-        <IslandAssignmentList island={island} />
+        <section className="island-editor__production-summary">
+          <div className="island-editor__section-header">
+            <h4 className="island-editor__section-label">Production</h4>
+            <SupplyChainPanel />
+          </div>
+          <IslandAssignmentList island={island} showTitle={false} />
+        </section>
 
         <section className="island-routes">
           <h4 className="island-editor__section-label">Trade routes</h4>
@@ -113,13 +113,15 @@ export function IslandEditor({ island }: IslandEditorProps) {
           )}
         </section>
 
-        <SupplyChainPanel />
-
         <button
           type="button"
           className="island-editor__remove-island"
           onClick={() => {
-            if (window.confirm(`Are you sure you want to delete this island (${island.name})? Assignments and routes using it will be removed too.`)) {
+            if (
+              window.confirm(
+                `Are you sure you want to delete this island (${island.name})? Assignments and routes using it will be removed too.`,
+              )
+            ) {
               removeIsland(island.id);
             }
           }}

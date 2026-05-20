@@ -16,6 +16,7 @@ export type PlannerUiState = {
   /** UI-only lock: when true, markers can be selected but not dragged. */
   mapLocked: boolean;
   hoveredRouteId: string | null;
+  routePreview: TradeRoute | null;
   selectedRegion: Region | PlannerFilter;
   selectedTier: PopulationTier | PlannerFilter;
   lastRouteError: string | null;
@@ -33,6 +34,7 @@ export type PlannerAction =
   | { type: "SET_MAP_IMAGE"; payload: string | null }
   | { type: "SET_MAP_LOCKED"; payload: boolean }
   | { type: "SET_HOVERED_ROUTE"; payload: string | null }
+  | { type: "SET_ROUTE_PREVIEW"; payload: TradeRoute | null }
   | { type: "SET_MAP_VIEW_REGION"; payload: Region }
   | { type: "SET_SELECTED_ISLAND"; payload: string | null }
   | { type: "SELECT_ISLAND_TOGGLE_EDITOR"; payload: { islandId: string } }
@@ -69,6 +71,7 @@ export const initialPlannerState: PlannerState = {
     editingIslandId: null,
     mapLocked: false,
     hoveredRouteId: null,
+    routePreview: null,
     selectedRegion: "All",
     selectedTier: "All",
     lastRouteError: null,
@@ -91,6 +94,7 @@ export type PlannerActionApi = {
   setMapImage: (url: string | null) => void;
   setMapLocked: (locked: boolean) => void;
   setHoveredRoute: (routeId: string | null) => void;
+  setRoutePreview: (route: TradeRoute | null) => void;
   setMapViewRegion: (region: Region) => void;
   setSelectedIsland: (islandId: string | null) => void;
   selectIslandToggleEditor: (islandId: string) => void;

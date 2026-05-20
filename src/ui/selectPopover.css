@@ -125,6 +125,23 @@
   text-overflow: ellipsis;
 }
 
+.select-popover__player-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.select-popover__player-color {
+  width: 0.65rem;
+  height: 0.65rem;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 0 0 3px rgba(0, 0, 0, 0.18);
+}
+
 .select-popover__option-check {
   flex-shrink: 0;
   color: #c9a227;

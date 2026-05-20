@@ -1,41 +1,38 @@
-import { useMemo } from 'react'
+import { useMemo } from "react";
 
-import { CHAIN_BY_ID_WITH_OVERRIDES } from '../../data/supplyChains/plannerChains'
-import type { Island } from '../../domain/model'
-import { usePlannerActions, usePlannerSession } from '../../state'
-import { getAssignmentPrimaryOutputGood } from '../supplyChains/supplyChainSelection'
-import { GoodsIcon } from '../supplyChains/GoodsIcon'
+import { CHAIN_BY_ID_WITH_OVERRIDES } from "../../data/supplyChains/plannerChains";
+import type { Island } from "../../domain/model";
+import { usePlannerActions, usePlannerSession } from "../../state";
+import { GoodsIcon } from "../supplyChains/GoodsIcon";
+import { getAssignmentPrimaryOutputGood } from "../supplyChains/supplyChainSelection";
 
-const CHAIN_BY_ID = CHAIN_BY_ID_WITH_OVERRIDES
+const CHAIN_BY_ID = CHAIN_BY_ID_WITH_OVERRIDES;
 
-export function IslandAssignmentList({ island }: { island: Island }) {
-  const session = usePlannerSession()
-  const { removeAssignment } = usePlannerActions()
+export function IslandAssignmentList({ island, showTitle = true }: { island: Island; showTitle?: boolean }) {
+  const session = usePlannerSession();
+  const { removeAssignment } = usePlannerActions();
 
   const assignments = useMemo(
     () => session.assignments.filter((assignment) => assignment.islandId === island.id),
     [session.assignments, island.id],
-  )
+  );
 
   if (assignments.length === 0) {
-    return null
+    return null;
   }
 
   return (
     <div className="island-assignments">
-      <h4 className="island-assignments__title">Production ({assignments.length})</h4>
+      {showTitle ? <h4 className="island-assignments__title">Production ({assignments.length})</h4> : null}
       <ul className="island-assignments__list">
         {assignments.map((assignment) => {
-          const chain = CHAIN_BY_ID.get(assignment.chainId)
+          const chain = CHAIN_BY_ID.get(assignment.chainId);
           if (!chain) {
-            return null
+            return null;
           }
-          const outputGood = getAssignmentPrimaryOutputGood(chain, assignment)
-          const totalSteps = chain.steps.length
-          const stepLabel =
-            assignment.mode === 'partial'
-              ? `${assignment.stepIds.length}/${totalSteps} steps`
-              : 'Full chain'
+          const outputGood = getAssignmentPrimaryOutputGood(chain, assignment);
+          const totalSteps = chain.steps.length;
+          const stepLabel = assignment.mode === "partial" ? `${assignment.stepIds.length}/${totalSteps} steps` : "Full chain";
 
           return (
             <li key={assignment.id} className="island-assignments__item">
@@ -55,9 +52,9 @@ export function IslandAssignmentList({ island }: { island: Island }) {
                 Remove
               </button>
             </li>
-          )
+          );
         })}
       </ul>
     </div>
-  )
+  );
 }

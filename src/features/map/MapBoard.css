@@ -343,24 +343,26 @@
 .route-overlay {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 3;
   width: 100%;
   height: 100%;
   pointer-events: none;
 }
 
 .route-line {
-  stroke: rgba(201, 162, 72, 0.55);
-  stroke-width: 0.35;
+  stroke: rgba(255, 214, 112, 0.92);
+  stroke-width: 2.5;
   vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 5px rgba(255, 214, 112, 0.55));
 }
 
 .route-head {
-  fill: rgba(232, 220, 196, 0.85);
+  fill: rgba(255, 245, 216, 0.95);
 }
 
 .route-vertex {
-  fill: rgba(201, 162, 72, 0.55);
+  fill: rgba(255, 214, 112, 0.9);
 }
 
 .island-marker {
@@ -380,6 +382,10 @@
   cursor: grab;
   touch-action: none;
   z-index: 2;
+}
+
+.island-marker.is-route-connected {
+  z-index: 4;
 }
 
 .island-marker.is-unowned {

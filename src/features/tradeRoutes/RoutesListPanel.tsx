@@ -1,7 +1,13 @@
 import type { Dispatch, SetStateAction } from "react";
 
-import { MAX_DISTINCT_ROUTE_GOODS, type TradeRoute } from "../../domain/model";
+import { MAX_DISTINCT_ROUTE_GOODS, type Island, type Player, type TradeRoute } from "../../domain/model";
 import { SelectPopover, type SelectPopoverOption } from "../../ui/SelectPopover";
+import {
+  sortedIslandOptions,
+  UNKNOWN_ISLAND_LABEL,
+  UNKNOWN_ISLAND_OPTION_VALUE,
+  unknownIslandOption,
+} from "../islands/islandSelectOptions";
 import { GoodsIcon } from "../supplyChains/GoodsIcon";
 import { ALL_ROUTE_FILTER, type RouteFilters, type RouteSortKey } from "./routeListState";
 import type { RouteSummary } from "./routeSummary";
@@ -19,27 +25,75 @@ function compareRouteSummaries(a: RouteSummary, b: RouteSummary, sortKey: RouteS
 }
 
 function routeSummaryMatchesFilters(summary: RouteSummary, filters: RouteFilters): boolean {
-  const fromMatches = filters.from === ALL_ROUTE_FILTER || summary.fromLabel === filters.from;
-  const toMatches = filters.to === ALL_ROUTE_FILTER || summary.toLabel === filters.to;
+  const fromIslandId = summary.route.legs[0]?.fromIslandId ?? UNKNOWN_ISLAND_OPTION_VALUE;
+  const toIslandId = summary.route.legs.at(-1)?.toIslandId ?? UNKNOWN_ISLAND_OPTION_VALUE;
+  const fromMatches =
+    filters.from === ALL_ROUTE_FILTER ||
+    fromIslandId === filters.from ||
+    (filters.from === UNKNOWN_ISLAND_OPTION_VALUE && summary.fromLabel === UNKNOWN_ISLAND_LABEL);
+  const toMatches =
+    filters.to === ALL_ROUTE_FILTER ||
+    toIslandId === filters.to ||
+    (filters.to === UNKNOWN_ISLAND_OPTION_VALUE && summary.toLabel === UNKNOWN_ISLAND_LABEL);
   const itemMatches = filters.item === ALL_ROUTE_FILTER || summary.itemLabels.includes(filters.item);
   return fromMatches && toMatches && itemMatches;
 }
 
-function buildRouteFilterOptions(summaries: RouteSummary[]): {
+function buildRouteFilterOptions(
+  summaries: RouteSummary[],
+  islands: Island[],
+  players: Player[],
+): {
   from: SelectPopoverOption[];
   to: SelectPopoverOption[];
   item: SelectPopoverOption[];
 } {
   return {
-    from: optionsFromLabels(summaries.map((summary) => summary.fromLabel)),
-    to: optionsFromLabels(summaries.map((summary) => summary.toLabel)),
-    item: optionsFromLabels(summaries.flatMap((summary) => summary.itemLabels)),
+    from: islandFilterOptions(summaries, islands, players, "from"),
+    to: islandFilterOptions(summaries, islands, players, "to"),
+    item: itemOptionsFromLabels(summaries.flatMap((summary) => summary.itemLabels)),
   };
 }
 
-function optionsFromLabels(labels: string[]): SelectPopoverOption[] {
+function islandFilterOptions(
+  summaries: RouteSummary[],
+  islands: Island[],
+  players: Player[],
+  endpoint: "from" | "to",
+): SelectPopoverOption[] {
+  const islandsById = new Map(islands.map((island) => [island.id, island]));
+  const routeIslandIds = new Set(
+    summaries
+      .map((summary) => (endpoint === "from" ? summary.route.legs[0]?.fromIslandId : summary.route.legs.at(-1)?.toIslandId))
+      .filter((id): id is string => Boolean(id)),
+  );
+  const knownIslands = [...routeIslandIds].map((id) => islandsById.get(id)).filter((island): island is Island => Boolean(island));
+  const hasUnknownIsland = summaries.some(
+    (summary) => (endpoint === "from" ? summary.fromLabel : summary.toLabel) === UNKNOWN_ISLAND_LABEL,
+  );
+
+  return [
+    { value: ALL_ROUTE_FILTER, label: ALL_ROUTE_FILTER },
+    ...sortedIslandOptions(knownIslands, players),
+    ...(hasUnknownIsland ? [unknownIslandOption()] : []),
+  ];
+}
+
+function itemOptionsFromLabels(labels: string[]): SelectPopoverOption[] {
   const uniqueLabels = [...new Set(labels)].toSorted((a, b) => a.localeCompare(b));
-  return [{ value: ALL_ROUTE_FILTER, label: ALL_ROUTE_FILTER }, ...uniqueLabels.map((label) => ({ value: label, label }))];
+  return [
+    { value: ALL_ROUTE_FILTER, label: ALL_ROUTE_FILTER },
+    ...uniqueLabels.map((label) => ({
+      value: label,
+      label,
+      content: (
+        <span className="trade-routes-tab__item-filter-option">
+          <GoodsIcon goodName={label} size="sm" />
+          <span>{label}</span>
+        </span>
+      ),
+    })),
+  ];
 }
 
 function RemoveIcon() {
@@ -56,6 +110,8 @@ function RemoveIcon() {
 
 export function RoutesListPanel({
   allRouteSummaries,
+  islands,
+  players,
   routeSort,
   routeFilters,
   setRouteSort,
@@ -66,6 +122,8 @@ export function RoutesListPanel({
   onSetHoveredRoute,
 }: {
   allRouteSummaries: RouteSummary[];
+  islands: Island[];
+  players: Player[];
   routeSort: RouteSortKey;
   routeFilters: RouteFilters;
   setRouteSort: Dispatch<SetStateAction<RouteSortKey>>;
@@ -75,7 +133,7 @@ export function RoutesListPanel({
   onRemoveRoute: (routeId: string) => void;
   onSetHoveredRoute: (routeId: string | null) => void;
 }) {
-  const routeFilterOptions = buildRouteFilterOptions(allRouteSummaries);
+  const routeFilterOptions = buildRouteFilterOptions(allRouteSummaries, islands, players);
   const routeSummaries = allRouteSummaries
     .filter((summary) => routeSummaryMatchesFilters(summary, routeFilters))
     .toSorted((a, b) => compareRouteSummaries(a, b, routeSort));
@@ -84,10 +142,11 @@ export function RoutesListPanel({
     <section className="panel-card">
       <h3>Routes</h3>
       <p className="muted">
-        Each cargo line picks up at the leg start and drops the same good at the leg end (up to {MAX_DISTINCT_ROUTE_GOODS} distinct goods per route).
+        Each cargo line picks up at the leg start and drops the same good at the leg end (up to {MAX_DISTINCT_ROUTE_GOODS} distinct goods
+        per route).
       </p>
       <div className="trade-routes-tab__toolbar">
-        <button type="button" className="trade-routes-tab__btn-primary" onClick={onOpenNew}>
+        <button type="button" className="trade-routes-tab__btn-primary trade-routes-tab__btn-primary--compact" onClick={onOpenNew}>
           Add route
         </button>
         {allRouteSummaries.length > 0 ? (

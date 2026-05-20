@@ -48,6 +48,7 @@ export function PlannerProvider({ children }: PlannerProviderProps) {
       setMapImage: (url) => dispatch({ type: "SET_MAP_IMAGE", payload: url }),
       setMapLocked: (locked) => dispatch({ type: "SET_MAP_LOCKED", payload: locked }),
       setHoveredRoute: (routeId) => dispatch({ type: "SET_HOVERED_ROUTE", payload: routeId }),
+      setRoutePreview: (route) => dispatch({ type: "SET_ROUTE_PREVIEW", payload: route }),
       setMapViewRegion: (region) => dispatch({ type: "SET_MAP_VIEW_REGION", payload: region }),
       setSelectedIsland: (islandId) => dispatch({ type: "SET_SELECTED_ISLAND", payload: islandId }),
       selectIslandToggleEditor: (islandId) => dispatch({ type: "SELECT_ISLAND_TOGGLE_EDITOR", payload: { islandId } }),

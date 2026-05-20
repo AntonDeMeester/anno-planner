@@ -33,6 +33,7 @@ function renderMapBoard(contextOverrides: Partial<PlannerContextValue> = {}) {
     setSelectedIsland: vi.fn(),
     selectIslandToggleEditor: vi.fn(),
     setHoveredRoute: vi.fn(),
+    setRoutePreview: vi.fn(),
     setRegionFilter: vi.fn(),
     setTierFilter: vi.fn(),
     addIsland: vi.fn(),
@@ -103,6 +104,7 @@ describe("MapBoard", () => {
             setSelectedIsland: vi.fn(),
             selectIslandToggleEditor: vi.fn(),
             setHoveredRoute: vi.fn(),
+            setRoutePreview: vi.fn(),
             setRegionFilter: vi.fn(),
             setTierFilter: vi.fn(),
             addIsland: vi.fn(),
@@ -127,6 +129,100 @@ describe("MapBoard", () => {
     );
 
     expect(container.querySelector(".route-line")).toBeInTheDocument();
+  });
+
+  it("renders same-region route lines for routes touching the open island editor", () => {
+    const { container } = renderMapBoard({
+      state: {
+        ...initialPlannerState,
+        session: {
+          ...initialPlannerState.session,
+          islands: [
+            { id: "lat-1", name: "Rome", region: "Latium", x: 40, y: 40, fertilities: [] },
+            { id: "lat-2", name: "Ostia", region: "Latium", x: 60, y: 60, fertilities: [] },
+            { id: "lat-3", name: "Capua", region: "Latium", x: 70, y: 30, fertilities: [] },
+          ],
+          routes: [
+            {
+              id: "route-1",
+              name: "Grain Loop",
+              legs: [{ fromIslandId: "lat-1", toIslandId: "lat-2", cargoLines: [] }],
+            },
+            {
+              id: "route-2",
+              name: "Olive Run",
+              legs: [{ fromIslandId: "lat-2", toIslandId: "lat-3", cargoLines: [] }],
+            },
+          ],
+        },
+        ui: {
+          ...initialPlannerState.ui,
+          editingIslandId: "lat-1",
+          selectedIslandId: "lat-1",
+        },
+      },
+    });
+
+    expect(container.querySelectorAll(".route-line")).toHaveLength(1);
+  });
+
+  it("renders route preview lines for draft route editor state", () => {
+    const { container } = renderMapBoard({
+      state: {
+        ...initialPlannerState,
+        session: {
+          ...initialPlannerState.session,
+          islands: [
+            { id: "lat-1", name: "Rome", region: "Latium", x: 40, y: 40, fertilities: [] },
+            { id: "lat-2", name: "Ostia", region: "Latium", x: 60, y: 60, fertilities: [] },
+          ],
+        },
+        ui: {
+          ...initialPlannerState.ui,
+          routePreview: {
+            id: "__draft-route-preview__",
+            name: "Draft route",
+            legs: [{ fromIslandId: "lat-1", toIslandId: "lat-2", cargoLines: [] }],
+          },
+        },
+      },
+    });
+
+    const line = container.querySelector(".route-line");
+    expect(line).toBeInTheDocument();
+    expect(line).toHaveAttribute("x1", "40");
+    expect(line).toHaveAttribute("x2", "60");
+  });
+
+  it("raises connected island markers above the route overlay only for active route islands", () => {
+    renderMapBoard({
+      state: {
+        ...initialPlannerState,
+        session: {
+          ...initialPlannerState.session,
+          islands: [
+            { id: "lat-1", name: "Rome", region: "Latium", x: 40, y: 40, fertilities: [] },
+            { id: "lat-2", name: "Ostia", region: "Latium", x: 60, y: 60, fertilities: [] },
+            { id: "lat-3", name: "Capua", region: "Latium", x: 70, y: 30, fertilities: [] },
+          ],
+          routes: [
+            {
+              id: "route-1",
+              name: "Grain Loop",
+              legs: [{ fromIslandId: "lat-1", toIslandId: "lat-2", cargoLines: [] }],
+            },
+          ],
+        },
+        ui: {
+          ...initialPlannerState.ui,
+          hoveredRouteId: "route-1",
+        },
+      },
+    });
+
+    expect(screen.getByRole("button", { name: "Rome" })).toHaveClass("is-route-connected");
+    expect(screen.getByRole("button", { name: "Ostia" })).toHaveClass("is-route-connected");
+    expect(screen.getByRole("button", { name: "Capua" })).not.toHaveClass("is-route-connected");
   });
 
   it("skips interregional route preview lines", () => {
@@ -181,6 +277,7 @@ describe("MapBoard", () => {
         setSelectedIsland,
         selectIslandToggleEditor,
         setHoveredRoute: vi.fn(),
+        setRoutePreview: vi.fn(),
         setRegionFilter: vi.fn(),
         setTierFilter: vi.fn(),
         addIsland: vi.fn(),

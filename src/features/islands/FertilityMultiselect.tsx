@@ -5,6 +5,7 @@ import { FERTILITIES_BY_REGION, sortFertilityIdsForDisplay, type FertilityEntry 
 import type { Region } from "../../domain/model";
 
 type FertilityMultiselectProps = {
+  label: string;
   region: Region;
   selectedIds: string[];
   onToggle: (id: string) => void;
@@ -31,7 +32,7 @@ function FertilityIconSm({ entry }: { entry: FertilityEntry }) {
   );
 }
 
-export function FertilityMultiselect({ region, selectedIds, onToggle }: FertilityMultiselectProps) {
+export function FertilityMultiselect({ label, region, selectedIds, onToggle }: FertilityMultiselectProps) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -176,6 +177,21 @@ export function FertilityMultiselect({ region, selectedIds, onToggle }: Fertilit
 
   return (
     <div className="fertility-ms" ref={wrapRef}>
+      <div className="island-editor__section-header">
+        <h4 className="island-editor__section-label">{label}</h4>
+        <button
+          ref={triggerRef}
+          type="button"
+          className="fertility-ms__trigger"
+          aria-expanded={menuVisible}
+          aria-controls={menuVisible ? listId : undefined}
+          aria-haspopup="listbox"
+          disabled={orderedEntries.length === 0}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {orderedEntries.length === 0 ? "No fertilities for region" : "+ Add fertility"}
+        </button>
+      </div>
       <ul className="fertility-ms__chips" aria-label="Selected fertilities">
         {selectedEntries.map((entry) => (
           <li key={entry.id}>
@@ -189,21 +205,6 @@ export function FertilityMultiselect({ region, selectedIds, onToggle }: Fertilit
           </li>
         ))}
       </ul>
-
-      <div className="fertility-ms__dropdown">
-        <button
-          ref={triggerRef}
-          type="button"
-          className="fertility-ms__trigger"
-          aria-expanded={menuVisible}
-          aria-controls={menuVisible ? listId : undefined}
-          aria-haspopup="listbox"
-          disabled={orderedEntries.length === 0}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {orderedEntries.length === 0 ? "No fertilities for region" : "Add…"}
-        </button>
-      </div>
       {popover}
     </div>
   );

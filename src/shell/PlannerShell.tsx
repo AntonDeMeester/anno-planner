@@ -131,7 +131,6 @@ export function PlannerShell() {
       <aside className="planner-shell__rail" style={currentRailLayout} aria-label="Planner controls">
         <header className="planner-shell__brand">
           <span className="planner-shell__title">Anno 117 Planner</span>
-          <span className="planner-shell__subtitle">Session layout & trade planning</span>
         </header>
 
         <PlannerRail includeMapTab={compactLayout} mapPanel={compactLayout ? <MapBoard /> : null} />

@@ -15,8 +15,8 @@ export function PlannerRail({ includeMapTab = false, mapPanel = null }: PlannerR
   const tabs = useMemo(() => {
     const base: { id: RailTabId; label: string }[] = [
       { id: "islands", label: "Islands" },
-      { id: "players", label: "Players" },
       { id: "routes", label: "Trade routes" },
+      { id: "players", label: "Players" },
       { id: "insights", label: "Insights" },
     ];
     if (includeMapTab) {
@@ -70,16 +70,6 @@ export function PlannerRail({ includeMapTab = false, mapPanel = null }: PlannerR
         ) : null}
 
         <div
-          id="rail-panel-players"
-          role="tabpanel"
-          aria-labelledby="rail-tab-players"
-          hidden={visibleActiveTab !== "players"}
-          className="planner-rail-tabs__panel planner-rail-tabs__panel--stack"
-        >
-          <PlayersTab />
-        </div>
-
-        <div
           id="rail-panel-routes"
           role="tabpanel"
           aria-labelledby="rail-tab-routes"
@@ -87,6 +77,16 @@ export function PlannerRail({ includeMapTab = false, mapPanel = null }: PlannerR
           className="planner-rail-tabs__panel planner-rail-tabs__panel--stack"
         >
           <TradeRoutesTab />
+        </div>
+
+        <div
+          id="rail-panel-players"
+          role="tabpanel"
+          aria-labelledby="rail-tab-players"
+          hidden={visibleActiveTab !== "players"}
+          className="planner-rail-tabs__panel planner-rail-tabs__panel--stack"
+        >
+          <PlayersTab />
         </div>
 
         <div

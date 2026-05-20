@@ -26,6 +26,7 @@ describe("IslandEditor", () => {
             setMapImage: vi.fn(),
             setMapLocked: vi.fn(),
             setHoveredRoute: vi.fn(),
+            setRoutePreview: vi.fn(),
             setMapViewRegion: vi.fn(),
             setSelectedIsland: vi.fn(),
             selectIslandToggleEditor: vi.fn(),
@@ -53,10 +54,13 @@ describe("IslandEditor", () => {
     );
 
     fireEvent.click(screen.getByRole("button", { name: /Owner: Unowned/ }));
+    const ownerOptions = within(screen.getByRole("listbox", { name: "Owner" })).getAllByRole("option");
+    expect(ownerOptions.at(-1)).toHaveTextContent("Unowned");
+    expect(within(ownerOptions[0]).getByTestId("player-option-color")).toHaveStyle({ backgroundColor: DEFAULT_PLAYERS[0].color });
     fireEvent.click(within(screen.getByRole("listbox", { name: "Owner" })).getByRole("option", { name: "Player" }));
     expect(updateIsland).toHaveBeenCalledWith("lat-1", { ownerId: "player-self" });
 
-    fireEvent.click(screen.getByRole("button", { name: "Add…" }));
+    fireEvent.click(screen.getByRole("button", { name: "+ Add fertility" }));
     expect(document.querySelector(".fertility-ms-popover-layer__backdrop")).not.toBeInTheDocument();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.queryByLabelText("Custom player name")).not.toBeInTheDocument();
@@ -94,6 +98,7 @@ describe("IslandEditor", () => {
             setMapImage: vi.fn(),
             setMapLocked: vi.fn(),
             setHoveredRoute: vi.fn(),
+            setRoutePreview: vi.fn(),
             setMapViewRegion: vi.fn(),
             setSelectedIsland: vi.fn(),
             selectIslandToggleEditor: vi.fn(),
@@ -150,6 +155,7 @@ describe("IslandEditor", () => {
             setMapImage: vi.fn(),
             setMapLocked: vi.fn(),
             setHoveredRoute: vi.fn(),
+            setRoutePreview: vi.fn(),
             setMapViewRegion: vi.fn(),
             setSelectedIsland: vi.fn(),
             selectIslandToggleEditor: vi.fn(),
@@ -206,6 +212,7 @@ describe("IslandEditor", () => {
             setMapImage: vi.fn(),
             setMapLocked: vi.fn(),
             setHoveredRoute: vi.fn(),
+            setRoutePreview: vi.fn(),
             setMapViewRegion: vi.fn(),
             setSelectedIsland: vi.fn(),
             selectIslandToggleEditor: vi.fn(),

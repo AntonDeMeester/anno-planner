@@ -20,16 +20,14 @@ describe("PlayersTab", () => {
             ...initialPlannerState,
             session: {
               ...initialPlannerState.session,
-              players: [
-                ...DEFAULT_PLAYERS,
-                { id: "custom-1", name: "Antony", color: "#123456", type: "custom" },
-              ],
+              players: [...DEFAULT_PLAYERS, { id: "custom-1", name: "Antony", color: "#123456", type: "custom" }],
             },
           },
           actions: {
             setMapImage: vi.fn(),
             setMapLocked: vi.fn(),
             setHoveredRoute: vi.fn(),
+            setRoutePreview: vi.fn(),
             setMapViewRegion: vi.fn(),
             setSelectedIsland: vi.fn(),
             selectIslandToggleEditor: vi.fn(),

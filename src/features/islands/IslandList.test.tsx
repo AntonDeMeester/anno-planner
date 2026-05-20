@@ -40,6 +40,7 @@ function renderIslandList(contextOverrides: Partial<PlannerContextValue> = {}) {
     setMapImage: vi.fn(),
     setMapLocked: vi.fn(),
     setHoveredRoute: vi.fn(),
+    setRoutePreview: vi.fn(),
     setMapViewRegion: vi.fn(),
     setSelectedIsland: vi.fn(),
     selectIslandToggleEditor: vi.fn(),
@@ -166,7 +167,17 @@ describe("IslandList", () => {
     fireEvent.click(screen.getByRole("button", { name: /Fertility: All/ }));
     const fertilityList = within(screen.getByRole("listbox", { name: "Fertility" }));
     expect(fertilityList.getAllByRole("option", { name: "Resin" })).toHaveLength(1);
+    expect(fertilityList.getByTitle("Resin")).toBeInTheDocument();
     expect(screen.queryByRole("option", { name: /Resin \(/ })).not.toBeInTheDocument();
+  });
+
+  it("shows icons in production filter options", () => {
+    renderIslandList();
+
+    fireEvent.click(screen.getByRole("button", { name: /Production: All/ }));
+    const productionList = within(screen.getByRole("listbox", { name: "Production" }));
+    expect(productionList.getByRole("option", { name: "Porridge" })).toBeInTheDocument();
+    expect(productionList.getByTitle("Porridge")).toBeInTheDocument();
   });
 
   it("sorts islands by player order and keeps unowned islands last within each region", () => {
@@ -196,5 +207,29 @@ describe("IslandList", () => {
       "Alpha Unowned",
       "Zeta Unowned",
     ]);
+  });
+
+  it("shows owner filter options in player-list order with color markers and unowned last", () => {
+    renderIslandList({
+      state: {
+        ...initialPlannerState,
+        session: {
+          ...initialPlannerState.session,
+          players: [
+            { id: "player-a", name: "Anton", color: "#c9a227", type: "human" },
+            { id: "player-b", name: "Bianca", color: "#78a0dc", type: "custom" },
+          ],
+          islands: [{ id: "lat-1", name: "Rome", region: "Latium", x: 40, y: 40, fertilities: [], ownerId: "player-a" }],
+        },
+      },
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /Owner: All/ }));
+
+    const options = within(screen.getByRole("listbox", { name: "Owner" })).getAllByRole("option");
+    expect(options.map((option) => option.textContent?.replace("✓", ""))).toEqual(["All", "Anton", "Bianca", "Unowned"]);
+    expect(within(options[1]).getByTestId("player-option-color")).toHaveStyle({ backgroundColor: "#c9a227" });
+    expect(within(options[2]).getByTestId("player-option-color")).toHaveStyle({ backgroundColor: "#78a0dc" });
+    expect(within(options[3]).getByTestId("player-option-color")).toBeInTheDocument();
   });
 });

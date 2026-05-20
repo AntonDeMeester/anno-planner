@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 
 import { usePlannerActions, usePlannerSession, usePlannerUi } from "../../state";
+import { routeWaypointIslandIds } from "../../domain/tradeRoutePath";
 import { IslandMarkers } from "./IslandMarkers";
 import { MapCanvas } from "./MapCanvas";
 import { MapImageActions } from "./MapImageActions";
@@ -13,7 +14,7 @@ import "./MapBoard.css";
 
 export function MapBoard() {
   const session = usePlannerSession();
-  const { mapViewRegion, mapLocked, hoveredRouteId, selectedIslandId } = usePlannerUi();
+  const { mapViewRegion, mapLocked, hoveredRouteId, routePreview, selectedIslandId, editingIslandId } = usePlannerUi();
   const { setMapLocked, setMapViewRegion, setSelectedIsland, selectIslandToggleEditor, moveIsland, addIsland, setMapImage } =
     usePlannerActions();
 
@@ -25,6 +26,21 @@ export function MapBoard() {
   const visibleIslandIds = useMemo(() => new Set(visibleIslands.map((island) => island.id)), [visibleIslands]);
   const playersById = useMemo(() => new Map(session.players.map((player) => [player.id, player])), [session.players]);
   const hoveredRoute = useMemo(() => session.routes.find((route) => route.id === hoveredRouteId), [hoveredRouteId, session.routes]);
+  const activeRoutes = useMemo(() => {
+    if (routePreview) {
+      return [routePreview];
+    }
+    if (hoveredRoute) {
+      return [hoveredRoute];
+    }
+    if (!editingIslandId) {
+      return [];
+    }
+    return session.routes.filter((route) =>
+      route.legs.some((leg) => leg.fromIslandId === editingIslandId || leg.toIslandId === editingIslandId),
+    );
+  }, [editingIslandId, hoveredRoute, routePreview, session.routes]);
+  const connectedIslandIds = useMemo(() => new Set(activeRoutes.flatMap(routeWaypointIslandIds)), [activeRoutes]);
   const interactions = useMapBoardInteractions({
     session,
     mapViewRegion,
@@ -59,7 +75,7 @@ export function MapBoard() {
               onPointerEnd={interactions.endMarkerDrag}
             >
               <RouteOverlay
-                hoveredRoute={hoveredRoute}
+                routes={activeRoutes}
                 islands={session.islands}
                 visibleIslandIds={visibleIslandIds}
                 mapViewRegion={mapViewRegion}
@@ -68,6 +84,7 @@ export function MapBoard() {
                 islands={visibleIslands}
                 playersById={playersById}
                 selectedIslandId={selectedIslandId}
+                connectedIslandIds={connectedIslandIds}
                 onMarkerClick={interactions.handleMarkerClick}
                 onMarkerPointerDown={interactions.handleMarkerPointerDown}
               />

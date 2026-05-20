@@ -17,6 +17,8 @@ export function plannerUiReducer(
       return { ...ui, mapLocked: action.payload };
     case "SET_HOVERED_ROUTE":
       return { ...ui, hoveredRouteId: action.payload };
+    case "SET_ROUTE_PREVIEW":
+      return { ...ui, routePreview: action.payload };
     case "SET_MAP_VIEW_REGION":
       return {
         ...ui,
@@ -72,6 +74,7 @@ export function plannerUiReducer(
         mapViewRegion: "Latium",
         selectedIslandId: null,
         editingIslandId: null,
+        routePreview: null,
         lastRouteError: null,
       };
     case "CLEAR_ROUTE_ERROR":

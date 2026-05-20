@@ -16,7 +16,6 @@ export function PlayersTab() {
   return (
     <section className="panel-card players-tab">
       <h3>Players</h3>
-      <p className="muted">Manage available owners here. Islands can then assign one of these players as owner.</p>
 
       <ul className="players-tab__list" aria-label="Players">
         {session.players.map((player) => {
@@ -25,11 +24,7 @@ export function PlayersTab() {
             <li key={player.id} className="players-tab__item">
               <label className="players-tab__swatch-control">
                 <span className="sr-only">{`Color for ${player.name}`}</span>
-                <input
-                  type="color"
-                  value={player.color}
-                  onChange={(event) => updatePlayer(player.id, { color: event.target.value })}
-                />
+                <input type="color" value={player.color} onChange={(event) => updatePlayer(player.id, { color: event.target.value })} />
                 <span className="players-tab__swatch" style={{ backgroundColor: player.color }} aria-hidden="true" />
               </label>
               <input
@@ -59,7 +54,12 @@ export function PlayersTab() {
               >
                 {isEditing ? <CheckIcon /> : <EditIcon />}
               </button>
-              <button type="button" className="players-tab__remove" onClick={() => removePlayer(player.id)} aria-label={`Remove ${player.name}`}>
+              <button
+                type="button"
+                className="players-tab__remove"
+                onClick={() => removePlayer(player.id)}
+                aria-label={`Remove ${player.name}`}
+              >
                 Remove
               </button>
             </li>

@@ -6,27 +6,12 @@ import type { Island, Player, Region, SupplyChainAssignment } from "../../domain
 import { goodsIconPath } from "../../lib/goodsIcons";
 import { usePlannerActions, usePlannerSession, usePlannerUi } from "../../state";
 import { SelectPopover, type SelectPopoverOption } from "../../ui/SelectPopover";
+import { playerOwnerOptions, UNOWNED_OWNER_FILTER_VALUE } from "../players/playerSelectOptions";
+import { GoodsIcon } from "../supplyChains/GoodsIcon";
 import { getAssignmentPrimaryOutputGood } from "../supplyChains/supplyChainSelection";
+import { sortIslandsByOwnerThenName } from "./islandSorting";
 
 const CHAIN_BY_ID = CHAIN_BY_ID_WITH_OVERRIDES;
-const UNKNOWN_OWNER_ORDER = Number.MAX_SAFE_INTEGER;
-
-function ownerOrderIndex(island: Island, playersById: Map<string, Player>, playerOrderById: Map<string, number>): number {
-  if (!island.ownerId || !playersById.has(island.ownerId)) {
-    return UNKNOWN_OWNER_ORDER;
-  }
-  return playerOrderById.get(island.ownerId) ?? UNKNOWN_OWNER_ORDER;
-}
-
-function sortIslandsByOwnerThenName(islands: Island[], playersById: Map<string, Player>, playerOrderById: Map<string, number>): Island[] {
-  return [...islands].sort((a, b) => {
-    const ownerDelta = ownerOrderIndex(a, playersById, playerOrderById) - ownerOrderIndex(b, playersById, playerOrderById);
-    if (ownerDelta !== 0) {
-      return ownerDelta;
-    }
-    return a.name.localeCompare(b.name, undefined, { sensitivity: "base" });
-  });
-}
 
 function IslandFertilityIcon({ entry }: { entry: FertilityEntry }) {
   const [showImage, setShowImage] = useState(true);
@@ -109,6 +94,24 @@ function IslandProductionStrip({ assignments }: { assignments: SupplyChainAssign
         )}
       </div>
     </div>
+  );
+}
+
+function ProductionFilterOption({ goodName }: { goodName: string }) {
+  return (
+    <span className="island-index__filter-option">
+      <GoodsIcon goodName={goodName} size="sm" />
+      <span>{goodName}</span>
+    </span>
+  );
+}
+
+function FertilityFilterOption({ entry }: { entry: FertilityEntry }) {
+  return (
+    <span className="island-index__filter-option">
+      <IslandFertilityIcon entry={entry} />
+      <span>{entry.label}</span>
+    </span>
   );
 }
 
@@ -238,7 +241,6 @@ export function IslandList() {
   }, [session.assignments]);
 
   const playersById = useMemo(() => new Map(session.players.map((player) => [player.id, player])), [session.players]);
-  const playerOrderById = useMemo(() => new Map(session.players.map((player, index) => [player.id, index])), [session.players]);
 
   const productionOptions = useMemo(() => {
     const goods = new Set<string>();
@@ -252,7 +254,14 @@ export function IslandList() {
   }, [session.assignments]);
 
   const productionSelectOptions = useMemo<SelectPopoverOption[]>(
-    () => [{ value: "All", label: "All" }, ...productionOptions.map((good) => ({ value: good, label: good }))],
+    () => [
+      { value: "All", label: "All" },
+      ...productionOptions.map((good) => ({
+        value: good,
+        label: good,
+        content: <ProductionFilterOption goodName={good} />,
+      })),
+    ],
     [productionOptions],
   );
 
@@ -281,6 +290,7 @@ export function IslandList() {
         value: `${entry.region}:${entry.id}`,
         label: entry.label,
         group: entry.region,
+        content: <FertilityFilterOption entry={entry} />,
       })),
     ],
     [fertilityOptions],
@@ -289,19 +299,18 @@ export function IslandList() {
   const ownerSelectOptions = useMemo<SelectPopoverOption[]>(
     () => [
       { value: "All", label: "All" },
-      { value: "Unowned", label: "Unowned" },
-      ...session.players.map((player) => ({ value: player.id, label: player.name })),
+      ...playerOwnerOptions(session.players, UNOWNED_OWNER_FILTER_VALUE),
     ],
     [session.players],
   );
 
   const islandMatchesFilters = useCallback(
     (island: Island) => {
-      if (ownerFilter === "Unowned" && island.ownerId) {
+      if (ownerFilter === UNOWNED_OWNER_FILTER_VALUE && island.ownerId) {
         return false;
       }
 
-      if (ownerFilter !== "All" && ownerFilter !== "Unowned" && island.ownerId !== ownerFilter) {
+      if (ownerFilter !== "All" && ownerFilter !== UNOWNED_OWNER_FILTER_VALUE && island.ownerId !== ownerFilter) {
         return false;
       }
 
@@ -329,12 +338,12 @@ export function IslandList() {
   );
 
   const filteredLatium = useMemo(
-    () => sortIslandsByOwnerThenName(latium.filter(islandMatchesFilters), playersById, playerOrderById),
-    [latium, islandMatchesFilters, playerOrderById, playersById],
+    () => sortIslandsByOwnerThenName(latium.filter(islandMatchesFilters), session.players),
+    [latium, islandMatchesFilters, session.players],
   );
   const filteredAlbion = useMemo(
-    () => sortIslandsByOwnerThenName(albion.filter(islandMatchesFilters), playersById, playerOrderById),
-    [albion, islandMatchesFilters, playerOrderById, playersById],
+    () => sortIslandsByOwnerThenName(albion.filter(islandMatchesFilters), session.players),
+    [albion, islandMatchesFilters, session.players],
   );
 
   useEffect(() => {

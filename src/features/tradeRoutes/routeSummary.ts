@@ -1,4 +1,5 @@
 import type { Island, TradeRoute } from "../../domain/model";
+import { routeWaypointIslandIds } from "../../domain/tradeRoutePath";
 
 export type RouteSummary = {
   route: TradeRoute;
@@ -23,17 +24,6 @@ function islandLabel(islandsById: Map<string, Island>, id: string | undefined): 
     return UNKNOWN_ISLAND_LABEL;
   }
   return islandsById.get(id)?.name ?? UNKNOWN_ISLAND_LABEL;
-}
-
-function routeWaypointIslandIds(route: TradeRoute): string[] {
-  const ids: string[] = [];
-  for (const leg of route.legs) {
-    if (ids.length === 0 || ids[ids.length - 1] !== leg.fromIslandId) {
-      ids.push(leg.fromIslandId);
-    }
-    ids.push(leg.toIslandId);
-  }
-  return ids;
 }
 
 export function summarizeRoute(route: TradeRoute, islands: Island[]): RouteSummary {

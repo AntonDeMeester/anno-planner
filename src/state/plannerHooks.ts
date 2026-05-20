@@ -55,6 +55,7 @@ export function usePlannerFacade() {
     mapViewRegion: ui.mapViewRegion,
     mapLocked: ui.mapLocked,
     hoveredRouteId: ui.hoveredRouteId,
+    routePreview: ui.routePreview,
     selectedIslandId: ui.selectedIslandId,
     editingIslandId: ui.editingIslandId,
     selectedRegion: ui.selectedRegion as PlannerSession["islands"][number]["region"] | PlannerFilter,

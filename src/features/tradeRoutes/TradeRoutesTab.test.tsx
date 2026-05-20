@@ -51,6 +51,7 @@ function renderTradeRoutesTab(contextOverrides: Partial<PlannerContextValue> = {
     setSelectedIsland: vi.fn(),
     selectIslandToggleEditor: vi.fn(),
     setHoveredRoute: vi.fn(),
+    setRoutePreview: vi.fn(),
     setRegionFilter: vi.fn(),
     setTierFilter: vi.fn(),
     addIsland: vi.fn(),
@@ -116,6 +117,13 @@ describe("TradeRoutesTab", () => {
     expect(screen.queryByText("Beaver Shuttle")).not.toBeInTheDocument();
 
     chooseDropdownOption("To", "Ostia", "All");
+    fireEvent.click(screen.getByRole("button", { name: /Item: All/ }));
+    expect(within(screen.getByRole("listbox", { name: "Item" })).getByTitle("Beavers")).toBeInTheDocument();
+    fireEvent.click(within(screen.getByRole("listbox", { name: "Item" })).getByRole("option", { name: "Beavers" }));
+    expect(screen.queryByText("Grain Loop")).not.toBeInTheDocument();
+    expect(screen.getByText("Beaver Shuttle")).toBeInTheDocument();
+
+    chooseDropdownOption("Item", "Beavers", "All");
     chooseDropdownOption("Item", "All", "Beavers");
     expect(screen.queryByText("Grain Loop")).not.toBeInTheDocument();
     expect(screen.getByText("Beaver Shuttle")).toBeInTheDocument();
@@ -161,6 +169,7 @@ describe("TradeRoutesTab", () => {
         setSelectedIsland: vi.fn(),
         selectIslandToggleEditor: vi.fn(),
         setHoveredRoute,
+        setRoutePreview: vi.fn(),
         setRegionFilter: vi.fn(),
         setTierFilter: vi.fn(),
         addIsland: vi.fn(),
@@ -188,14 +197,131 @@ describe("TradeRoutesTab", () => {
     expect(setHoveredRoute).toHaveBeenCalledWith(null);
   });
 
-  it("opens a route detail screen when clicking its overview row", () => {
-    renderTradeRoutesTab();
+  it("opens a route detail screen and keeps the route preview active on the map", () => {
+    const setRoutePreview = vi.fn();
+    renderTradeRoutesTab({
+      actions: {
+        setMapImage: vi.fn(),
+        setMapLocked: vi.fn(),
+        setMapViewRegion: vi.fn(),
+        setSelectedIsland: vi.fn(),
+        selectIslandToggleEditor: vi.fn(),
+        setHoveredRoute: vi.fn(),
+        setRoutePreview,
+        setRegionFilter: vi.fn(),
+        setTierFilter: vi.fn(),
+        addIsland: vi.fn(),
+        addPlayer: vi.fn(),
+        updatePlayer: vi.fn(),
+        removePlayer: vi.fn(),
+        removeIsland: vi.fn(),
+        updateIsland: vi.fn(),
+        moveIsland: vi.fn(),
+        createAssignment: vi.fn(),
+        removeAssignment: vi.fn(),
+        createRoute: vi.fn(),
+        updateRoute: vi.fn(),
+        removeRoute: vi.fn(),
+        replaceSession: vi.fn(),
+        clearRouteError: vi.fn(),
+      },
+    });
 
     fireEvent.click(screen.getByRole("button", { name: "Open Grain Loop details" }));
 
     expect(screen.getByRole("heading", { name: "Edit route" })).toBeInTheDocument();
     expect(screen.getByLabelText("Name")).toHaveValue("Grain Loop");
     expect(screen.queryByText("Beaver Shuttle")).not.toBeInTheDocument();
+    expect(setRoutePreview).toHaveBeenCalledWith(expect.objectContaining({ id: "route-1" }));
+
+    fireEvent.click(screen.getByRole("button", { name: "Back to routes" }));
+
+    expect(setRoutePreview).toHaveBeenCalledWith(null);
+  });
+
+  it("sorts route island dropdowns by owner and shows owner color markers", () => {
+    renderTradeRoutesTab({
+      state: {
+        ...initialPlannerState,
+        session: {
+          ...initialPlannerState.session,
+          players: [
+            { id: "player-self", name: "Player", color: "#c9a227", type: "human" },
+            { id: "ai-a", name: "AI 1", color: "#78a0dc", type: "ai" },
+          ],
+          islands: [
+            { id: "lat-unowned", name: "Unowned Harbor", region: "Latium", x: 20, y: 20, fertilities: [], ownerId: null },
+            { id: "lat-ai", name: "AI Harbor", region: "Latium", x: 30, y: 30, fertilities: [], ownerId: "ai-a" },
+            { id: "lat-player", name: "Player Harbor", region: "Latium", x: 40, y: 40, fertilities: [], ownerId: "player-self" },
+          ],
+        },
+      },
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Add route" }));
+    fireEvent.click(screen.getByRole("button", { name: /From:/ }));
+
+    const options = within(screen.getByRole("listbox", { name: "From" })).getAllByRole("option");
+    expect(options.map((option) => option.getAttribute("aria-label") ?? option.textContent?.replace("✓", ""))).toEqual([
+      "Select...",
+      "Player Harbor",
+      "AI Harbor",
+      "Unowned Harbor",
+    ]);
+    expect(within(options[1]).getByTestId("route-island-owner-dot")).toHaveStyle({ backgroundColor: "#c9a227" });
+    expect(within(options[2]).getByTestId("route-island-owner-dot")).toHaveStyle({ backgroundColor: "#78a0dc" });
+  });
+
+  it("sorts route island filters by region and owner with owner color markers", () => {
+    renderTradeRoutesTab({
+      state: {
+        ...initialPlannerState,
+        session: {
+          ...initialPlannerState.session,
+          players: [
+            { id: "player-a", name: "Anton", color: "#c9a227", type: "human" },
+            { id: "player-b", name: "Bianca", color: "#78a0dc", type: "custom" },
+          ],
+          islands: [
+            { id: "alb-owned", name: "Albion Owned", region: "Albion", x: 20, y: 20, fertilities: [], ownerId: "player-a" },
+            { id: "lat-unowned", name: "Latium Unowned", region: "Latium", x: 30, y: 30, fertilities: [], ownerId: null },
+            { id: "lat-owned-b", name: "Latium B", region: "Latium", x: 40, y: 40, fertilities: [], ownerId: "player-b" },
+            { id: "lat-owned-a", name: "Latium A", region: "Latium", x: 50, y: 50, fertilities: [], ownerId: "player-a" },
+          ],
+          routes: [
+            { id: "route-a", name: "A", legs: [{ fromIslandId: "lat-unowned", toIslandId: "alb-owned", cargoLines: [] }] },
+            { id: "route-b", name: "B", legs: [{ fromIslandId: "lat-owned-b", toIslandId: "lat-unowned", cargoLines: [] }] },
+            { id: "route-c", name: "C", legs: [{ fromIslandId: "lat-owned-a", toIslandId: "lat-owned-b", cargoLines: [] }] },
+            { id: "route-d", name: "D", legs: [{ fromIslandId: "alb-owned", toIslandId: "missing-island", cargoLines: [] }] },
+          ],
+        },
+      },
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /From: All/ }));
+
+    const fromOptions = within(screen.getByRole("listbox", { name: "From" })).getAllByRole("option");
+    expect(fromOptions.map((option) => option.textContent?.replace("✓", ""))).toEqual([
+      "All",
+      "Latium A",
+      "Latium B",
+      "Latium Unowned",
+      "Albion Owned",
+    ]);
+    expect(within(fromOptions[1]).getByTestId("route-island-owner-dot")).toHaveStyle({ backgroundColor: "#c9a227" });
+    expect(within(fromOptions[2]).getByTestId("route-island-owner-dot")).toHaveStyle({ backgroundColor: "#78a0dc" });
+
+    fireEvent.click(screen.getByRole("button", { name: /From: All/ }));
+    fireEvent.click(screen.getByRole("button", { name: /To: All/ }));
+
+    const toOptions = within(screen.getByRole("listbox", { name: "To" })).getAllByRole("option");
+    expect(toOptions.map((option) => option.textContent?.replace("✓", ""))).toEqual([
+      "All",
+      "Latium B",
+      "Latium Unowned",
+      "Albion Owned",
+      "Unknown island",
+    ]);
   });
 
   it("opens a route detail screen and auto-names untouched new routes", async () => {

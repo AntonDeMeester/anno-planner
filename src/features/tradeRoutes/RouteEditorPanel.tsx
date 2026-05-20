@@ -3,9 +3,10 @@ import { createPortal } from "react-dom";
 
 import { FERTILITIES_BY_REGION } from "../../data/fertilities/catalog";
 import { CHAIN_BY_ID_WITH_OVERRIDES } from "../../data/supplyChains/plannerChains";
-import type { Island, RouteLeg, RoutePickup, SupplyChainAssignment } from "../../domain/model";
+import type { Island, Player, RouteLeg, RoutePickup, SupplyChainAssignment } from "../../domain/model";
 import { MAX_DISTINCT_ROUTE_GOODS } from "../../domain/model";
 import { SelectPopover, type SelectPopoverOption } from "../../ui/SelectPopover";
+import { sortedIslandOptions } from "../islands/islandSelectOptions";
 import { GoodsIcon } from "../supplyChains/GoodsIcon";
 import { distinctPickupGoods, emptyLeg, type RouteFormState } from "./useRouteEditorState";
 
@@ -68,18 +69,19 @@ type LegEditorProps = {
   legIndex: number;
   leg: RouteLeg;
   islands: Island[];
+  players: Player[];
   assignments: SupplyChainAssignment[];
   canRemoveLeg: boolean;
   onRemoveLeg: () => void;
   onChangeLeg: (next: RouteLeg) => void;
 };
 
-function LegEditor({ legIndex, leg, islands, assignments, canRemoveLeg, onRemoveLeg, onChangeLeg }: LegEditorProps) {
+function LegEditor({ legIndex, leg, islands, players, assignments, canRemoveLeg, onRemoveLeg, onChangeLeg }: LegEditorProps) {
   const fromIsland = islands.find((i) => i.id === leg.fromIslandId);
   const toIsland = islands.find((i) => i.id === leg.toIslandId);
   const islandAssignments = assignments.filter((a) => a.islandId === leg.fromIslandId);
   const options = useMemo(() => cargoOptions(fromIsland, islandAssignments), [fromIsland, islandAssignments]);
-  const islandOptions = useMemo(() => islandSelectOptions(islands), [islands]);
+  const islandOptions = useMemo(() => islandSelectOptions(islands, players), [islands, players]);
 
   return (
     <div className="trade-routes-tab__leg panel-card panel-card--muted">
@@ -166,15 +168,8 @@ function LegEditor({ legIndex, leg, islands, assignments, canRemoveLeg, onRemove
   );
 }
 
-function islandSelectOptions(islands: Island[]): SelectPopoverOption[] {
-  return [
-    { value: "", label: "Select..." },
-    ...islands.map((island) => ({
-      value: island.id,
-      label: island.name,
-      group: island.region,
-    })),
-  ];
+function islandSelectOptions(islands: Island[], players: Player[]): SelectPopoverOption[] {
+  return [{ value: "", label: "Select..." }, ...sortedIslandOptions(islands, players)];
 }
 
 function CargoPicker({ disabled, options, onPick }: { disabled: boolean; options: CargoOption[]; onPick: (pickup: RoutePickup) => void }) {
@@ -338,6 +333,7 @@ export function RouteEditorPanel({
   preview,
   lastRouteError,
   islands,
+  players,
   assignments,
   onClose,
   onSave,
@@ -349,6 +345,7 @@ export function RouteEditorPanel({
   preview: { ok: true } | { ok: false; error: string };
   lastRouteError: string | null;
   islands: Island[];
+  players: Player[];
   assignments: SupplyChainAssignment[];
   onClose: () => void;
   onSave: () => void;
@@ -389,6 +386,7 @@ export function RouteEditorPanel({
             legIndex={legIndex}
             leg={leg}
             islands={islands}
+            players={players}
             assignments={assignments}
             canRemoveLeg={form.legs.length > 1}
             onRemoveLeg={() =>
