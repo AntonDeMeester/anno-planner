@@ -1,8 +1,9 @@
 import type { Region } from "../../domain/model";
+import { publicAssetUrl } from "../../lib/publicAssetUrl";
 
 const REGION_TAB_ICONS: Record<Region, string> = {
-  Latium: "/game-assets/regions/latium.webp",
-  Albion: "/game-assets/regions/albion.webp",
+  Latium: publicAssetUrl("/game-assets/regions/latium.webp"),
+  Albion: publicAssetUrl("/game-assets/regions/albion.webp"),
 };
 
 const REGION_TAB_ORDER: Region[] = ["Latium", "Albion"];
