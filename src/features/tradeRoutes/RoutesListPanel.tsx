@@ -1,7 +1,7 @@
 import type { Dispatch, SetStateAction } from "react";
 
 import { MAX_DISTINCT_ROUTE_GOODS, type Island, type Player, type TradeRoute } from "../../domain/model";
-import { TrashIcon } from "../../ui/icons";
+import { PlusIcon, TrashIcon } from "../../ui/icons";
 import { SelectPopover, type SelectPopoverOption } from "../../ui/SelectPopover";
 import {
   sortedIslandOptions,
@@ -129,20 +129,26 @@ export function RoutesListPanel({
 
   return (
     <section className="panel-card">
-      <h3>Routes</h3>
+      <div className="panel-section-header trade-routes-tab__section-header">
+        <h3 className="panel-section-header__title">Routes</h3>
+        <div className="panel-section-actions">
+          <button
+            type="button"
+            className="ui-btn ui-btn--icon ui-btn--primary trade-routes-tab__icon-action"
+            onClick={onOpenNew}
+            aria-label="Add route"
+            title="Add route"
+          >
+            <PlusIcon />
+          </button>
+        </div>
+      </div>
       <p className="muted">
         Each cargo line picks up at the leg start and drops the same good at the leg end (up to {MAX_DISTINCT_ROUTE_GOODS} distinct goods
         per route).
       </p>
-      <div className="trade-routes-tab__toolbar">
-        <button
-          type="button"
-          className="ui-btn ui-btn--primary trade-routes-tab__btn-primary trade-routes-tab__btn-primary--compact"
-          onClick={onOpenNew}
-        >
-          Add route
-        </button>
-        {allRouteSummaries.length > 0 ? (
+      {allRouteSummaries.length > 0 ? (
+        <div className="trade-routes-tab__toolbar">
           <div className="trade-routes-tab__overview-controls">
             <SelectPopover
               className="trade-routes-tab__overview-select"
@@ -175,8 +181,8 @@ export function RoutesListPanel({
               />
             ) : null}
           </div>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
 
       {allRouteSummaries.length === 0 ? (
         <p className="panel-help muted">No routes yet.</p>

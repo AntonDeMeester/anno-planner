@@ -2,7 +2,7 @@ import { useMemo } from "react";
 
 import type { Island } from "../../domain/model";
 import { usePlannerActions, usePlannerSession } from "../../state";
-import { BackIcon } from "../../ui/icons";
+import { BackIcon, TrashIcon } from "../../ui/icons";
 import { SelectPopover, type SelectPopoverOption } from "../../ui/SelectPopover";
 import { playerOwnerOptions } from "../players/playerSelectOptions";
 import { SupplyChainPanel } from "../supplyChains/SupplyChainPanel";
@@ -89,8 +89,8 @@ export function IslandEditor({ island }: IslandEditorProps) {
         </section>
 
         <section className="island-editor__production-summary">
-          <div className="island-editor__section-header">
-            <h4 className="island-editor__section-label">Production</h4>
+          <div className="panel-section-header island-editor__section-header">
+            <h4 className="panel-section-header__title island-editor__section-label">Production</h4>
             <SupplyChainPanel />
           </div>
           <IslandAssignmentList island={island} showTitle={false} />
@@ -117,7 +117,7 @@ export function IslandEditor({ island }: IslandEditorProps) {
 
         <button
           type="button"
-          className="ui-btn ui-btn--danger island-editor__remove-island"
+          className="ui-btn ui-btn--icon ui-btn--danger island-editor__remove-island"
           onClick={() => {
             if (
               window.confirm(
@@ -127,8 +127,10 @@ export function IslandEditor({ island }: IslandEditorProps) {
               removeIsland(island.id);
             }
           }}
+          aria-label="Remove island"
+          title="Remove island"
         >
-          Remove island
+          <TrashIcon />
         </button>
       </div>
     </section>

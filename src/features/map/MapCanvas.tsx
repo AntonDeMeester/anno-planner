@@ -33,8 +33,8 @@ export function MapCanvas({
         <div className={`panel-empty map-placeholder map-placeholder--${mapViewRegion.toLowerCase()}`}>
           <h2>{mapViewRegion} map</h2>
           <p>
-            Use “Choose map image” below the map, and “Remove image” to clear the backdrop for this region. Switch regions with the icons to
-            the left of the map.
+            Use the image action in the map controls to choose or clear the backdrop for this region. Switch regions with the icons to the
+            left of the map.
           </p>
         </div>
       )}

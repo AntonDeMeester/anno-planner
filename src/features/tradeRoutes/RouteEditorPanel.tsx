@@ -5,7 +5,7 @@ import { FERTILITIES_BY_REGION } from "../../data/fertilities/catalog";
 import { CHAIN_BY_ID_WITH_OVERRIDES } from "../../data/supplyChains/plannerChains";
 import type { Island, Player, RouteLeg, RoutePickup, SupplyChainAssignment } from "../../domain/model";
 import { MAX_DISTINCT_ROUTE_GOODS } from "../../domain/model";
-import { BackIcon, CloseIcon } from "../../ui/icons";
+import { BackIcon, CloseIcon, PlusIcon, TrashIcon } from "../../ui/icons";
 import { SelectPopover, type SelectPopoverOption } from "../../ui/SelectPopover";
 import { useAnchoredPopover } from "../../ui/useAnchoredPopover";
 import { sortedIslandOptions } from "../islands/islandSelectOptions";
@@ -90,8 +90,14 @@ function LegEditor({ legIndex, leg, islands, players, assignments, canRemoveLeg,
       <div className="trade-routes-tab__leg-header">
         <h4>Leg {legIndex + 1}</h4>
         {canRemoveLeg ? (
-          <button type="button" className="ui-btn ui-btn--link trade-routes-tab__linkish" onClick={onRemoveLeg}>
-            Remove leg
+          <button
+            type="button"
+            className="ui-btn ui-btn--icon ui-btn--danger trade-routes-tab__icon-action trade-routes-tab__icon-action--danger"
+            onClick={onRemoveLeg}
+            aria-label={`Remove leg ${legIndex + 1}`}
+            title={`Remove leg ${legIndex + 1}`}
+          >
+            <TrashIcon />
           </button>
         ) : null}
       </div>
@@ -256,18 +262,18 @@ function CargoPicker({ disabled, options, onPick }: { disabled: boolean; options
 
   return (
     <div className="trade-routes-tab__add-combined">
-      <span className="trade-routes-tab__add-label">Add fertility or production</span>
       <button
         ref={triggerRef}
         type="button"
-        className="ui-btn trade-routes-tab__picker-trigger"
+        className="ui-btn ui-btn--secondary"
         aria-expanded={visible}
         aria-controls={visible ? listId : undefined}
         aria-haspopup="listbox"
         disabled={disabled || options.length === 0}
         onClick={() => setOpen((value) => !value)}
       >
-        {disabled ? "Select islands first" : options.length === 0 ? "No cargo options" : "Add..."}
+        <PlusIcon />
+        {disabled ? "Select islands first" : options.length === 0 ? "No cargo options" : "Add fertility or production"}
       </button>
       {popover}
     </div>
@@ -356,7 +362,7 @@ export function RouteEditorPanel({
         <div className="trade-routes-tab__toolbar">
           <button
             type="button"
-            className="ui-btn ui-btn--secondary trade-routes-tab__btn-secondary"
+            className="ui-btn ui-btn--secondary"
             onClick={() =>
               setForm((f) => {
                 const lastTo = f.legs[f.legs.length - 1]?.toIslandId ?? "";
@@ -366,7 +372,10 @@ export function RouteEditorPanel({
                 };
               })
             }
+            aria-label="Add leg"
+            title="Add leg"
           >
+            <PlusIcon />
             Add leg
           </button>
         </div>
@@ -383,10 +392,10 @@ export function RouteEditorPanel({
         ) : null}
 
         <div className="trade-routes-tab__form-actions">
-          <button type="button" className="ui-btn ui-btn--primary trade-routes-tab__btn-primary" onClick={onSave} disabled={!preview.ok}>
+          <button type="button" className="ui-btn ui-btn--primary" onClick={onSave} disabled={!preview.ok}>
             Save route
           </button>
-          <button type="button" className="ui-btn ui-btn--ghost trade-routes-tab__btn-ghost" onClick={onClose}>
+          <button type="button" className="ui-btn ui-btn--ghost" onClick={onClose}>
             Cancel
           </button>
         </div>

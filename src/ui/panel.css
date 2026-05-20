@@ -113,6 +113,11 @@
   border-radius: var(--ui-radius-pill);
 }
 
+.ui-btn--icon .ui-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
 .ui-btn--link {
   display: inline;
   padding: 0;
@@ -166,6 +171,26 @@
 .panel-row--selectable:hover,
 .panel-row--selectable:focus-within {
   background: rgba(201, 162, 72, 0.08);
+}
+
+.panel-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.panel-section-header__title {
+  margin: 0;
+  min-width: 0;
+}
+
+.panel-section-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  flex-shrink: 0;
 }
 
 .panel-empty,
@@ -252,10 +277,7 @@
 }
 
 .island-editor__section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  margin-bottom: 0;
 }
 
 .island-editor__section-header .island-editor__section-label {
@@ -275,11 +297,6 @@
   background: rgba(201, 162, 72, 0.12);
   border: 1px dashed rgba(201, 162, 72, 0.5);
   color: #f1d68a;
-  padding: 0.32rem 0.58rem;
-  border-radius: 5px;
-  font: inherit;
-  font-size: 0.74rem;
-  line-height: 1.2;
   cursor: pointer;
 }
 
@@ -870,23 +887,10 @@ button.chain-graph__node {
 }
 
 .fertility-ms__trigger {
-  width: auto;
-  font: inherit;
-  font-size: 0.74rem;
-  line-height: 1.2;
-  text-align: left;
-  padding: 0.32rem 0.58rem;
-  border-radius: 5px;
   border: 1px dashed rgba(201, 162, 72, 0.5);
   background: rgba(201, 162, 72, 0.12);
   color: #f1d68a;
   cursor: pointer;
-}
-
-@media (max-width: 640px) {
-  .fertility-ms__trigger {
-    width: 100%;
-  }
 }
 
 .fertility-ms__trigger:hover:not(:disabled) {
@@ -1186,22 +1190,6 @@ button.chain-graph__node {
   opacity: 0.85;
 }
 
-.island-editor__add-production {
-  align-self: flex-start;
-  background: rgba(201, 162, 72, 0.12);
-  border: 1px dashed rgba(201, 162, 72, 0.5);
-  color: #f1d68a;
-  padding: 0.45rem 0.85rem;
-  border-radius: 5px;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-
-.island-editor__add-production:hover {
-  background: rgba(201, 162, 72, 0.22);
-  border-style: solid;
-}
-
 .island-editor__production {
   display: flex;
   flex-direction: column;
@@ -1310,13 +1298,6 @@ button.chain-graph__node {
 
 .island-assignments__remove {
   flex-shrink: 0;
-  background: transparent;
-  border: 1px solid rgba(201, 162, 72, 0.28);
-  color: #d4d8de;
-  padding: 0.2rem 0.55rem;
-  border-radius: 4px;
-  font-size: 0.74rem;
-  cursor: pointer;
 }
 
 .island-assignments__remove:hover {
@@ -1370,14 +1351,6 @@ button.chain-graph__node {
 
 .island-editor__remove-island {
   align-self: flex-end;
-  font: inherit;
-  font-size: 0.78rem;
-  padding: 0.4rem 0.7rem;
-  border-radius: 5px;
-  border: 1px solid rgba(220, 110, 110, 0.48);
-  background: rgba(80, 24, 24, 0.26);
-  color: #f2b8b8;
-  cursor: pointer;
 }
 
 .island-editor__remove-island:hover {

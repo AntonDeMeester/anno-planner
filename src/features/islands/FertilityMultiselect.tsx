@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 
 import { FERTILITIES_BY_REGION, sortFertilityIdsForDisplay, type FertilityEntry } from "../../data/fertilities/catalog";
 import type { Region } from "../../domain/model";
-import { CheckIcon, CloseIcon } from "../../ui/icons";
+import { CheckIcon, CloseIcon, PlusIcon } from "../../ui/icons";
 import { useAnchoredPopover } from "../../ui/useAnchoredPopover";
 import { FertilityIcon } from "./FertilityIcon";
 
@@ -103,19 +103,21 @@ export function FertilityMultiselect({ label, region, selectedIds, onToggle }: F
 
   return (
     <div className="fertility-ms">
-      <div className="island-editor__section-header">
-        <h4 className="island-editor__section-label">{label}</h4>
+      <div className="panel-section-header island-editor__section-header">
+        <h4 className="panel-section-header__title island-editor__section-label">{label}</h4>
         <button
           ref={triggerRef}
           type="button"
-          className="ui-btn ui-btn--picker fertility-ms__trigger"
+          className="ui-btn ui-btn--icon ui-btn--picker fertility-ms__trigger"
           aria-expanded={menuVisible}
           aria-controls={menuVisible ? listId : undefined}
           aria-haspopup="listbox"
+          aria-label={orderedEntries.length === 0 ? "No fertilities for region" : "Add fertility"}
+          title={orderedEntries.length === 0 ? "No fertilities for region" : "Add fertility"}
           disabled={orderedEntries.length === 0}
           onClick={() => setOpen((v) => !v)}
         >
-          {orderedEntries.length === 0 ? "No fertilities for region" : "+ Add fertility"}
+          <PlusIcon />
         </button>
       </div>
       <ul className="fertility-ms__chips" aria-label="Selected fertilities">

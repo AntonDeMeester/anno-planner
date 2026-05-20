@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { PLANNER_SUPPLY_CHAINS } from "../../data/supplyChains/plannerChains";
 import type { PopulationTier, Region, SupplyChain } from "../../domain/model";
 import { usePlannerActions, usePlannerSession, usePlannerUi } from "../../state";
-import { CloseIcon } from "../../ui/icons";
+import { CloseIcon, PlusIcon } from "../../ui/icons";
 import { useAnchoredPopover } from "../../ui/useAnchoredPopover";
 import { GoodsIcon } from "./GoodsIcon";
 import { filterProducibleSupplyChains, filterSupplyChains } from "./supplyChainSelection";
@@ -81,6 +81,11 @@ export function SupplyChainPanel() {
 
   const visible = open && groupedChains.length > 0;
   const closePopover = useCallback(() => setOpen(false), []);
+  const triggerLabel = selectedIsland
+    ? groupedChains.length === 0
+      ? "All production assigned"
+      : "Add production"
+    : "Open an island first";
 
   const popoverStyle = useAnchoredPopover({
     visible,
@@ -143,14 +148,16 @@ export function SupplyChainPanel() {
       <button
         ref={triggerRef}
         type="button"
-        className="ui-btn ui-btn--picker production-picker__trigger"
+        className="ui-btn ui-btn--icon ui-btn--picker production-picker__trigger"
         aria-expanded={visible}
         aria-controls={visible ? listId : undefined}
         aria-haspopup="listbox"
+        aria-label={triggerLabel}
+        title={triggerLabel}
         disabled={groupedChains.length === 0}
         onClick={() => setOpen((value) => !value)}
       >
-        {selectedIsland ? (groupedChains.length === 0 ? "All production assigned" : "+ Add production") : "Open an island first"}
+        <PlusIcon />
       </button>
       {groupedChains.length === 0 ? (
         <p className="panel-help muted production-picker__hint">

@@ -40,6 +40,43 @@ export function CloseIcon({ className }: IconProps) {
   );
 }
 
+export function ImageIcon({ className }: IconProps) {
+  return (
+    <svg className={iconClassName(className)} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+      <rect x="2.8" y="3.2" width="10.4" height="9.6" rx="1.4" />
+      <path d="m4.4 11 2.7-3 2.1 2.1 1.1-1.2 1.9 2.1" />
+      <path d="M10.6 5.8h.1" />
+    </svg>
+  );
+}
+
+export function LockIcon({ className }: IconProps) {
+  return (
+    <svg className={iconClassName(className)} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+      <rect x="3.8" y="7" width="8.4" height="6" rx="1" />
+      <path d="M5.6 7V5.5a2.4 2.4 0 0 1 4.8 0V7" />
+    </svg>
+  );
+}
+
+export function PlusIcon({ className }: IconProps) {
+  return (
+    <svg className={iconClassName(className)} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+      <path d="M8 3.5v9" />
+      <path d="M3.5 8h9" />
+    </svg>
+  );
+}
+
+export function UnlockIcon({ className }: IconProps) {
+  return (
+    <svg className={iconClassName(className)} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+      <rect x="3.8" y="7" width="8.4" height="6" rx="1" />
+      <path d="M5.6 7V5.5a2.4 2.4 0 0 1 4.2-1.6" />
+    </svg>
+  );
+}
+
 export function EditIcon({ className }: IconProps) {
   return (
     <svg className={iconClassName(className)} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">

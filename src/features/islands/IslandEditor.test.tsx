@@ -60,7 +60,9 @@ describe("IslandEditor", () => {
     fireEvent.click(within(screen.getByRole("listbox", { name: "Owner" })).getByRole("option", { name: "Player" }));
     expect(updateIsland).toHaveBeenCalledWith("lat-1", { ownerId: "player-self" });
 
-    fireEvent.click(screen.getByRole("button", { name: "+ Add fertility" }));
+    const addFertilityButton = screen.getByRole("button", { name: "Add fertility" });
+    expect(addFertilityButton.textContent).toBe("");
+    fireEvent.click(addFertilityButton);
     expect(document.querySelector(".fertility-ms-popover-layer__backdrop")).not.toBeInTheDocument();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.queryByLabelText("Custom player name")).not.toBeInTheDocument();
@@ -129,12 +131,78 @@ describe("IslandEditor", () => {
     expect(screen.getByText("Rome -> Ostia")).toBeInTheDocument();
     expect(screen.getByText("Grain")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Remove island" }));
+    const removeIslandButton = screen.getByRole("button", { name: "Remove island" });
+    expect(removeIslandButton.textContent).toBe("");
+    fireEvent.click(removeIslandButton);
     expect(confirm).toHaveBeenCalledWith(
       "Are you sure you want to delete this island (Rome)? Assignments and routes using it will be removed too.",
     );
     expect(removeIsland).toHaveBeenCalledWith("lat-1");
     confirm.mockRestore();
+  });
+
+  it("removes assigned production with an icon-only row action", () => {
+    const removeAssignment = vi.fn();
+    const island = { id: "lat-1", name: "Rome", region: "Latium" as const, x: 40, y: 40, fertilities: [], ownerId: null };
+    render(
+      <PlannerContext.Provider
+        value={{
+          state: {
+            ...initialPlannerState,
+            session: {
+              ...initialPlannerState.session,
+              islands: [island],
+              assignments: [
+                {
+                  id: "assignment-1",
+                  islandId: "lat-1",
+                  chainId: "latium-porridge",
+                  mode: "full",
+                  stepIds: ["latium-porridge-oat-farm", "latium-porridge-porridge-stand"],
+                },
+              ],
+            },
+            ui: {
+              ...initialPlannerState.ui,
+              selectedIslandId: island.id,
+            },
+          },
+          actions: {
+            setMapImage: vi.fn(),
+            setMapLocked: vi.fn(),
+            setHoveredRoute: vi.fn(),
+            setRoutePreview: vi.fn(),
+            setMapViewRegion: vi.fn(),
+            setSelectedIsland: vi.fn(),
+            selectIslandToggleEditor: vi.fn(),
+            setRegionFilter: vi.fn(),
+            setTierFilter: vi.fn(),
+            addIsland: vi.fn(),
+            addPlayer: vi.fn(),
+            updatePlayer: vi.fn(),
+            removePlayer: vi.fn(),
+            removeIsland: vi.fn(),
+            updateIsland: vi.fn(),
+            moveIsland: vi.fn(),
+            createAssignment: vi.fn(),
+            removeAssignment,
+            createRoute: vi.fn(),
+            updateRoute: vi.fn(),
+            removeRoute: vi.fn(),
+            replaceSession: vi.fn(),
+            clearRouteError: vi.fn(),
+          },
+        }}
+      >
+        <IslandEditor island={island} />
+      </PlannerContext.Provider>,
+    );
+
+    const removeButton = screen.getByRole("button", { name: "Remove Porridge (Porridge)" });
+    expect(removeButton.textContent).toBe("");
+
+    fireEvent.click(removeButton);
+    expect(removeAssignment).toHaveBeenCalledWith("assignment-1");
   });
 
   it("does not remove the island when deletion confirmation is cancelled", () => {
@@ -182,7 +250,9 @@ describe("IslandEditor", () => {
       </PlannerContext.Provider>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Remove island" }));
+    const removeIslandButton = screen.getByRole("button", { name: "Remove island" });
+    expect(removeIslandButton.textContent).toBe("");
+    fireEvent.click(removeIslandButton);
 
     expect(confirm).toHaveBeenCalledWith(
       "Are you sure you want to delete this island (Rome)? Assignments and routes using it will be removed too.",
@@ -239,7 +309,9 @@ describe("IslandEditor", () => {
       </PlannerContext.Provider>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "+ Add production" }));
+    const addProductionButton = screen.getByRole("button", { name: "Add production" });
+    expect(addProductionButton.textContent).toBe("");
+    fireEvent.click(addProductionButton);
 
     const listbox = screen.getByRole("listbox", { name: "Production chains" });
     expect(within(listbox).getByText("Liberti")).toBeInTheDocument();

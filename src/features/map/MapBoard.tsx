@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 
-import { usePlannerActions, usePlannerSession, usePlannerUi } from "../../state";
+import type { Region } from "../../domain/model";
 import { routeWaypointIslandIds } from "../../domain/tradeRoutePath";
+import { usePlannerActions, usePlannerSession, usePlannerUi } from "../../state";
 import { IslandMarkers } from "./IslandMarkers";
 import { MapCanvas } from "./MapCanvas";
 import { MapImageActions } from "./MapImageActions";
@@ -14,7 +15,9 @@ import "./MapBoard.css";
 
 export function MapBoard() {
   const session = usePlannerSession();
-  const { mapViewRegion, mapLocked, hoveredRouteId, routePreview, selectedIslandId, editingIslandId } = usePlannerUi();
+  const ui = usePlannerUi();
+  const mapViewRegion: Region = ui.mapViewRegion;
+  const { mapLocked, hoveredRouteId, routePreview, selectedIslandId, editingIslandId } = ui;
   const { setMapLocked, setMapViewRegion, setSelectedIsland, selectIslandToggleEditor, moveIsland, addIsland, setMapImage } =
     usePlannerActions();
 
@@ -59,12 +62,22 @@ export function MapBoard() {
           <div className="map-board-stack">
             <div className="map-board-stack__top">
               <MapRegionControl mapViewRegion={mapViewRegion} onSelectRegion={interactions.selectMapRegion} />
-              <MapToolbar
-                mapLocked={mapLocked}
-                mapViewRegion={mapViewRegion}
-                onToggleMapLocked={() => setMapLocked(!mapLocked)}
-                onAddIsland={addIsland}
-              />
+              <div className="map-board-stack__actions">
+                <MapToolbar
+                  mapLocked={mapLocked}
+                  mapViewRegion={mapViewRegion}
+                  onToggleMapLocked={() => setMapLocked(!mapLocked)}
+                  onAddIsland={addIsland}
+                />
+                <MapImageActions
+                  mapViewRegion={mapViewRegion}
+                  mapImageUrl={mapImageUrl}
+                  mapUploadError={interactions.mapUploadError}
+                  mapFileInputRef={interactions.mapFileInputRef}
+                  onMapUpload={interactions.handleMapUpload}
+                  onClearMapImage={interactions.handleClearMapImage}
+                />
+              </div>
             </div>
 
             <MapCanvas
@@ -89,15 +102,6 @@ export function MapBoard() {
                 onMarkerPointerDown={interactions.handleMarkerPointerDown}
               />
             </MapCanvas>
-
-            <MapImageActions
-              mapViewRegion={mapViewRegion}
-              mapImageUrl={mapImageUrl}
-              mapUploadError={interactions.mapUploadError}
-              mapFileInputRef={interactions.mapFileInputRef}
-              onMapUpload={interactions.handleMapUpload}
-              onClearMapImage={interactions.handleClearMapImage}
-            />
           </div>
         </div>
       </div>

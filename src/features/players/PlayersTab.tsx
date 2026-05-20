@@ -1,26 +1,31 @@
-import { useState } from "react";
-
 import { usePlannerActions, usePlannerSession } from "../../state";
-import { CheckIcon, EditIcon } from "../../ui/icons";
+import { PlusIcon, TrashIcon } from "../../ui/icons";
 
 import "./playersTab.css";
 
 export function PlayersTab() {
   const session = usePlannerSession();
   const { addPlayer, updatePlayer, removePlayer } = usePlannerActions();
-  const [editingPlayerId, setEditingPlayerId] = useState<string | null>(null);
-  const [draftPlayerName, setDraftPlayerName] = useState("");
-  const [editNewestPlayer, setEditNewestPlayer] = useState(false);
-  const newestPlayerId = session.players.at(-1)?.id ?? null;
-  const effectiveEditingPlayerId = editingPlayerId ?? (editNewestPlayer ? newestPlayerId : null);
 
   return (
     <section className="panel-card players-tab">
-      <h3>Players</h3>
+      <div className="panel-section-header players-tab__header">
+        <h3 className="panel-section-header__title">Players</h3>
+        <div className="panel-section-actions">
+          <button
+            type="button"
+            className="ui-btn ui-btn--icon ui-btn--primary players-tab__add"
+            onClick={() => addPlayer("New player", "#c9a227")}
+            aria-label="Add player"
+            title="Add player"
+          >
+            <PlusIcon />
+          </button>
+        </div>
+      </div>
 
       <ul className="players-tab__list" aria-label="Players">
         {session.players.map((player) => {
-          const isEditing = effectiveEditingPlayerId === player.id;
           return (
             <li key={player.id} className="panel-row panel-row--card players-tab__item">
               <label className="players-tab__swatch-control">
@@ -32,53 +37,22 @@ export function PlayersTab() {
                 className="players-tab__name-input"
                 type="text"
                 aria-label={`Player name for ${player.name}`}
-                value={isEditing ? draftPlayerName : player.name}
-                readOnly={!isEditing}
-                onChange={(event) => setDraftPlayerName(event.target.value)}
+                value={player.name}
+                onChange={(event) => updatePlayer(player.id, { name: event.target.value })}
               />
               <button
                 type="button"
-                className="ui-btn ui-btn--icon players-tab__icon-btn"
-                aria-label={isEditing ? `Save ${player.name}` : `Edit ${player.name}`}
-                onClick={() => {
-                  if (isEditing) {
-                    updatePlayer(player.id, { name: draftPlayerName.trim() || player.name });
-                    setEditingPlayerId(null);
-                    setEditNewestPlayer(false);
-                    setDraftPlayerName("");
-                  } else {
-                    setEditingPlayerId(player.id);
-                    setEditNewestPlayer(false);
-                    setDraftPlayerName(player.name);
-                  }
-                }}
-              >
-                {isEditing ? <CheckIcon /> : <EditIcon />}
-              </button>
-              <button
-                type="button"
-                className="ui-btn ui-btn--danger players-tab__remove"
+                className="ui-btn ui-btn--icon ui-btn--danger players-tab__remove"
                 onClick={() => removePlayer(player.id)}
                 aria-label={`Remove ${player.name}`}
+                title={`Remove ${player.name}`}
               >
-                Remove
+                <TrashIcon />
               </button>
             </li>
           );
         })}
       </ul>
-      <button
-        type="button"
-        className="ui-btn ui-btn--primary players-tab__btn players-tab__add-row"
-        onClick={() => {
-          addPlayer("New player", "#c9a227");
-          setEditingPlayerId(null);
-          setEditNewestPlayer(true);
-          setDraftPlayerName("New player");
-        }}
-      >
-        Add player
-      </button>
     </section>
   );
 }

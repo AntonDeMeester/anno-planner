@@ -95,6 +95,7 @@ describe("TradeRoutesTab", () => {
     expect(within(grainLoopRow).getByRole("button", { name: "Remove Grain Loop" })).toBeInTheDocument();
     expect(within(grainLoopRow).queryByText("Edit")).not.toBeInTheDocument();
     expect(within(grainLoopRow).queryByText("Remove")).not.toBeInTheDocument();
+    expect(within(grainLoopRow).getByRole("button", { name: "Remove Grain Loop" }).textContent).toBe("");
     expect(screen.getByRole("button", { name: /Sort routes: From/ })).toBeInTheDocument();
 
     chooseDropdownOption("Sort routes", "From", "Item");
@@ -258,7 +259,9 @@ describe("TradeRoutesTab", () => {
       },
     });
 
-    fireEvent.click(screen.getByRole("button", { name: "Add route" }));
+    const addRouteButton = screen.getByRole("button", { name: "Add route" });
+    expect(addRouteButton.textContent).toBe("");
+    fireEvent.click(addRouteButton);
     fireEvent.click(screen.getByRole("button", { name: /From:/ }));
 
     const options = within(screen.getByRole("listbox", { name: "From" })).getAllByRole("option");
@@ -334,7 +337,7 @@ describe("TradeRoutesTab", () => {
     expect(screen.queryByText("Grain Loop")).not.toBeInTheDocument();
     expect(screen.queryByLabelText("Filter islands")).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Add..." }));
+    fireEvent.click(screen.getByRole("button", { name: "Add fertility or production" }));
     expect(document.querySelector(".trade-cargo-picker__backdrop")).not.toBeInTheDocument();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     fireEvent.click(await screen.findByRole("option", { name: /Resin/ }));
@@ -347,11 +350,24 @@ describe("TradeRoutesTab", () => {
     expect(screen.getByLabelText("Name")).toHaveValue("Custom route");
   });
 
+  it("shows explicit route editor add-leg text while keeping remove action icon-only", () => {
+    renderTradeRoutesTab();
+
+    fireEvent.click(screen.getByRole("button", { name: "Add route" }));
+
+    const addLegButton = screen.getByRole("button", { name: "Add leg" });
+    expect(addLegButton).toHaveTextContent("Add leg");
+    fireEvent.click(addLegButton);
+
+    const removeLegButton = screen.getByRole("button", { name: "Remove leg 2" });
+    expect(removeLegButton.textContent).toBe("");
+  });
+
   it("clears cargo when changing a leg origin", async () => {
     renderTradeRoutesTab();
 
     fireEvent.click(screen.getByRole("button", { name: "Add route" }));
-    fireEvent.click(screen.getByRole("button", { name: "Add..." }));
+    fireEvent.click(screen.getByRole("button", { name: "Add fertility or production" }));
     fireEvent.click(await screen.findByRole("option", { name: /Resin/ }));
 
     expect(screen.getByText("Resin")).toBeInTheDocument();

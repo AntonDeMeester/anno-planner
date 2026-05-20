@@ -66,6 +66,13 @@ describe("MapBoard", () => {
     expect(screen.queryByRole("button", { name: "Grain Loop" })).not.toBeInTheDocument();
   });
 
+  it("uses icon-only header controls for map actions", () => {
+    renderMapBoard();
+
+    expect(screen.getByRole("button", { name: "Add island" }).textContent).toBe("");
+    expect(screen.getByRole("button", { name: "Choose map image" }).textContent).toBe("");
+  });
+
   it("renders same-region route preview lines only for the hovered route", () => {
     const { container, rerender } = renderMapBoard();
 

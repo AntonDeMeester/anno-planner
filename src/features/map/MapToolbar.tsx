@@ -1,4 +1,5 @@
 import type { Region } from "../../domain/model";
+import { LockIcon, PlusIcon, UnlockIcon } from "../../ui/icons";
 
 export function MapToolbar({
   mapLocked,
@@ -15,20 +16,22 @@ export function MapToolbar({
     <div className="map-toolbar">
       <button
         type="button"
-        className={`ui-btn map-board__lock ${mapLocked ? "is-active" : ""}`}
+        className={`ui-btn ui-btn--icon map-board__lock ${mapLocked ? "is-active" : ""}`}
         onClick={onToggleMapLocked}
         aria-pressed={mapLocked}
+        aria-label={mapLocked ? "Unlock map" : "Lock map"}
         title={mapLocked ? "Unlock island marker dragging" : "Lock island marker dragging"}
       >
-        {mapLocked ? "Map locked" : "Lock map"}
+        {mapLocked ? <UnlockIcon /> : <LockIcon />}
       </button>
       <button
         type="button"
-        className="ui-btn ui-btn--primary map-board__add-island"
+        className="ui-btn ui-btn--icon ui-btn--primary map-board__add-island"
         onClick={onAddIsland}
+        aria-label="Add island"
         title={`Add island in ${mapViewRegion}`}
       >
-        Add island
+        <PlusIcon />
       </button>
     </div>
   );

@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import { CHAIN_BY_ID_WITH_OVERRIDES } from "../../data/supplyChains/plannerChains";
 import type { Island } from "../../domain/model";
 import { usePlannerActions, usePlannerSession } from "../../state";
+import { TrashIcon } from "../../ui/icons";
 import { GoodsIcon } from "../supplyChains/GoodsIcon";
 import { getAssignmentPrimaryOutputGood } from "../supplyChains/supplyChainSelection";
 
@@ -45,11 +46,12 @@ export function IslandAssignmentList({ island, showTitle = true }: { island: Isl
               </div>
               <button
                 type="button"
-                className="ui-btn ui-btn--danger island-assignments__remove"
+                className="ui-btn ui-btn--icon ui-btn--danger island-assignments__remove"
                 onClick={() => removeAssignment(assignment.id)}
                 aria-label={`Remove ${outputGood} (${chain.name})`}
+                title={`Remove ${outputGood}`}
               >
-                Remove
+                <TrashIcon />
               </button>
             </li>
           );

@@ -60,16 +60,18 @@
   pointer-events: auto;
 }
 
-.map-board-stack__bottom {
-  position: relative;
-  z-index: 3;
+.map-board-stack__actions {
+  justify-self: end;
   display: flex;
+  align-items: center;
   justify-content: flex-end;
-  align-items: stretch;
-  width: min(100%, calc(var(--map-disk-max, 92vmin) + 3.5rem));
-  margin: 0 auto;
-  padding-right: 2%;
-  box-sizing: border-box;
+  gap: 0.5rem;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.map-board-stack__actions > * {
+  pointer-events: auto;
 }
 
 .map-region-control {
@@ -89,9 +91,11 @@
 
 .map-region-toggle {
   display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.06rem;
   border-radius: 999px;
   border: 1px solid rgba(201, 162, 72, 0.35);
-  overflow: hidden;
 }
 
 .map-region-toggle__btn {
@@ -106,10 +110,6 @@
   background: rgba(8, 10, 16, 0.85);
   color: #aeb6c2;
   cursor: pointer;
-}
-
-.map-region-toggle__btn + .map-region-toggle__btn {
-  border-left: 1px solid rgba(201, 162, 72, 0.25);
 }
 
 .map-region-toggle__btn.is-active {
@@ -159,16 +159,10 @@
 
 .map-board__lock,
 .map-board__add-island {
-  font: inherit;
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 0.35rem 0.65rem;
-  border-radius: 999px;
   border: 1px solid rgba(201, 162, 72, 0.55);
   background: rgba(6, 8, 12, 0.92);
   backdrop-filter: blur(6px);
   color: #f2e6c8;
-  cursor: pointer;
   box-shadow:
     0 2px 14px rgba(0, 0, 0, 0.35),
     0 0 0 1px rgba(0, 0, 0, 0.25);
@@ -220,15 +214,7 @@
 }
 
 .map-board__action-btn {
-  font: inherit;
-  font-size: 0.74rem;
-  font-weight: 600;
-  padding: 0.4rem 0.55rem;
-  border-radius: 6px;
-  cursor: pointer;
   border: 1px solid transparent;
-  width: auto;
-  white-space: nowrap;
 }
 
 .map-board__action-btn--primary {
@@ -279,8 +265,13 @@
   }
 
   .map-toolbar,
-  .map-region-control {
+  .map-region-control,
+  .map-board-stack__actions {
     justify-self: stretch;
+  }
+
+  .map-board-stack__actions {
+    justify-content: space-between;
   }
 
   .map-toolbar {
@@ -295,13 +286,8 @@
     gap: 0.35rem;
   }
 
-  .map-board-stack__bottom {
-    margin: 0.45rem auto 0;
-    padding-right: 0;
-  }
-
   .map-board__map-actions {
-    width: 100%;
+    width: auto;
   }
 }
 
