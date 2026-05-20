@@ -12,7 +12,7 @@
       { "guid": 2087, "label": "Sturgeon", "icon": "/game-assets/goods/sturgeon.png" },
       { "guid": 8561, "label": "Sandarac Wood", "icon": "/game-assets/goods/sandarac_wood.png" },
       { "guid": 2071, "label": "Lavender", "icon": "/game-assets/goods/lavender.png" },
-      { "guid": 2179, "label": "Marble", "icon": "/game-assets/goods/marble.png" },
+      { "guid": 2179, "label": "Uncut Marble", "icon": "/game-assets/goods/raw_marble.png" },
       { "guid": 31697, "label": "Gold Ore", "icon": "/game-assets/goods/gold_ore.png" },
       { "guid": 2080, "label": "Iron Ore", "icon": "/game-assets/goods/iron_ore.png" },
       { "guid": 8563, "label": "Minerals", "icon": "/game-assets/goods/minerals.png" }

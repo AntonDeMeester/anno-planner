@@ -31,7 +31,7 @@ type CreateRoutePayload = Omit<TradeRoute, "id">;
 type CreatePlayerPayload = Pick<Player, "name" | "color">;
 
 export type PlannerAction =
-  | { type: "SET_MAP_IMAGE"; payload: string | null }
+  | { type: "SET_REGION_MAP_IMAGE"; payload: { region: Region; url: string | null } }
   | { type: "SET_MAP_LOCKED"; payload: boolean }
   | { type: "SET_HOVERED_ROUTE"; payload: string | null }
   | { type: "SET_ROUTE_PREVIEW"; payload: TradeRoute | null }
@@ -91,7 +91,7 @@ export function plannerReducer(state: PlannerState, action: PlannerAction): Plan
 }
 
 export type PlannerActionApi = {
-  setMapImage: (url: string | null) => void;
+  setMapImage: (image: File | string | null) => void;
   setMapLocked: (locked: boolean) => void;
   setHoveredRoute: (routeId: string | null) => void;
   setRoutePreview: (route: TradeRoute | null) => void;

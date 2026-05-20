@@ -1,43 +1,88 @@
-import { useEffect, useMemo, useReducer, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useReducer, useRef, type ReactNode } from "react";
 
-import { migrateSession } from "../lib/sessionIO";
+import { REGION_OPTIONS } from "../domain/model";
+import { indexedDbMapImageStore, type PlannerMapImageStore } from "./mapImageStore";
 import { PlannerActionsContext, PlannerSessionContext, PlannerUiContext } from "./plannerContext";
-import { initialPlannerState, plannerReducer, SESSION_STORAGE_KEY, type PlannerActionApi, type PlannerState } from "./plannerReducer";
+import { loadPlannerStateFromStorage, persistPlannerSession } from "./plannerPersistence";
+import { initialPlannerState, plannerReducer, type PlannerActionApi, type PlannerState } from "./plannerReducer";
 
 type PlannerProviderProps = {
   children: ReactNode;
+  mapImageStore?: PlannerMapImageStore;
 };
 
 function loadInitialState(): PlannerState {
-  const raw = localStorage.getItem(SESSION_STORAGE_KEY);
-  if (!raw) {
-    return initialPlannerState;
-  }
-
   try {
-    const parsed = JSON.parse(raw) as unknown;
-    const session = migrateSession(parsed);
-    return {
-      ...initialPlannerState,
-      session,
-      ui: {
-        ...initialPlannerState.ui,
-        selectedIslandId: null,
-        editingIslandId: null,
-      },
-    };
+    return loadPlannerStateFromStorage(localStorage);
   } catch (err) {
     console.error("anno-planner: saved session JSON could not be read; starting fresh.", err);
     return initialPlannerState;
   }
 }
 
-export function PlannerProvider({ children }: PlannerProviderProps) {
+function canCreateObjectUrl(): boolean {
+  return typeof URL.createObjectURL === "function";
+}
+
+export function PlannerProvider({ children, mapImageStore = indexedDbMapImageStore }: PlannerProviderProps) {
   const [state, dispatch] = useReducer(plannerReducer, undefined, loadInitialState);
+  const stateRef = useRef(state);
+  const activeMapImageUrlsRef = useRef(new Set<string>());
+
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
+
+  const revokeTrackedMapImageUrl = useCallback((url: string | null) => {
+    if (!url || !activeMapImageUrlsRef.current.delete(url) || typeof URL.revokeObjectURL !== "function") {
+      return;
+    }
+    URL.revokeObjectURL(url);
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    const activeMapImageUrls = activeMapImageUrlsRef.current;
+
+    void mapImageStore
+      .loadAll()
+      .then((images) => {
+        if (cancelled || !canCreateObjectUrl()) {
+          return;
+        }
+
+        for (const region of REGION_OPTIONS) {
+          const image = images[region];
+          if (!image) {
+            continue;
+          }
+
+          const objectUrl = URL.createObjectURL(image);
+          activeMapImageUrls.add(objectUrl);
+          revokeTrackedMapImageUrl(stateRef.current.session.mapImageByRegion[region]);
+          dispatch({ type: "SET_REGION_MAP_IMAGE", payload: { region, url: objectUrl } });
+        }
+      })
+      .catch((err) => {
+        console.error("anno-planner: failed to load saved map images", err);
+      });
+
+    return () => {
+      cancelled = true;
+      if (typeof URL.revokeObjectURL !== "function") {
+        activeMapImageUrls.clear();
+        return;
+      }
+      for (const url of activeMapImageUrls) {
+        URL.revokeObjectURL(url);
+      }
+      activeMapImageUrls.clear();
+    };
+  }, [mapImageStore, revokeTrackedMapImageUrl]);
 
   useEffect(() => {
     try {
-      localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(state.session));
+      persistPlannerSession(localStorage, state.session);
     } catch (err) {
       console.error("anno-planner: failed to persist session (storage full or blocked)", err);
     }
@@ -45,7 +90,31 @@ export function PlannerProvider({ children }: PlannerProviderProps) {
 
   const actions: PlannerActionApi = useMemo(
     () => ({
-      setMapImage: (url) => dispatch({ type: "SET_MAP_IMAGE", payload: url }),
+      setMapImage: (image) => {
+        const region = stateRef.current.ui.mapViewRegion;
+        const previousUrl = stateRef.current.session.mapImageByRegion[region];
+
+        if (image instanceof Blob) {
+          const objectUrl = canCreateObjectUrl() ? URL.createObjectURL(image) : null;
+          if (objectUrl) {
+            activeMapImageUrlsRef.current.add(objectUrl);
+          }
+          revokeTrackedMapImageUrl(previousUrl);
+          dispatch({ type: "SET_REGION_MAP_IMAGE", payload: { region, url: objectUrl } });
+          void mapImageStore.save(region, image).catch((err) => {
+            console.error("anno-planner: failed to save map image", err);
+          });
+          return;
+        }
+
+        revokeTrackedMapImageUrl(previousUrl);
+        dispatch({ type: "SET_REGION_MAP_IMAGE", payload: { region, url: image } });
+        if (image == null) {
+          void mapImageStore.remove(region).catch((err) => {
+            console.error("anno-planner: failed to remove saved map image", err);
+          });
+        }
+      },
       setMapLocked: (locked) => dispatch({ type: "SET_MAP_LOCKED", payload: locked }),
       setHoveredRoute: (routeId) => dispatch({ type: "SET_HOVERED_ROUTE", payload: routeId }),
       setRoutePreview: (route) => dispatch({ type: "SET_ROUTE_PREVIEW", payload: route }),
@@ -77,7 +146,7 @@ export function PlannerProvider({ children }: PlannerProviderProps) {
       replaceSession: (session) => dispatch({ type: "REPLACE_SESSION", payload: session }),
       clearRouteError: () => dispatch({ type: "CLEAR_ROUTE_ERROR" }),
     }),
-    [dispatch],
+    [mapImageStore, revokeTrackedMapImageUrl],
   );
 
   return (

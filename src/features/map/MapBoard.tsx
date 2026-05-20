@@ -45,8 +45,6 @@ export function MapBoard() {
   }, [editingIslandId, hoveredRoute, routePreview, session.routes]);
   const connectedIslandIds = useMemo(() => new Set(activeRoutes.flatMap(routeWaypointIslandIds)), [activeRoutes]);
   const interactions = useMapBoardInteractions({
-    session,
-    mapViewRegion,
     mapLocked,
     setMapImage,
     setMapViewRegion,

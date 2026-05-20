@@ -43,7 +43,10 @@ function addIsland(state: PlannerState): SessionReduction {
   };
 }
 
-function updateIsland(session: PlannerSession, payload: { islandId: string; patch: Partial<PlannerSession["islands"][number]> }): PlannerSession {
+function updateIsland(
+  session: PlannerSession,
+  payload: { islandId: string; patch: Partial<PlannerSession["islands"][number]> },
+): PlannerSession {
   return withSortedIslands({
     ...session,
     islands: session.islands.map((island) => {
@@ -80,7 +83,9 @@ function upsertAssignment(
     stepIds: string[];
   },
 ): PlannerSession {
-  const existing = session.assignments.find((assignment) => assignment.islandId === payload.islandId && assignment.chainId === payload.chainId);
+  const existing = session.assignments.find(
+    (assignment) => assignment.islandId === payload.islandId && assignment.chainId === payload.chainId,
+  );
   const assignment = {
     id: existing?.id ?? makeId("assignment"),
     islandId: payload.islandId,
@@ -146,18 +151,16 @@ function updateRoute(session: PlannerSession, route: TradeRoute): SessionReducti
 
 export function plannerSessionReducer(state: PlannerState, action: PlannerAction): SessionReduction | null {
   switch (action.type) {
-    case "SET_MAP_IMAGE": {
-      const region = state.ui.mapViewRegion;
+    case "SET_REGION_MAP_IMAGE":
       return {
         session: {
           ...state.session,
           mapImageByRegion: {
             ...state.session.mapImageByRegion,
-            [region]: action.payload,
+            [action.payload.region]: action.payload.url,
           },
         },
       };
-    }
     case "ADD_ISLAND":
       return addIsland(state);
     case "ADD_PLAYER":
@@ -197,7 +200,9 @@ export function plannerSessionReducer(state: PlannerState, action: PlannerAction
         session: withSortedIslands({
           ...state.session,
           islands: state.session.islands.map((island) =>
-            island.id === action.payload.islandId ? { ...island, x: clampPercent(action.payload.x), y: clampPercent(action.payload.y) } : island,
+            island.id === action.payload.islandId
+              ? { ...island, x: clampPercent(action.payload.x), y: clampPercent(action.payload.y) }
+              : island,
           ),
         }),
       };

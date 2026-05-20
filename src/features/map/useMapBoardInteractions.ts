@@ -1,7 +1,6 @@
 import { useRef, useState, type ChangeEvent, type PointerEvent as ReactPointerEvent } from "react";
 
-import type { PlannerSession, Region } from "../../domain/model";
-import { readFileAsDataUrl } from "../../lib/fileToDataUrl";
+import type { Region } from "../../domain/model";
 import { validateMapUploadFile } from "../../lib/mapUpload";
 
 function toPercent(value: number, max: number): number {
@@ -12,10 +11,8 @@ function toPercent(value: number, max: number): number {
 }
 
 type UseMapBoardInteractionsArgs = {
-  session: PlannerSession;
-  mapViewRegion: Region;
   mapLocked: boolean;
-  setMapImage: (url: string | null) => void;
+  setMapImage: (image: File | string | null) => void;
   setMapViewRegion: (region: Region) => void;
   setSelectedIsland: (islandId: string | null) => void;
   selectIslandToggleEditor: (islandId: string) => void;
@@ -23,8 +20,6 @@ type UseMapBoardInteractionsArgs = {
 };
 
 export function useMapBoardInteractions({
-  session,
-  mapViewRegion,
   mapLocked,
   setMapImage,
   setMapViewRegion,
@@ -69,28 +64,12 @@ export function useMapBoardInteractions({
     }
 
     setMapUploadError(null);
-    const previous = session.mapImageByRegion[mapViewRegion];
-    void readFileAsDataUrl(file)
-      .then((dataUrl) => {
-        if (previous?.startsWith("blob:")) {
-          URL.revokeObjectURL(previous);
-        }
-        setMapImage(dataUrl);
-      })
-      .catch(() => {
-        setMapUploadError("Could not read that image. Try a smaller PNG or JPG.");
-      })
-      .finally(() => {
-        event.target.value = "";
-      });
+    setMapImage(file);
+    event.target.value = "";
   };
 
   const handleClearMapImage = () => {
     setMapUploadError(null);
-    const previous = session.mapImageByRegion[mapViewRegion];
-    if (previous?.startsWith("blob:")) {
-      URL.revokeObjectURL(previous);
-    }
     setMapImage(null);
   };
 
