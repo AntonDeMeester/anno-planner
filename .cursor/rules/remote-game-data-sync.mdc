@@ -1,0 +1,11 @@
+---
+description: Never run remote game-data sync without explicit user request
+alwaysApply: true
+---
+
+# Remote game data and assets (Anno 117 Planner)
+
+- **Do not** run `scripts/sync-game-data.sh`, `scripts/download-icons.sh`, or `scripts/extract-chains.mjs` unless the **user explicitly asked** in this conversation to refresh or download upstream calculator / asset data.
+- These scripts **require** `ALLOW_REMOTE_GAME_DATA_SYNC=1`, **fetch third-party URLs**, and **overwrite tracked files** under `public/game-assets/`, `src/data/supplyChains/`, and `src/data/game/`.
+- **Never** add them to CI, production deploy pipelines, Docker image builds, Vite `build`/`dev` hooks, or any automated “fix” path. The production app must **not** auto-download game data or assets at runtime or deploy time.
+- Fertility definitions live in **`src/data/fertilities/fertilities.json`** (curated); they are **not** produced by the sync script.

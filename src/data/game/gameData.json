@@ -1,0 +1,6095 @@
+{
+  "_meta": {
+    "source": "anno-mods/anno-117-calculator",
+    "sourceUrl": "https://github.com/anno-mods/anno-117-calculator",
+    "license": "MIT (code), Game assets © Ubisoft",
+    "extractedAt": "2026-05-19T15:55:45.133Z",
+    "game": "Anno 117: Pax Romana"
+  },
+  "regions": [
+    {
+      "id": "Roman",
+      "name": "Latium",
+      "guid": 3225
+    },
+    {
+      "id": "Celtic",
+      "name": "Albion",
+      "guid": 6626
+    }
+  ],
+  "populationTiers": [
+    {
+      "guid": 1499,
+      "name": "Liberti",
+      "internalName": "Population Level Roman 01 Peasants",
+      "regions": [
+        "Roman"
+      ]
+    },
+    {
+      "guid": 1496,
+      "name": "Plebeians",
+      "internalName": "Population Level Roman 02 Plebeians",
+      "regions": [
+        "Roman"
+      ]
+    },
+    {
+      "guid": 1497,
+      "name": "Equites",
+      "internalName": "Population Level Roman 03 Equites",
+      "regions": [
+        "Roman"
+      ]
+    },
+    {
+      "guid": 1498,
+      "name": "Patricians",
+      "internalName": "Population Level Roman 04 Patricians",
+      "regions": [
+        "Roman"
+      ]
+    },
+    {
+      "guid": 1503,
+      "name": "Mercators",
+      "internalName": "Population Level Roman Celtic 02 Merchants",
+      "regions": [
+        "Celtic"
+      ]
+    },
+    {
+      "guid": 1504,
+      "name": "Nobles",
+      "internalName": "Population Level Roman Celtic 03 Nobles",
+      "regions": [
+        "Celtic"
+      ]
+    },
+    {
+      "guid": 1500,
+      "name": "Waders",
+      "internalName": "Population Level Celtic 01 Tribesmen",
+      "regions": [
+        "Celtic"
+      ]
+    },
+    {
+      "guid": 1501,
+      "name": "Smiths",
+      "internalName": "Population Level Celtic 02 Smiths",
+      "regions": [
+        "Celtic"
+      ]
+    },
+    {
+      "guid": 1502,
+      "name": "Aldermen",
+      "internalName": "Population Level Celtic 03 Mystics",
+      "regions": [
+        "Celtic"
+      ]
+    }
+  ],
+  "products": [
+    {
+      "guid": 1010017,
+      "name": "Denarii",
+      "regions": [],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 91372,
+      "name": "Officium Permit",
+      "regions": [],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 93770,
+      "name": "Depot Permit",
+      "regions": [],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 93771,
+      "name": "Shrine Permit",
+      "regions": [],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 108222,
+      "name": "Garrison Auxilia Available",
+      "regions": [],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 108223,
+      "name": "Garrison Archers Available",
+      "regions": [],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 108224,
+      "name": "Garrison Cavalry Available",
+      "regions": [],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2088,
+      "name": "Sardines",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2089,
+      "name": "Mackerel",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2090,
+      "name": "Salt",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 3158,
+      "name": "Murex Snails",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2091,
+      "name": "Silica",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2112,
+      "name": "Oysters",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2068,
+      "name": "Oats",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 31694,
+      "name": "Hemp",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2069,
+      "name": "Wheat",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2071,
+      "name": "Lavender",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2072,
+      "name": "Olives",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2070,
+      "name": "Grapes",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2063,
+      "name": "Flax",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 8561,
+      "name": "Sandarac Wood",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2077,
+      "name": "Wood",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2085,
+      "name": "Coal",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 31695,
+      "name": "Resin",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2076,
+      "name": "Honeycombs",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2080,
+      "name": "Iron Ore",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2078,
+      "name": "Limestone",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2084,
+      "name": "Uncut Marble",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 8563,
+      "name": "Minerals",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2073,
+      "name": "Sheep",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2074,
+      "name": "Pigs",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2075,
+      "name": "Horses",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2086,
+      "name": "Clay",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2087,
+      "name": "Sturgeon",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 31697,
+      "name": "Gold Ore",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2110,
+      "name": "Leather",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2180,
+      "name": "Tyrian Purple",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2132,
+      "name": "Lard",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2121,
+      "name": "Cloth",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2123,
+      "name": "Ornate Wood",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 8562,
+      "name": "Cushions",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2135,
+      "name": "String",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2115,
+      "name": "Iron",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2117,
+      "name": "Glass",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2124,
+      "name": "Pigments",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 31698,
+      "name": "Gold",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2119,
+      "name": "Flour",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 8558,
+      "name": "Caviar",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2136,
+      "name": "Porridge",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2137,
+      "name": "Bread",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2139,
+      "name": "Garum",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2138,
+      "name": "Wine",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2140,
+      "name": "Oysters with Caviar",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2141,
+      "name": "Tunics",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2142,
+      "name": "Pileus",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2143,
+      "name": "Soap",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2144,
+      "name": "Sandals",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2145,
+      "name": "Togas",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2146,
+      "name": "Necklaces",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2150,
+      "name": "Writing Tablets",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2151,
+      "name": "Fine Glass",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2147,
+      "name": "Loungers",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2149,
+      "name": "Olive Oil",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 31700,
+      "name": "Amphorae",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2166,
+      "name": "Standing Lyres",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2174,
+      "name": "Timber",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": true
+    },
+    {
+      "guid": 2176,
+      "name": "Tiles",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": true
+    },
+    {
+      "guid": 2178,
+      "name": "Concrete",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": true
+    },
+    {
+      "guid": 2179,
+      "name": "Marble",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": true
+    },
+    {
+      "guid": 2152,
+      "name": "Mosaics",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": true
+    },
+    {
+      "guid": 2171,
+      "name": "Rope",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": true
+    },
+    {
+      "guid": 2172,
+      "name": "Sails",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": true
+    },
+    {
+      "guid": 2173,
+      "name": "Weapons",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": true
+    },
+    {
+      "guid": 13810,
+      "name": "Armour",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": true
+    },
+    {
+      "guid": 8420,
+      "name": "Seashells",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2097,
+      "name": "Cockles",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2106,
+      "name": "Small Birds",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2079,
+      "name": "Silver Ore",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 31701,
+      "name": "Herbs",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 31704,
+      "name": "Head Piece",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2129,
+      "name": "Silver",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2133,
+      "name": "Bird Tongues",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 8405,
+      "name": "Sausages",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2155,
+      "name": "Bird Tongues in Aspic",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2156,
+      "name": "Brooches",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 31708,
+      "name": "Wigs",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2162,
+      "name": "Handmirrors",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 7985,
+      "name": "Saltwort",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2093,
+      "name": "Barley",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2094,
+      "name": "Dye Plants",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2103,
+      "name": "Reeds",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2102,
+      "name": "Mud",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2105,
+      "name": "Ochs",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2108,
+      "name": "Eels",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 31702,
+      "name": "Beavers",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2100,
+      "name": "Tin Ore",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2099,
+      "name": "Copper Ore",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2101,
+      "name": "Granite Block",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 8404,
+      "name": "Ponies",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2126,
+      "name": "Celtic Green",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 31703,
+      "name": "Saltwash",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2128,
+      "name": "Chassis",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2127,
+      "name": "Bronze",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2131,
+      "name": "Malt",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2153,
+      "name": "Cheese",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2154,
+      "name": "Beer",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 31768,
+      "name": "Roast Beef",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2159,
+      "name": "Reed Shoes",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2158,
+      "name": "Trousers",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2161,
+      "name": "Cloaks",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2157,
+      "name": "Torcs",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 31707,
+      "name": "Fur Hats",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 55954,
+      "name": "Drinking Horns",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 31706,
+      "name": "Clan Shields",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2163,
+      "name": "Chariots",
+      "regions": [
+        "Roman",
+        "Celtic"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 2169,
+      "name": "Wattle & Daub",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": true
+    },
+    {
+      "guid": 31709,
+      "name": "Granite",
+      "regions": [
+        "Celtic"
+      ],
+      "isConstructionMaterial": true
+    },
+    {
+      "guid": 145102,
+      "name": "Obsidian",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 145220,
+      "name": "Statuettes",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    },
+    {
+      "guid": 145221,
+      "name": "Latrunculi Sets",
+      "regions": [
+        "Roman"
+      ],
+      "isConstructionMaterial": false
+    }
+  ],
+  "factories": [
+    {
+      "guid": 2955,
+      "name": "Fishing Hut",
+      "internalName": "Production Coast Roman Sardines",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2088,
+          "productName": "Sardines",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 6
+        },
+        {
+          "productGuid": 2181,
+          "productName": "Libertus Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 2956,
+      "name": "Scomber's Shack",
+      "internalName": "Production Coast Roman Mackerels",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2089,
+          "productName": "Mackerel",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2181,
+          "productName": "Libertus Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 2957,
+      "name": "Salt Ponds",
+      "internalName": "Production Coast Roman Salt",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2090,
+          "productName": "Salt",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 8580,
+      "name": "Snailery",
+      "internalName": "Production Coast Roman Sea Snails",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 3158,
+          "productName": "Murex Snails",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2181,
+          "productName": "Libertus Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 2958,
+      "name": "Sand Refinery",
+      "internalName": "Production Coast Roman Silica",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 45,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2091,
+          "productName": "Silica",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 8586,
+      "name": "Oyster Bed",
+      "internalName": "Production Coast Roman Oysters",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2112,
+          "productName": "Oysters",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 12
+        },
+        {
+          "productGuid": 2181,
+          "productName": "Libertus Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 2994,
+      "name": "Tannery",
+      "internalName": "Production Chemical Roman Leather",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2074,
+          "productName": "Pigs",
+          "amount": 1
+        },
+        {
+          "productGuid": 2090,
+          "productName": "Salt",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2110,
+          "productName": "Leather",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 2999,
+      "name": "Dye Works",
+      "internalName": "Production Chemical Roman Tyrian Purple",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 120,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 3158,
+          "productName": "Murex Snails",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2180,
+          "productName": "Tyrian Purple",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 12
+        },
+        {
+          "productGuid": 2185,
+          "productName": "Equites Workforce",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "guid": 31756,
+      "name": "Renderer",
+      "internalName": "Production Chemical Roman Fat",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2074,
+          "productName": "Pigs",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2132,
+          "productName": "Lard",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 3079,
+      "name": "Weaver",
+      "internalName": "Production Crafts Roman Cloth",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 120,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2063,
+          "productName": "Flax",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2121,
+          "productName": "Cloth",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 12
+        },
+        {
+          "productGuid": 2185,
+          "productName": "Equites Workforce",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "guid": 3081,
+      "name": "Gilder",
+      "internalName": "Production Crafts Roman Ornate Wood",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 8561,
+          "productName": "Sandarac Wood",
+          "amount": 1
+        },
+        {
+          "productGuid": 31698,
+          "productName": "Gold",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2123,
+          "productName": "Ornate Wood",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 14
+        },
+        {
+          "productGuid": 2186,
+          "productName": "Patrician Workforce",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "guid": 8887,
+      "name": "Cushion Stuffer",
+      "internalName": "Production Crafts Roman Cushions",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2063,
+          "productName": "Flax",
+          "amount": 1
+        },
+        {
+          "productGuid": 2180,
+          "productName": "Tyrian Purple",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 8562,
+          "productName": "Cushions",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 16
+        },
+        {
+          "productGuid": 2186,
+          "productName": "Patrician Workforce",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "guid": 5481,
+      "name": "Stringer",
+      "internalName": "Production Craft Roman Strings",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2073,
+          "productName": "Sheep",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2135,
+          "productName": "String",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 14
+        },
+        {
+          "productGuid": 2186,
+          "productName": "Patrician Workforce",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "guid": 3070,
+      "name": "Furnace",
+      "internalName": "Production Heavy Roman Iron",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2080,
+          "productName": "Iron Ore",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2115,
+          "productName": "Iron",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 3082,
+      "name": "Mineral Crusher",
+      "internalName": "Production Heavy Roman Pigments",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 8563,
+          "productName": "Minerals",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2124,
+          "productName": "Pigments",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 31755,
+      "name": "Goldsmith",
+      "internalName": "Production Heavy Roman Gold",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 31697,
+          "productName": "Gold Ore",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 31698,
+          "productName": "Gold",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 26
+        },
+        {
+          "productGuid": 2186,
+          "productName": "Patrician Workforce",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "guid": 8893,
+      "name": "Fish Gutter",
+      "internalName": "Production Ingredient Roman Caviar",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 45,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2087,
+          "productName": "Sturgeon",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 8558,
+          "productName": "Caviar",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 30
+        },
+        {
+          "productGuid": 2186,
+          "productName": "Patrician Workforce",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "guid": 3171,
+      "name": "Porridge Stand",
+      "internalName": "Production Food Roman Porridge",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2068,
+          "productName": "Oats",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2136,
+          "productName": "Porridge",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2181,
+          "productName": "Libertus Workforce",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "guid": 3174,
+      "name": "Bakery",
+      "internalName": "Production Food Roman Bread",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2119,
+          "productName": "Flour",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2137,
+          "productName": "Bread",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 14
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 3185,
+      "name": "Garum Works",
+      "internalName": "Production Food Roman Garum",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2089,
+          "productName": "Mackerel",
+          "amount": 1
+        },
+        {
+          "productGuid": 2090,
+          "productName": "Salt",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2139,
+          "productName": "Garum",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 12
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 3177,
+      "name": "Vintner",
+      "internalName": "Production Food Roman Wine",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 45,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2070,
+          "productName": "Grapes",
+          "amount": 1
+        },
+        {
+          "productGuid": 2076,
+          "productName": "Honeycombs",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2138,
+          "productName": "Wine",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 30
+        },
+        {
+          "productGuid": 2185,
+          "productName": "Equites Workforce",
+          "amount": 14
+        }
+      ]
+    },
+    {
+      "guid": 3186,
+      "name": "Epicure of Water",
+      "internalName": "Production Food Roman Oysters with Caviar",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2112,
+          "productName": "Oysters",
+          "amount": 1
+        },
+        {
+          "productGuid": 8558,
+          "productName": "Caviar",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2140,
+          "productName": "Oysters with Caviar",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 40
+        },
+        {
+          "productGuid": 2186,
+          "productName": "Patrician Workforce",
+          "amount": 12
+        }
+      ]
+    },
+    {
+      "guid": 3187,
+      "name": "Spinner",
+      "internalName": "Production Fashion Roman Tunics",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 31694,
+          "productName": "Hemp",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2141,
+          "productName": "Tunics",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2181,
+          "productName": "Libertus Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 3188,
+      "name": "Pileus Felter",
+      "internalName": "Production Fashion Roman Hats",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2073,
+          "productName": "Sheep",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2142,
+          "productName": "Pileus",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2181,
+          "productName": "Libertus Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 3189,
+      "name": "Soap Maker",
+      "internalName": "Production Fashion Roman Soap",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2071,
+          "productName": "Lavender",
+          "amount": 1
+        },
+        {
+          "productGuid": 2132,
+          "productName": "Lard",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2143,
+          "productName": "Soap",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 12
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 3190,
+      "name": "Sandal Maker",
+      "internalName": "Production Fashion Roman Sandals",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 120,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2110,
+          "productName": "Leather",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2144,
+          "productName": "Sandals",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 12
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 3191,
+      "name": "Loom Weavery",
+      "internalName": "Production Fashion Roman Togas",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2121,
+          "productName": "Cloth",
+          "amount": 1
+        },
+        {
+          "productGuid": 2180,
+          "productName": "Tyrian Purple",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2145,
+          "productName": "Togas",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 20
+        },
+        {
+          "productGuid": 2185,
+          "productName": "Equites Workforce",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "guid": 3192,
+      "name": "Jeweller",
+      "internalName": "Production Fashion Roman Necklace",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 90,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 8563,
+          "productName": "Minerals",
+          "amount": 1
+        },
+        {
+          "productGuid": 31698,
+          "productName": "Gold",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2146,
+          "productName": "Necklaces",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 48
+        },
+        {
+          "productGuid": 2186,
+          "productName": "Patrician Workforce",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "guid": 3199,
+      "name": "Potter",
+      "internalName": "Production Household Roman Amphorae",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2086,
+          "productName": "Clay",
+          "amount": 1
+        },
+        {
+          "productGuid": 31695,
+          "productName": "Resin",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 31700,
+          "productName": "Amphorae",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 14
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 4831,
+      "name": "Olive Press",
+      "internalName": "Production Household Roman Olive Oil",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2072,
+          "productName": "Olives",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2149,
+          "productName": "Olive Oil",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 16
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 3201,
+      "name": "Tabulus",
+      "internalName": "Production Household Roman Wax Tablets",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 120,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 8561,
+          "productName": "Sandarac Wood",
+          "amount": 1
+        },
+        {
+          "productGuid": 2076,
+          "productName": "Honeycombs",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2150,
+          "productName": "Writing Tablets",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 22
+        },
+        {
+          "productGuid": 2185,
+          "productName": "Equites Workforce",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "guid": 3202,
+      "name": "Glassblower",
+      "internalName": "Production Household Roman Fine Glass",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 120,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2124,
+          "productName": "Pigments",
+          "amount": 1
+        },
+        {
+          "productGuid": 2117,
+          "productName": "Glass",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2151,
+          "productName": "Fine Glass",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 26
+        },
+        {
+          "productGuid": 2185,
+          "productName": "Equites Workforce",
+          "amount": 12
+        }
+      ]
+    },
+    {
+      "guid": 3198,
+      "name": "Chair Maker",
+      "internalName": "Production Household Roman Loungers",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 120,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 8561,
+          "productName": "Sandarac Wood",
+          "amount": 1
+        },
+        {
+          "productGuid": 8562,
+          "productName": "Cushions",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2147,
+          "productName": "Loungers",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 28
+        },
+        {
+          "productGuid": 2186,
+          "productName": "Patrician Workforce",
+          "amount": 12
+        }
+      ]
+    },
+    {
+      "guid": 4832,
+      "name": "Lythier",
+      "internalName": "Production Culture Roman Lyres",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2135,
+          "productName": "String",
+          "amount": 1
+        },
+        {
+          "productGuid": 2123,
+          "productName": "Ornate Wood",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2166,
+          "productName": "Standing Lyres",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 30
+        },
+        {
+          "productGuid": 2186,
+          "productName": "Patrician Workforce",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "guid": 3089,
+      "name": "Sawmill",
+      "internalName": "Production Construction Roman Timber",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2077,
+          "productName": "Wood",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2174,
+          "productName": "Timber",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2181,
+          "productName": "Libertus Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 3091,
+      "name": "Tiler",
+      "internalName": "Production Construction Roman Tiles",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2086,
+          "productName": "Clay",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2176,
+          "productName": "Tiles",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 12
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 3129,
+      "name": "Concrete Mixer",
+      "internalName": "Production Construction Roman Concrete",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2078,
+          "productName": "Limestone",
+          "amount": 1
+        },
+        {
+          "productGuid": 2091,
+          "productName": "Silica",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2178,
+          "productName": "Concrete",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 16
+        },
+        {
+          "productGuid": 2185,
+          "productName": "Equites Workforce",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "guid": 3138,
+      "name": "Marble Mason",
+      "internalName": "Production Construction Roman Marble",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2084,
+          "productName": "Uncut Marble",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2179,
+          "productName": "Marble",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 24
+        },
+        {
+          "productGuid": 2185,
+          "productName": "Equites Workforce",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "guid": 3203,
+      "name": "Tessera Works",
+      "internalName": "Production Construction Roman Mosaics",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 120,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2086,
+          "productName": "Clay",
+          "amount": 1
+        },
+        {
+          "productGuid": 2124,
+          "productName": "Pigments",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2152,
+          "productName": "Mosaics",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 30
+        },
+        {
+          "productGuid": 2186,
+          "productName": "Patrician Workforce",
+          "amount": 14
+        }
+      ]
+    },
+    {
+      "guid": 3168,
+      "name": "Ropemaker",
+      "internalName": "Production Military Roman Ropes",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 120,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 31694,
+          "productName": "Hemp",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2171,
+          "productName": "Rope",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 3169,
+      "name": "Sailmaker",
+      "internalName": "Production Military Roman Sails",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2073,
+          "productName": "Sheep",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2172,
+          "productName": "Sails",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 12
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "guid": 3170,
+      "name": "Weaponsmith",
+      "internalName": "Production Military Roman Weapons",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 90,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2115,
+          "productName": "Iron",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2173,
+          "productName": "Weapons",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 16
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 13808,
+      "name": "Armourer",
+      "internalName": "Production Military Roman Armor",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 90,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2115,
+          "productName": "Iron",
+          "amount": 1
+        },
+        {
+          "productGuid": 2110,
+          "productName": "Leather",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 13810,
+          "productName": "Armour",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 20
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "guid": 8431,
+      "name": "Shell Gatherer",
+      "internalName": "Production Coast Roman Celtic Sea Shells",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 45,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 8420,
+          "productName": "Seashells",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 20
+        },
+        {
+          "productGuid": 2199,
+          "productName": "Nobles Workforce",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "guid": 10929,
+      "name": "Sand Refinery",
+      "internalName": "Production Coast Roman Celtic Silica",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 45,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2091,
+          "productName": "Silica",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2198,
+          "productName": "Mercators Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 5475,
+      "name": "Renderer",
+      "internalName": "Production Chemical Roman Celtic Fat",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2074,
+          "productName": "Pigs",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2132,
+          "productName": "Lard",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2198,
+          "productName": "Mercators Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 80612,
+      "name": "Tannery",
+      "internalName": "Production Chemical Roman Celtic Leather",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2074,
+          "productName": "Pigs",
+          "amount": 1
+        },
+        {
+          "productGuid": 2077,
+          "productName": "Wood",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2110,
+          "productName": "Leather",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2198,
+          "productName": "Mercators Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 31766,
+      "name": "Headpiece Maker",
+      "internalName": "Production Craft Roman Celtic Wig Base",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 120,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2063,
+          "productName": "Flax",
+          "amount": 1
+        },
+        {
+          "productGuid": 31695,
+          "productName": "Resin",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 31704,
+          "productName": "Head Piece",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2199,
+          "productName": "Nobles Workforce",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "guid": 5969,
+      "name": "Furnace",
+      "internalName": "Production Heavy Roman Celtic Iron",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2080,
+          "productName": "Iron Ore",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2115,
+          "productName": "Iron",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 5472,
+      "name": "Silver Forge",
+      "internalName": "Production Heavy Roman Celtic Silver",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2079,
+          "productName": "Silver Ore",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2129,
+          "productName": "Silver",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2198,
+          "productName": "Mercators Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 5967,
+      "name": "Donkey Mill",
+      "internalName": "Production Ingredient Roman Celtic Flour",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2069,
+          "productName": "Wheat",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2119,
+          "productName": "Flour",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2198,
+          "productName": "Mercators Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 5960,
+      "name": "Bakery",
+      "internalName": "Production Food Roman Celtic Bread",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2119,
+          "productName": "Flour",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2137,
+          "productName": "Bread",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 14
+        },
+        {
+          "productGuid": 2198,
+          "productName": "Mercators Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 5959,
+      "name": "Salsicium",
+      "internalName": "Production Food Roman Celtic Sausages",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2074,
+          "productName": "Pigs",
+          "amount": 1
+        },
+        {
+          "productGuid": 31701,
+          "productName": "Herbs",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 8405,
+          "productName": "Sausages",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 14
+        },
+        {
+          "productGuid": 2198,
+          "productName": "Mercators Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 5604,
+      "name": "Epicure of Air",
+      "internalName": "Production Food Roman Celtic Bird Tongues in Aspic",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2133,
+          "productName": "Bird Tongues",
+          "amount": 1
+        },
+        {
+          "productGuid": 2132,
+          "productName": "Lard",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2155,
+          "productName": "Bird Tongues in Aspic",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 22
+        },
+        {
+          "productGuid": 2199,
+          "productName": "Nobles Workforce",
+          "amount": 12
+        }
+      ]
+    },
+    {
+      "guid": 23753,
+      "name": "Vintner",
+      "internalName": "Production Food Roman Celtic Wine",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 45,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2070,
+          "productName": "Grapes",
+          "amount": 1
+        },
+        {
+          "productGuid": 2076,
+          "productName": "Honeycombs",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2138,
+          "productName": "Wine",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 30
+        },
+        {
+          "productGuid": 2199,
+          "productName": "Nobles Workforce",
+          "amount": 14
+        }
+      ]
+    },
+    {
+      "guid": 5958,
+      "name": "Spinner",
+      "internalName": "Production Fashion Roman Celtic Tunics",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 31694,
+          "productName": "Hemp",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2141,
+          "productName": "Tunics",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "guid": 5605,
+      "name": "Fibularium",
+      "internalName": "Production Fashion Roman Celtic Brooches",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 120,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2129,
+          "productName": "Silver",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2156,
+          "productName": "Brooches",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2198,
+          "productName": "Mercators Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 31769,
+      "name": "Wig Maker",
+      "internalName": "Production Fashion Roman Celtic Wigs",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2075,
+          "productName": "Horses",
+          "amount": 1
+        },
+        {
+          "productGuid": 31704,
+          "productName": "Head Piece",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 31708,
+          "productName": "Wigs",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 16
+        },
+        {
+          "productGuid": 2199,
+          "productName": "Nobles Workforce",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "guid": 55962,
+      "name": "Potter",
+      "internalName": "Production Household Roman Celtic Amphorae",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2102,
+          "productName": "Mud",
+          "amount": 1
+        },
+        {
+          "productGuid": 31695,
+          "productName": "Resin",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 31700,
+          "productName": "Amphorae",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 14
+        },
+        {
+          "productGuid": 2198,
+          "productName": "Mercators Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 5615,
+      "name": "Narcissium",
+      "internalName": "Production Household Roman Celtic Mirrors",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 120,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 8420,
+          "productName": "Seashells",
+          "amount": 1
+        },
+        {
+          "productGuid": 2129,
+          "productName": "Silver",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2162,
+          "productName": "Handmirrors",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 30
+        },
+        {
+          "productGuid": 2199,
+          "productName": "Nobles Workforce",
+          "amount": 12
+        }
+      ]
+    },
+    {
+      "guid": 5945,
+      "name": "Sawmill",
+      "internalName": "Production Construction Roman Celtic Timber",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2077,
+          "productName": "Wood",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2174,
+          "productName": "Timber",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 5947,
+      "name": "Tiler",
+      "internalName": "Production Construction Roman Celtic Tiles",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2102,
+          "productName": "Mud",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2176,
+          "productName": "Tiles",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 12
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 5946,
+      "name": "Concrete Mixer",
+      "internalName": "Production Construction Roman Celtic Concrete",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2078,
+          "productName": "Limestone",
+          "amount": 1
+        },
+        {
+          "productGuid": 2091,
+          "productName": "Silica",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2178,
+          "productName": "Concrete",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 16
+        },
+        {
+          "productGuid": 2199,
+          "productName": "Nobles Workforce",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "guid": 5955,
+      "name": "Sailmaker",
+      "internalName": "Production Military Roman Celtic Sails",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2073,
+          "productName": "Sheep",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2172,
+          "productName": "Sails",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 12
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "guid": 5956,
+      "name": "Ropemaker",
+      "internalName": "Production Military Roman Celtic Ropes",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 120,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 31694,
+          "productName": "Hemp",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2171,
+          "productName": "Rope",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 5954,
+      "name": "Weaponsmith",
+      "internalName": "Production Military Roman Celtic Weapons",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 90,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2115,
+          "productName": "Iron",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2173,
+          "productName": "Weapons",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 16
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 55945,
+      "name": "Armourer",
+      "internalName": "Production Military Roman Celtic Armor",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 90,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2115,
+          "productName": "Iron",
+          "amount": 1
+        },
+        {
+          "productGuid": 2110,
+          "productName": "Leather",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 13810,
+          "productName": "Armour",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 20
+        },
+        {
+          "productGuid": 2198,
+          "productName": "Mercators Workforce",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "guid": 2796,
+      "name": "Saltwort Picker",
+      "internalName": "Production Coast Celtic Samphire",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 7985,
+          "productName": "Saltwort",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 5278,
+      "name": "Cockle Picker",
+      "internalName": "Production Coast Celtic Cockles",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 45,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2097,
+          "productName": "Cockles",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 6
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 5469,
+      "name": "Greenhands",
+      "internalName": "Production Chemical Celtic Green",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2094,
+          "productName": "Dye Plants",
+          "amount": 1
+        },
+        {
+          "productGuid": 2099,
+          "productName": "Copper Ore",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2126,
+          "productName": "Celtic Green",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 20
+        },
+        {
+          "productGuid": 2197,
+          "productName": "Alderman Workforce",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "guid": 31772,
+      "name": "Saltwort Burner",
+      "internalName": "Production Chemical Celtic Lye",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 7985,
+          "productName": "Saltwort",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 31703,
+          "productName": "Saltwash",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2197,
+          "productName": "Alderman Workforce",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "guid": 5611,
+      "name": "Chassis Builder",
+      "internalName": "Production Craft Celtic Chassis",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2077,
+          "productName": "Wood",
+          "amount": 1
+        },
+        {
+          "productGuid": 2103,
+          "productName": "Reeds",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2128,
+          "productName": "Chassis",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 16
+        },
+        {
+          "productGuid": 2197,
+          "productName": "Alderman Workforce",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "guid": 5470,
+      "name": "Bronze Smelter",
+      "internalName": "Production Heavy Celtic Bronze",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2100,
+          "productName": "Tin Ore",
+          "amount": 1
+        },
+        {
+          "productGuid": 2099,
+          "productName": "Copper Ore",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2127,
+          "productName": "Bronze",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2196,
+          "productName": "Smith Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 5474,
+      "name": "Malthouse",
+      "internalName": "Production Ingredient Celtic Malt",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2093,
+          "productName": "Barley",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2131,
+          "productName": "Malt",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2196,
+          "productName": "Smith Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 5570,
+      "name": "Brewery",
+      "internalName": "Production Food Celtic Beer",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2131,
+          "productName": "Malt",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2154,
+          "productName": "Beer",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2196,
+          "productName": "Smith Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 31767,
+      "name": "Earth Oven",
+      "internalName": "Production Food Celtic Roast Beef",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 120,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 7985,
+          "productName": "Saltwort",
+          "amount": 1
+        },
+        {
+          "productGuid": 2105,
+          "productName": "Ochs",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 31768,
+          "productName": "Roast Beef",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 16
+        },
+        {
+          "productGuid": 2197,
+          "productName": "Alderman Workforce",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "guid": 5608,
+      "name": "Hosier",
+      "internalName": "Production Fashion Celtic Trousers",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2073,
+          "productName": "Sheep",
+          "amount": 1
+        },
+        {
+          "productGuid": 2094,
+          "productName": "Dye Plants",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2158,
+          "productName": "Trousers",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2196,
+          "productName": "Smith Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 5606,
+      "name": "Wire-Twister",
+      "internalName": "Production Fashion Celtic Torcs",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 90,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2099,
+          "productName": "Copper Ore",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2157,
+          "productName": "Torcs",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2196,
+          "productName": "Smith Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 5614,
+      "name": "Birrus Stitcher",
+      "internalName": "Production Fashion Celtic Cloak",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2073,
+          "productName": "Sheep",
+          "amount": 1
+        },
+        {
+          "productGuid": 2126,
+          "productName": "Celtic Green",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2161,
+          "productName": "Cloaks",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 24
+        },
+        {
+          "productGuid": 2197,
+          "productName": "Alderman Workforce",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "guid": 31770,
+      "name": "Beaver Hatter",
+      "internalName": "Production Fashion Celtic Pelt Hats",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 120,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 31702,
+          "productName": "Beavers",
+          "amount": 1
+        },
+        {
+          "productGuid": 31703,
+          "productName": "Saltwash",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 31707,
+          "productName": "Fur Hats",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 14
+        },
+        {
+          "productGuid": 2197,
+          "productName": "Alderman Workforce",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "guid": 55963,
+      "name": "Horner",
+      "internalName": "Production Culture Celtic Drinking Horns",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 120,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2105,
+          "productName": "Ochs",
+          "amount": 1
+        },
+        {
+          "productGuid": 2100,
+          "productName": "Tin Ore",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 55954,
+          "productName": "Drinking Horns",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 12
+        },
+        {
+          "productGuid": 2196,
+          "productName": "Smith Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 31773,
+      "name": "Shieldbeater",
+      "internalName": "Production Culture Celtic Clan Shield",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2094,
+          "productName": "Dye Plants",
+          "amount": 1
+        },
+        {
+          "productGuid": 2127,
+          "productName": "Bronze",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 31706,
+          "productName": "Clan Shields",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 14
+        },
+        {
+          "productGuid": 2196,
+          "productName": "Smith Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 5616,
+      "name": "Chariot Workshop",
+      "internalName": "Production Culture Celtic Chariots",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 120,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 8404,
+          "productName": "Ponies",
+          "amount": 1
+        },
+        {
+          "productGuid": 2128,
+          "productName": "Chassis",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2163,
+          "productName": "Chariots",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 24
+        },
+        {
+          "productGuid": 2197,
+          "productName": "Alderman Workforce",
+          "amount": 12
+        }
+      ]
+    },
+    {
+      "guid": 41811,
+      "name": "Granite Cutter",
+      "internalName": "Production Construction Celtic Granite",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 120,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2101,
+          "productName": "Granite Block",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 31709,
+          "productName": "Granite",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 16
+        },
+        {
+          "productGuid": 2197,
+          "productName": "Alderman Workforce",
+          "amount": 12
+        }
+      ]
+    },
+    {
+      "guid": 145229,
+      "name": "Caelator",
+      "internalName": "Production Household Roman Idols",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 180,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 145102,
+          "productName": "Obsidian",
+          "amount": 1
+        },
+        {
+          "productGuid": 2084,
+          "productName": "Uncut Marble",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 145220,
+          "productName": "Statuettes",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 28
+        },
+        {
+          "productGuid": 2185,
+          "productName": "Equites Workforce",
+          "amount": 12
+        }
+      ]
+    },
+    {
+      "guid": 145230,
+      "name": "Latrunculi Workshop",
+      "internalName": "Production Culture Roman Boardgames",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 145102,
+          "productName": "Obsidian",
+          "amount": 1
+        },
+        {
+          "productGuid": 2123,
+          "productName": "Ornate Wood",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 145221,
+          "productName": "Latrunculi Sets",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 32
+        },
+        {
+          "productGuid": 2186,
+          "productName": "Patrician Workforce",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "guid": 2878,
+      "name": "Woodcutter",
+      "internalName": "Production Forest Roman Wood",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2077,
+          "productName": "Wood",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 4
+        },
+        {
+          "productGuid": 2181,
+          "productName": "Libertus Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 2880,
+      "name": "Charcoal Burner",
+      "internalName": "Production Forest Roman Charcoal",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2085,
+          "productName": "Coal",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 31752,
+      "name": "Resin Tapper",
+      "internalName": "Production Forest Roman Resin",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 31695,
+          "productName": "Resin",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 2795,
+      "name": "Apiary",
+      "internalName": "Production Meadow Roman Honycombs",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 45,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2076,
+          "productName": "Honeycombs",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 14
+        },
+        {
+          "productGuid": 2181,
+          "productName": "Libertus Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 5976,
+      "name": "Woodcutter",
+      "internalName": "Production Forest Roman Celtic Wood",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2077,
+          "productName": "Wood",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 4
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 5977,
+      "name": "Charcoal Burner",
+      "internalName": "Production Forest Roman Celtic Charcoal",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2085,
+          "productName": "Coal",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 31761,
+      "name": "Resin Tapper",
+      "internalName": "Production Forest Roman Celtic Resin",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 31695,
+          "productName": "Resin",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2198,
+          "productName": "Mercators Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 8427,
+      "name": "Apiary",
+      "internalName": "Production Meadow Roman Celtic Honycombs",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 45,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2076,
+          "productName": "Honeycombs",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 14
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 5975,
+      "name": "Horsecatcher",
+      "internalName": "Production Meadow Celtic Dartmoor Ponies",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 8404,
+          "productName": "Ponies",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2197,
+          "productName": "Alderman Workforce",
+          "amount": 12
+        }
+      ]
+    },
+    {
+      "guid": 2200,
+      "name": "Oat Farm",
+      "internalName": "Production Field Roman Oats",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2068,
+          "productName": "Oats",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 4
+        },
+        {
+          "productGuid": 2181,
+          "productName": "Libertus Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 31750,
+      "name": "Hemp Farm",
+      "internalName": "Production Field Roman Hemp",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 31694,
+          "productName": "Hemp",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 4
+        },
+        {
+          "productGuid": 2181,
+          "productName": "Libertus Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 2693,
+      "name": "Wheat Farm",
+      "internalName": "Production Field Roman Wheat",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2069,
+          "productName": "Wheat",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 6
+        },
+        {
+          "productGuid": 2181,
+          "productName": "Libertus Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 2694,
+      "name": "Vineyard",
+      "internalName": "Production Field Roman Grapes",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2070,
+          "productName": "Grapes",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2181,
+          "productName": "Libertus Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 2698,
+      "name": "Lavender Grower",
+      "internalName": "Production Field Roman Lavender",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 120,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2071,
+          "productName": "Lavender",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 6
+        },
+        {
+          "productGuid": 2181,
+          "productName": "Libertus Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 2699,
+      "name": "Olive Grower",
+      "internalName": "Production Field Roman Olives",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 120,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2072,
+          "productName": "Olives",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 6
+        },
+        {
+          "productGuid": 2181,
+          "productName": "Libertus Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 2669,
+      "name": "Flax Farm",
+      "internalName": "Production Field Roman Flax",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2063,
+          "productName": "Flax",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2181,
+          "productName": "Libertus Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 8579,
+      "name": "Sandarac Nursery",
+      "internalName": "Production Field Roman Sandarac Wood",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 8561,
+          "productName": "Sandarac Wood",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2181,
+          "productName": "Libertus Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 2786,
+      "name": "Sheep Farm",
+      "internalName": "Production Pasture Roman Sheep",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2073,
+          "productName": "Sheep",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 4
+        },
+        {
+          "productGuid": 2181,
+          "productName": "Libertus Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 2793,
+      "name": "Pig Farm",
+      "internalName": "Production Pasture Roman Pigs",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2074,
+          "productName": "Pigs",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 6
+        },
+        {
+          "productGuid": 2181,
+          "productName": "Libertus Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 2794,
+      "name": "Horse Breeder",
+      "internalName": "Production Pasture Roman Horses",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 120,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2075,
+          "productName": "Horses",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 16
+        },
+        {
+          "productGuid": 2185,
+          "productName": "Equites Workforce",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "guid": 23723,
+      "name": "Vineyard",
+      "internalName": "Production Field Roman Celtic Grapes",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2070,
+          "productName": "Grapes",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 5971,
+      "name": "Flax Farm",
+      "internalName": "Production Field Roman Celtic Flax",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2063,
+          "productName": "Flax",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 5972,
+      "name": "Wheat Farm",
+      "internalName": "Production Field Roman Celtic Wheat",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2069,
+          "productName": "Wheat",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 6
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 31762,
+      "name": "Hemp Farm",
+      "internalName": "Production Field Roman Celtic Hemp",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 31694,
+          "productName": "Hemp",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 4
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 31764,
+      "name": "Herb Garden",
+      "internalName": "Production Field Roman Celtic Herbs",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 31701,
+          "productName": "Herbs",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 6
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 5974,
+      "name": "Pig Farm",
+      "internalName": "Production Pasture Roman Celtic Pigs",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2074,
+          "productName": "Pigs",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 6
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 15514,
+      "name": "Horse Breeder",
+      "internalName": "Production Pasture Roman Celtic Horses",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 120,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2075,
+          "productName": "Horses",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 16
+        },
+        {
+          "productGuid": 2199,
+          "productName": "Nobles Workforce",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "guid": 2799,
+      "name": "Barley Farm",
+      "internalName": "Production Field Celtic Barley",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2093,
+          "productName": "Barley",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 4
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 2800,
+      "name": "Weld Crop",
+      "internalName": "Production Field Celtic Dye Plants",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2094,
+          "productName": "Dye Plants",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 4
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 5973,
+      "name": "Sheep Farm",
+      "internalName": "Production Pasture Celtic Sheep",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2073,
+          "productName": "Sheep",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 4
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 5477,
+      "name": "Tongue Plucker",
+      "internalName": "Production Ingredient Roman Celtic Bird Tongues",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 120,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2106,
+          "productName": "Small Birds",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2133,
+          "productName": "Bird Tongues",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 16
+        },
+        {
+          "productGuid": 2198,
+          "productName": "Mercators Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 5848,
+      "name": "Mud Drier",
+      "internalName": "Production Marsh Celtic Mud",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2102,
+          "productName": "Mud",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 4
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 6586,
+      "name": "Dairy",
+      "internalName": "Production Food Celtic Cheese",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 120,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2105,
+          "productName": "Ochs",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2153,
+          "productName": "Cheese",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2196,
+          "productName": "Smith Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 5609,
+      "name": "Shoe Weaver",
+      "internalName": "Production Fashion Celtic Reed Shoes",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 120,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2103,
+          "productName": "Reeds",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2159,
+          "productName": "Reed Shoes",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "guid": 5935,
+      "name": "Labourer's Yard",
+      "internalName": "Production Construction Celtic Wattle and Daub",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2103,
+          "productName": "Reeds",
+          "amount": 1
+        },
+        {
+          "productGuid": 2102,
+          "productName": "Mud",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2169,
+          "productName": "Wattle & Daub",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2196,
+          "productName": "Smith Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 5299,
+      "name": "Eel Grabber",
+      "internalName": "Production Marsh Roman Celtic Eels",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2108,
+          "productName": "Eels",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 6
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 5851,
+      "name": "Bird Charmer",
+      "internalName": "Production Marsh Roman Celtic Birds",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2106,
+          "productName": "Small Birds",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 12
+        },
+        {
+          "productGuid": 2199,
+          "productName": "Nobles Workforce",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "guid": 31759,
+      "name": "Beaver Trapper",
+      "internalName": "Production Marsh Celtic Beaver",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 31702,
+          "productName": "Beavers",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 5849,
+      "name": "Reed Gatherer",
+      "internalName": "Production Marsh Celtic Reed",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2103,
+          "productName": "Reeds",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 2
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 5847,
+      "name": "Ochs Farm",
+      "internalName": "Production Marsh Celtic Aurochs",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2105,
+          "productName": "Ochs",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 4
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 2918,
+      "name": "Iron Mine",
+      "internalName": "Production Mountain Roman Iron Ore",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2080,
+          "productName": "Iron Ore",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 2916,
+      "name": "Limestone Quarry",
+      "internalName": "Production Mountain Roman Limestone Blocks",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2078,
+          "productName": "Limestone",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 12
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 2954,
+      "name": "Marble Quarry",
+      "internalName": "Production Mountain Roman Marble Blocks",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 60,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2084,
+          "productName": "Uncut Marble",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 16
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 2920,
+      "name": "Mineral Quarry",
+      "internalName": "Production Mountain Roman Minerals",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 45,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 8563,
+          "productName": "Minerals",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 20
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 50280,
+      "name": "Gold Mine",
+      "internalName": "Production Mountain Roman Gold Ore",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 150,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 31697,
+          "productName": "Gold Ore",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 20
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 2970,
+      "name": "Clay Pit",
+      "internalName": "Production River Roman Clay",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2086,
+          "productName": "Clay",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 2971,
+      "name": "Sturgeon Hatchery",
+      "internalName": "Production River Roman Sturgeon",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 90,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2087,
+          "productName": "Sturgeon",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 12
+        },
+        {
+          "productGuid": 2181,
+          "productName": "Libertus Workforce",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "guid": 31753,
+      "name": "Gold Washer",
+      "internalName": "Production River Roman Gold Ore",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 240,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 31697,
+          "productName": "Gold Ore",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 20
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "guid": 3074,
+      "name": "Glass Smelter",
+      "internalName": "Production Heavy Roman Glass",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 90,
+      "needsFuel": true,
+      "inputs": [
+        {
+          "productGuid": 2091,
+          "productName": "Silica",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2117,
+          "productName": "Glass",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 12
+        },
+        {
+          "productGuid": 2185,
+          "productName": "Equites Workforce",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "guid": 3075,
+      "name": "Grain Mill",
+      "internalName": "Production Ingredient Roman Flour",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [
+        {
+          "productGuid": 2069,
+          "productName": "Wheat",
+          "amount": 1
+        }
+      ],
+      "outputs": [
+        {
+          "productGuid": 2119,
+          "productName": "Flour",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "guid": 5978,
+      "name": "Limestone Quarry",
+      "internalName": "Production Mountain Roman Celtic Limestone Blocks",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2078,
+          "productName": "Limestone",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 12
+        },
+        {
+          "productGuid": 2198,
+          "productName": "Mercators Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 5980,
+      "name": "Silver Mine",
+      "internalName": "Production Mountain Roman Celtic Silver Ore",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2079,
+          "productName": "Silver Ore",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2198,
+          "productName": "Mercators Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 5982,
+      "name": "Iron Mine",
+      "internalName": "Production Mountain Roman Celtic Iron Ore",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2080,
+          "productName": "Iron Ore",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 5291,
+      "name": "Tin Mine",
+      "internalName": "Production Mountain Celtic Tin Ore",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2100,
+          "productName": "Tin Ore",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 4
+        },
+        {
+          "productGuid": 2196,
+          "productName": "Smith Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 5290,
+      "name": "Copper Mine",
+      "internalName": "Production Mountain Celtic Copper Ore",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2099,
+          "productName": "Copper Ore",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 4
+        },
+        {
+          "productGuid": 2196,
+          "productName": "Smith Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 5295,
+      "name": "Granite Quarry",
+      "internalName": "Production Mountain Celtic Granite Blocks",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 45,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2101,
+          "productName": "Granite Block",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 8
+        },
+        {
+          "productGuid": 2196,
+          "productName": "Smith Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 144810,
+      "name": "Coal Mine",
+      "internalName": "Production Mountain Roman Coal",
+      "regions": [
+        "Roman"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2085,
+          "productName": "Coal",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2184,
+          "productName": "Plebeian Workforce",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "guid": 144811,
+      "name": "Coal Mine",
+      "internalName": "Production Mountain Roman Celtic Coal",
+      "regions": [
+        "Celtic"
+      ],
+      "cycleTime": 30,
+      "needsFuel": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "productGuid": 2085,
+          "productName": "Coal",
+          "amount": 1
+        }
+      ],
+      "maintenance": [
+        {
+          "productGuid": 1010017,
+          "productName": "Denarii",
+          "amount": 10
+        },
+        {
+          "productGuid": 2192,
+          "productName": "Wader Workforce",
+          "amount": 5
+        }
+      ]
+    }
+  ]
+}

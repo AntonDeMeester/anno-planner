@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "regions": {
+    "Latium": [
+      { "guid": 31695, "label": "Resin", "icon": "/game-assets/goods/resin.png" },
+      { "guid": 2072, "label": "Olives", "icon": "/game-assets/goods/olives.png" },
+      { "guid": 2063, "label": "Flax", "icon": "/game-assets/goods/flax.png" },
+      { "guid": 2112, "label": "Oysters", "icon": "/game-assets/goods/oysters.png" },
+      { "guid": 2070, "label": "Grapes", "icon": "/game-assets/goods/grapes.png" },
+      { "guid": 3158, "label": "Murex Snails", "icon": "/game-assets/goods/murex_snails.png" },
+      { "guid": 2089, "label": "Mackerel", "icon": "/game-assets/goods/mackerel.png" },
+      { "guid": 2087, "label": "Sturgeon", "icon": "/game-assets/goods/sturgeon.png" },
+      { "guid": 8561, "label": "Sandarac Wood", "icon": "/game-assets/goods/sandarac_wood.png" },
+      { "guid": 2071, "label": "Lavender", "icon": "/game-assets/goods/lavender.png" },
+      { "guid": 2179, "label": "Marble", "icon": "/game-assets/goods/marble.png" },
+      { "guid": 31697, "label": "Gold Ore", "icon": "/game-assets/goods/gold_ore.png" },
+      { "guid": 2080, "label": "Iron Ore", "icon": "/game-assets/goods/iron_ore.png" },
+      { "guid": 8563, "label": "Minerals", "icon": "/game-assets/goods/minerals.png" }
+    ],
+    "Albion": [
+      { "guid": 31701, "label": "Herbs", "icon": "/game-assets/goods/herbs.png" },
+      { "guid": 31695, "label": "Resin", "icon": "/game-assets/goods/resin.png" },
+      { "guid": 7985, "label": "Saltwort", "icon": "/game-assets/goods/saltwort.png" },
+      { "guid": 8404, "label": "Ponies", "icon": "/game-assets/goods/ponies.png" },
+      { "guid": 2093, "label": "Barley", "icon": "/game-assets/goods/barley.png" },
+      { "guid": 2063, "label": "Flax", "icon": "/game-assets/goods/flax.png" },
+      { "guid": 2094, "label": "Dye Plants", "icon": "/game-assets/goods/dye_plants.png" },
+      { "guid": 8420, "label": "Seashells", "icon": "/game-assets/goods/seashells.png" },
+      { "guid": 2106, "label": "Small Birds", "icon": "/game-assets/goods/small_birds.png" },
+      { "guid": 31702, "label": "Beavers", "icon": "/game-assets/goods/beavers.png" },
+      { "guid": 2080, "label": "Iron Ore", "icon": "/game-assets/goods/iron_ore.png" },
+      { "guid": 2100, "label": "Tin Ore", "icon": "/game-assets/goods/tin_ore.png" },
+      { "guid": 2099, "label": "Copper Ore", "icon": "/game-assets/goods/copper_ore.png" },
+      { "guid": 2079, "label": "Silver Ore", "icon": "/game-assets/goods/silver_ore.png" },
+      { "guid": 31709, "label": "Granite", "icon": "/game-assets/goods/granite.png" }
+    ]
+  }
+}

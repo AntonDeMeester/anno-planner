@@ -1,0 +1,145 @@
+.planner-shell {
+  /* display/size also set inline on the element so the map column cannot steal width via min-content. */
+  flex-direction: row;
+  background: radial-gradient(120% 80% at 10% 0%, #1a2332 0%, #0d1118 45%, #0a0c10 100%);
+  color: #c8d0dc;
+}
+
+.planner-shell__rail {
+  border-right: 1px solid rgba(201, 162, 72, 0.22);
+  background: linear-gradient(180deg, rgba(18, 24, 34, 0.92) 0%, rgba(10, 14, 20, 0.96) 100%);
+  backdrop-filter: blur(6px);
+}
+
+.planner-shell__brand {
+  flex-shrink: 0;
+  padding: 1rem 1rem 0.75rem;
+  border-bottom: 1px solid rgba(201, 162, 72, 0.15);
+}
+
+.planner-shell__title {
+  display: block;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: #e8dcc4;
+}
+
+.planner-shell__subtitle {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.planner-rail-tabs {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+}
+
+.planner-rail-tabs__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.45rem 0.65rem 0.35rem;
+  border-bottom: 1px solid rgba(201, 162, 72, 0.18);
+  flex-shrink: 0;
+}
+
+.planner-rail-tabs__tab {
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.35rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #aeb6c2;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+}
+
+.planner-rail-tabs__tab:hover {
+  color: #e8dcc4;
+  background: rgba(201, 162, 72, 0.08);
+}
+
+.planner-rail-tabs__tab.is-active {
+  color: #f2e6c8;
+  border-color: rgba(201, 162, 72, 0.45);
+  background: rgba(201, 162, 72, 0.14);
+}
+
+.planner-rail-tabs__panels {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.planner-rail-tabs__panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.planner-rail-tabs__panel[hidden] {
+  display: none;
+}
+
+/* Supply tab: one flex column child fills height; inner list scrolls */
+.planner-rail-tabs__panel--stack {
+  flex: 1 1 auto;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Compact layout: map tab should use full panel area. */
+.planner-rail-tabs__panel--map {
+  padding: 0.55rem;
+  overflow: hidden;
+}
+
+.planner-shell__stage {
+  /* Max diameter for the circular map; flex basis set inline. */
+  --map-disk-max: min(76svh, 92vmin);
+  padding: 0.75rem;
+}
+
+@media (min-width: 1920px) {
+  .planner-shell__stage {
+    --map-disk-max: min(78svh, 94vmin);
+  }
+}
+
+@media (min-width: 2560px) {
+  .planner-shell__stage {
+    --map-disk-max: min(80svh, 95vmin);
+  }
+}
+
+@media (max-width: 900px) {
+  .planner-shell {
+    flex-direction: column;
+  }
+
+  .planner-shell__rail {
+    flex: 1 1 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(201, 162, 72, 0.22);
+  }
+
+  .planner-shell__stage {
+    flex: 1 1 0;
+    --map-disk-max: min(76svh, 92vmin);
+  }
+}
