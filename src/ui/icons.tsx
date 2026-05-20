@@ -1,0 +1,62 @@
+type IconProps = {
+  className?: string;
+};
+
+function iconClassName(className?: string): string {
+  return `ui-icon ${className ?? ""}`.trim();
+}
+
+export function BackIcon({ className }: IconProps) {
+  return (
+    <svg className={iconClassName(className)} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+      <path d="M9.5 3.5 5 8l4.5 4.5" />
+      <path d="M5.5 8h7" />
+    </svg>
+  );
+}
+
+export function CheckIcon({ className }: IconProps) {
+  return (
+    <svg className={iconClassName(className)} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+      <path d="m3.2 8.4 2.8 2.8 6.8-6.8" />
+    </svg>
+  );
+}
+
+export function ChevronDownIcon({ className }: IconProps) {
+  return (
+    <svg className={iconClassName(className)} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+      <path d="m4 6.5 4 4 4-4" />
+    </svg>
+  );
+}
+
+export function CloseIcon({ className }: IconProps) {
+  return (
+    <svg className={iconClassName(className)} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+      <path d="m4.5 4.5 7 7" />
+      <path d="m11.5 4.5-7 7" />
+    </svg>
+  );
+}
+
+export function EditIcon({ className }: IconProps) {
+  return (
+    <svg className={iconClassName(className)} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+      <path d="M3 11.7 3.6 9l6.9-6.9 2.4 2.4L6 11.4l-3 .3Z" />
+      <path d="M2.5 13.2h10.8" />
+    </svg>
+  );
+}
+
+export function TrashIcon({ className }: IconProps) {
+  return (
+    <svg className={iconClassName(className)} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+      <path d="M3.2 4.5h9.6" />
+      <path d="M6.3 4.5V3.2h3.4v1.3" />
+      <path d="M4.5 6.1 5 13h6l.5-6.9" />
+      <path d="M6.8 7.6v3.6" />
+      <path d="M9.2 7.6v3.6" />
+    </svg>
+  );
+}

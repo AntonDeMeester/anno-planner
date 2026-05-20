@@ -1,7 +1,7 @@
 .panel-card {
-  background: rgba(12, 16, 24, 0.65);
+  background: var(--ui-bg-panel);
   border: 1px solid rgba(201, 162, 72, 0.2);
-  border-radius: 6px;
+  border-radius: var(--ui-radius-md);
   padding: 0.75rem 0.85rem;
   text-align: left;
 }
@@ -14,7 +14,7 @@
   margin: 0 0 0.5rem;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #e8dcc4;
+  color: var(--ui-text-heading);
   letter-spacing: 0.03em;
   text-transform: uppercase;
 }
@@ -32,17 +32,156 @@
   gap: 0.25rem;
   font-size: 0.75rem;
   margin-bottom: 0.5rem;
-  color: #aeb6c2;
+  color: var(--ui-text-muted);
 }
 
 .panel-card input,
 .panel-card select {
   font: inherit;
   padding: 0.35rem 0.45rem;
-  border-radius: 4px;
+  border-radius: var(--ui-radius-sm);
   border: 1px solid rgba(201, 162, 72, 0.25);
-  background: rgba(6, 8, 12, 0.75);
-  color: #e8eef5;
+  background: var(--ui-bg-strong);
+  color: var(--ui-text);
+}
+
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font: inherit;
+  font-size: 0.74rem;
+  line-height: 1.2;
+  padding: 0.35rem 0.55rem;
+  border-radius: var(--ui-radius-sm);
+  border: 1px solid var(--ui-border-control);
+  background: rgba(8, 10, 16, 0.6);
+  color: var(--ui-text-soft);
+  cursor: pointer;
+}
+
+.ui-btn:hover:not(:disabled) {
+  border-color: var(--ui-border-strong);
+  color: var(--ui-text-heading);
+}
+
+.ui-btn:focus-visible {
+  outline: var(--ui-focus-ring);
+  outline-offset: 2px;
+}
+
+.ui-btn:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+.ui-btn--primary {
+  border-color: rgba(201, 162, 72, 0.45);
+  background: rgba(120, 90, 40, 0.35);
+  color: #f5ead4;
+}
+
+.ui-btn--secondary {
+  border-style: dashed;
+  background: transparent;
+  color: #c9b898;
+}
+
+.ui-btn--ghost {
+  background: transparent;
+  color: #9aa4b2;
+}
+
+.ui-btn--danger {
+  border-color: var(--ui-border-danger);
+  background: var(--ui-bg-danger);
+  color: var(--ui-text-danger);
+}
+
+.ui-btn--danger:hover:not(:disabled) {
+  border-color: rgba(240, 140, 140, 0.7);
+  background: rgba(120, 32, 32, 0.32);
+  color: #ffd0d0;
+}
+
+.ui-btn--icon {
+  width: 1.8rem;
+  height: 1.8rem;
+  flex-shrink: 0;
+  padding: 0;
+  border-radius: var(--ui-radius-pill);
+}
+
+.ui-btn--link {
+  display: inline;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: #90b8e8;
+  text-decoration: underline;
+}
+
+.ui-btn--picker {
+  align-self: flex-start;
+  border-style: dashed;
+  border-color: var(--ui-border-strong);
+  border-radius: 5px;
+  background: rgba(201, 162, 72, 0.12);
+  color: var(--ui-text-accent);
+  text-align: left;
+}
+
+.ui-btn--picker:hover:not(:disabled) {
+  border-style: solid;
+  background: rgba(201, 162, 72, 0.22);
+}
+
+.ui-icon {
+  display: block;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.panel-row {
+  border: 1px solid var(--ui-border-subtle);
+  border-radius: 5px;
+  background: var(--ui-bg-row);
+}
+
+.panel-row--compact {
+  padding: 0.35rem 0.45rem;
+}
+
+.panel-row--card {
+  padding: 0.4rem 0.55rem;
+}
+
+.panel-row--selectable:hover,
+.panel-row--selectable:focus-within {
+  background: rgba(201, 162, 72, 0.08);
+}
+
+.panel-empty,
+.panel-help {
+  color: var(--ui-text-muted);
+}
+
+.panel-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.panel-help {
+  font-size: 0.78rem;
+  line-height: 1.35;
 }
 
 .muted {
@@ -578,13 +717,46 @@ button.chain-graph__node {
   height: 0.92rem;
 }
 
+.goods-icon--lg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
 .goods-icon--fallback {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 0.58rem;
   font-weight: 700;
-  color: #e8dcc4;
+  color: var(--ui-text-heading);
+}
+
+.fertility-icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 3px;
+  border: 1px solid rgba(201, 162, 72, 0.3);
+  background: rgba(8, 10, 16, 0.65);
+}
+
+.fertility-icon--sm {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.fertility-icon--fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--ui-text-heading);
+}
+
+.fertility-icon--sm.fertility-icon--fallback {
+  font-size: 0.55rem;
 }
 
 .chain-list__row-text {
@@ -695,32 +867,6 @@ button.chain-graph__node {
   font-size: 0.85rem;
   line-height: 1;
   opacity: 0.85;
-}
-
-.fertility-ms__icon {
-  flex-shrink: 0;
-  width: 1.05rem;
-  height: 1.05rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 3px;
-  overflow: hidden;
-  border: 1px solid rgba(201, 162, 72, 0.25);
-  background: rgba(6, 8, 12, 0.75);
-}
-
-.fertility-ms__icon--img img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-.fertility-ms__icon--fallback {
-  font-size: 0.55rem;
-  font-weight: 700;
-  color: #e8dcc4;
 }
 
 .fertility-ms__trigger {
@@ -1440,31 +1586,6 @@ button.chain-graph__node {
   flex-wrap: wrap;
 }
 
-.island-index__production-icon {
-  width: 1.25rem;
-  height: 1.25rem;
-  flex-shrink: 0;
-  object-fit: contain;
-  border-radius: 3px;
-  border: 1px solid rgba(201, 162, 72, 0.3);
-  background: rgba(8, 10, 16, 0.65);
-}
-
-.island-index__production-fallback {
-  width: 1.25rem;
-  height: 1.25rem;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.6rem;
-  font-weight: 700;
-  border-radius: 3px;
-  border: 1px solid rgba(201, 162, 72, 0.35);
-  background: rgba(12, 14, 20, 0.9);
-  color: #e8dcc4;
-}
-
 .island-index__filter-option {
   display: inline-flex;
   align-items: center;
@@ -1473,8 +1594,7 @@ button.chain-graph__node {
 }
 
 .island-index__filter-option .goods-icon,
-.island-index__filter-option .island-index__fertility-icon,
-.island-index__filter-option .island-index__fertility-fallback {
+.island-index__filter-option .fertility-icon {
   width: 1rem;
   height: 1rem;
 }
@@ -1531,31 +1651,6 @@ button.chain-graph__node {
   overflow-x: auto;
   flex-wrap: nowrap;
   scrollbar-width: thin;
-}
-
-.island-index__fertility-icon {
-  width: 1.35rem;
-  height: 1.35rem;
-  flex-shrink: 0;
-  object-fit: contain;
-  border-radius: 3px;
-  border: 1px solid rgba(201, 162, 72, 0.3);
-  background: rgba(8, 10, 16, 0.65);
-}
-
-.island-index__fertility-fallback {
-  width: 1.35rem;
-  height: 1.35rem;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.62rem;
-  font-weight: 700;
-  border-radius: 3px;
-  border: 1px solid rgba(201, 162, 72, 0.35);
-  background: rgba(12, 14, 20, 0.9);
-  color: #e8dcc4;
 }
 
 .island-index__strip-empty {

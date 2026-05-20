@@ -3,61 +3,16 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FERTILITIES_BY_REGION, sortFertilityIdsForDisplay, type FertilityEntry } from "../../data/fertilities/catalog";
 import { CHAIN_BY_ID_WITH_OVERRIDES } from "../../data/supplyChains/plannerChains";
 import type { Island, Player, Region, SupplyChainAssignment } from "../../domain/model";
-import { goodsIconPath } from "../../lib/goodsIcons";
 import { usePlannerActions, usePlannerSession, usePlannerUi } from "../../state";
+import { ChevronDownIcon } from "../../ui/icons";
 import { SelectPopover, type SelectPopoverOption } from "../../ui/SelectPopover";
 import { playerOwnerOptions, UNOWNED_OWNER_FILTER_VALUE } from "../players/playerSelectOptions";
 import { GoodsIcon } from "../supplyChains/GoodsIcon";
 import { getAssignmentPrimaryOutputGood } from "../supplyChains/supplyChainSelection";
+import { FertilityIcon } from "./FertilityIcon";
 import { sortIslandsByOwnerThenName } from "./islandSorting";
 
 const CHAIN_BY_ID = CHAIN_BY_ID_WITH_OVERRIDES;
-
-function IslandFertilityIcon({ entry }: { entry: FertilityEntry }) {
-  const [showImage, setShowImage] = useState(true);
-  if (!showImage) {
-    const ch = entry.label.trim().charAt(0);
-    return (
-      <span className="island-index__fertility-fallback" title={entry.label} aria-hidden="true">
-        {ch ? ch.toUpperCase() : "?"}
-      </span>
-    );
-  }
-  return (
-    <img
-      src={entry.iconUrl}
-      alt=""
-      title={entry.label}
-      className="island-index__fertility-icon"
-      loading="lazy"
-      decoding="async"
-      onError={() => setShowImage(false)}
-    />
-  );
-}
-
-function IslandProductionIcon({ goodName, title }: { goodName: string; title: string }) {
-  const [broken, setBroken] = useState(false);
-  if (broken) {
-    const ch = goodName.trim().charAt(0);
-    return (
-      <span className="island-index__production-fallback" title={title} aria-hidden="true">
-        {ch ? ch.toUpperCase() : "?"}
-      </span>
-    );
-  }
-  return (
-    <img
-      src={goodsIconPath(goodName)}
-      alt=""
-      title={title}
-      className="island-index__production-icon"
-      loading="lazy"
-      decoding="async"
-      onError={() => setBroken(true)}
-    />
-  );
-}
 
 function IslandProductionStrip({ assignments }: { assignments: SupplyChainAssignment[] }) {
   const items = useMemo(() => {
@@ -86,7 +41,7 @@ function IslandProductionStrip({ assignments }: { assignments: SupplyChainAssign
       <span className="island-index__production-label">Production</span>
       <div className="island-index__production-icons" aria-label={ariaLabel}>
         {items.length > 0 ? (
-          items.map((item) => <IslandProductionIcon key={item.id} goodName={item.goodName} title={item.iconTitle} />)
+          items.map((item) => <GoodsIcon key={item.id} goodName={item.goodName} title={item.iconTitle} size="lg" />)
         ) : (
           <span className="island-index__strip-empty" aria-hidden="true">
             —
@@ -109,25 +64,14 @@ function ProductionFilterOption({ goodName }: { goodName: string }) {
 function FertilityFilterOption({ entry }: { entry: FertilityEntry }) {
   return (
     <span className="island-index__filter-option">
-      <IslandFertilityIcon entry={entry} />
+      <FertilityIcon entry={entry} size="sm" />
       <span>{entry.label}</span>
     </span>
   );
 }
 
 function RegionCollapseCaret({ collapsed }: { collapsed: boolean }) {
-  return (
-    <svg
-      className={`island-index__collapse-caret${collapsed ? " island-index__collapse-caret--collapsed" : ""}`}
-      viewBox="0 0 12 12"
-      width="12"
-      height="12"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M3 4.5 6 7.5l3-3" />
-    </svg>
-  );
+  return <ChevronDownIcon className={`island-index__collapse-caret${collapsed ? " island-index__collapse-caret--collapsed" : ""}`} />;
 }
 
 function IslandFertilityStrip({ island, region }: { island: Island; region: Region }) {
@@ -141,7 +85,7 @@ function IslandFertilityStrip({ island, region }: { island: Island; region: Regi
       <span className="island-index__fertility-label">Fertility</span>
       <div className="island-index__fertility-icons" aria-label={ariaLabel}>
         {entries.length > 0 ? (
-          entries.map((entry) => <IslandFertilityIcon key={entry.id} entry={entry} />)
+          entries.map((entry) => <FertilityIcon key={entry.id} entry={entry} />)
         ) : (
           <span className="island-index__strip-empty" aria-hidden="true">
             —
@@ -183,7 +127,7 @@ function IslandRows({
           <li
             key={island.id}
             data-island-row={island.id}
-            className={`island-index__item${selected ? " island-index__item--selected" : ""}${editorOpen ? " island-index__item--editor-open" : ""}`}
+            className={`panel-row panel-row--card panel-row--selectable island-index__item${selected ? " island-index__item--selected" : ""}${editorOpen ? " island-index__item--editor-open" : ""}`}
           >
             <button type="button" className="island-index__row" aria-expanded={editorOpen} onClick={() => onIslandRowActivate(island)}>
               <div className="island-index__line island-index__line--main">
@@ -297,10 +241,7 @@ export function IslandList() {
   );
 
   const ownerSelectOptions = useMemo<SelectPopoverOption[]>(
-    () => [
-      { value: "All", label: "All" },
-      ...playerOwnerOptions(session.players, UNOWNED_OWNER_FILTER_VALUE),
-    ],
+    () => [{ value: "All", label: "All" }, ...playerOwnerOptions(session.players, UNOWNED_OWNER_FILTER_VALUE)],
     [session.players],
   );
 
@@ -368,9 +309,9 @@ export function IslandList() {
 
   if (total === 0) {
     return (
-      <section className="panel-card island-list-card island-list-card--empty">
+      <section className="panel-card panel-empty island-list-card island-list-card--empty">
         <h3>All islands</h3>
-        <p className="muted">No islands yet. Use &quot;Add island&quot; on the map for the active region.</p>
+        <p className="panel-help muted">No islands yet. Use &quot;Add island&quot; on the map for the active region.</p>
       </section>
     );
   }
@@ -392,7 +333,7 @@ export function IslandList() {
               <h4 className="island-index__subtitle">Latium</h4>
               <button
                 type="button"
-                className="island-index__collapse"
+                className="ui-btn ui-btn--icon island-index__collapse"
                 onClick={() => setCollapsedRegions((current) => ({ ...current, Latium: !current.Latium }))}
                 aria-label={collapsedRegions.Latium ? "Expand Latium islands" : "Collapse Latium islands"}
               >
@@ -422,7 +363,7 @@ export function IslandList() {
               <h4 className="island-index__subtitle">Albion</h4>
               <button
                 type="button"
-                className="island-index__collapse"
+                className="ui-btn ui-btn--icon island-index__collapse"
                 onClick={() => setCollapsedRegions((current) => ({ ...current, Albion: !current.Albion }))}
                 aria-label={collapsedRegions.Albion ? "Expand Albion islands" : "Collapse Albion islands"}
               >

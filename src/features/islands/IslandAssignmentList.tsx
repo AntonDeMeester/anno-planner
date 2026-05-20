@@ -35,7 +35,7 @@ export function IslandAssignmentList({ island, showTitle = true }: { island: Isl
           const stepLabel = assignment.mode === "partial" ? `${assignment.stepIds.length}/${totalSteps} steps` : "Full chain";
 
           return (
-            <li key={assignment.id} className="island-assignments__item">
+            <li key={assignment.id} className="panel-row panel-row--card island-assignments__item">
               <GoodsIcon goodName={outputGood} />
               <div className="island-assignments__text">
                 <span className="island-assignments__name">{outputGood}</span>
@@ -45,7 +45,7 @@ export function IslandAssignmentList({ island, showTitle = true }: { island: Isl
               </div>
               <button
                 type="button"
-                className="island-assignments__remove"
+                className="ui-btn ui-btn--danger island-assignments__remove"
                 onClick={() => removeAssignment(assignment.id)}
                 aria-label={`Remove ${outputGood} (${chain.name})`}
               >

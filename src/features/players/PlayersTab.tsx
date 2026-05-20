@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { usePlannerActions, usePlannerSession } from "../../state";
+import { CheckIcon, EditIcon } from "../../ui/icons";
 
 import "./playersTab.css";
 
@@ -21,7 +22,7 @@ export function PlayersTab() {
         {session.players.map((player) => {
           const isEditing = effectiveEditingPlayerId === player.id;
           return (
-            <li key={player.id} className="players-tab__item">
+            <li key={player.id} className="panel-row panel-row--card players-tab__item">
               <label className="players-tab__swatch-control">
                 <span className="sr-only">{`Color for ${player.name}`}</span>
                 <input type="color" value={player.color} onChange={(event) => updatePlayer(player.id, { color: event.target.value })} />
@@ -37,7 +38,7 @@ export function PlayersTab() {
               />
               <button
                 type="button"
-                className="players-tab__icon-btn"
+                className="ui-btn ui-btn--icon players-tab__icon-btn"
                 aria-label={isEditing ? `Save ${player.name}` : `Edit ${player.name}`}
                 onClick={() => {
                   if (isEditing) {
@@ -56,7 +57,7 @@ export function PlayersTab() {
               </button>
               <button
                 type="button"
-                className="players-tab__remove"
+                className="ui-btn ui-btn--danger players-tab__remove"
                 onClick={() => removePlayer(player.id)}
                 aria-label={`Remove ${player.name}`}
               >
@@ -68,7 +69,7 @@ export function PlayersTab() {
       </ul>
       <button
         type="button"
-        className="players-tab__btn players-tab__add-row"
+        className="ui-btn ui-btn--primary players-tab__btn players-tab__add-row"
         onClick={() => {
           addPlayer("New player", "#c9a227");
           setEditingPlayerId(null);
@@ -79,22 +80,5 @@ export function PlayersTab() {
         Add player
       </button>
     </section>
-  );
-}
-
-function EditIcon() {
-  return (
-    <svg className="players-tab__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
-      <path d="M3 11.7 3.6 9l6.9-6.9 2.4 2.4L6 11.4l-3 .3Z" />
-      <path d="M2.5 13.2h10.8" />
-    </svg>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg className="players-tab__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
-      <path d="m3.2 8.4 2.8 2.8 6.8-6.8" />
-    </svg>
   );
 }

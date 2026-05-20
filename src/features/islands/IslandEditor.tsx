@@ -2,6 +2,7 @@ import { useMemo } from "react";
 
 import type { Island } from "../../domain/model";
 import { usePlannerActions, usePlannerSession } from "../../state";
+import { BackIcon } from "../../ui/icons";
 import { SelectPopover, type SelectPopoverOption } from "../../ui/SelectPopover";
 import { playerOwnerOptions } from "../players/playerSelectOptions";
 import { SupplyChainPanel } from "../supplyChains/SupplyChainPanel";
@@ -43,11 +44,12 @@ export function IslandEditor({ island }: IslandEditorProps) {
       <header className="island-editor__header">
         <button
           type="button"
-          className="island-editor__back"
+          className="ui-btn island-editor__back"
           onClick={() => selectIslandToggleEditor(island.id)}
           aria-label="Back to all islands"
         >
-          ← Back
+          <BackIcon />
+          Back
         </button>
         <h3 className="island-editor__title">{island.name || "Island"}</h3>
         <span className="island-editor__region muted">{island.region}</span>
@@ -79,7 +81,7 @@ export function IslandEditor({ island }: IslandEditorProps) {
               })
             }
           />
-          <p className="muted">Add or rename players from the Players tab.</p>
+          <p className="panel-help muted">Add or rename players from the Players tab.</p>
         </fieldset>
 
         <section className="fertility-field">
@@ -99,7 +101,7 @@ export function IslandEditor({ island }: IslandEditorProps) {
           {touchingRouteSummaries.length > 0 ? (
             <ul className="island-routes__list">
               {touchingRouteSummaries.map((summary) => (
-                <li key={summary.route.id}>
+                <li key={summary.route.id} className="panel-row panel-row--card">
                   <span className="island-routes__name">{summary.route.name}</span>
                   <span className="island-routes__path">
                     {summary.fromLabel} -&gt; {summary.toLabel}
@@ -109,13 +111,13 @@ export function IslandEditor({ island }: IslandEditorProps) {
               ))}
             </ul>
           ) : (
-            <p className="muted">No trade routes use this island yet.</p>
+            <p className="panel-help muted">No trade routes use this island yet.</p>
           )}
         </section>
 
         <button
           type="button"
-          className="island-editor__remove-island"
+          className="ui-btn ui-btn--danger island-editor__remove-island"
           onClick={() => {
             if (
               window.confirm(

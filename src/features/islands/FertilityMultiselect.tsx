@@ -1,8 +1,11 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { FERTILITIES_BY_REGION, sortFertilityIdsForDisplay, type FertilityEntry } from "../../data/fertilities/catalog";
 import type { Region } from "../../domain/model";
+import { CheckIcon, CloseIcon } from "../../ui/icons";
+import { useAnchoredPopover } from "../../ui/useAnchoredPopover";
+import { FertilityIcon } from "./FertilityIcon";
 
 type FertilityMultiselectProps = {
   label: string;
@@ -11,35 +14,12 @@ type FertilityMultiselectProps = {
   onToggle: (id: string) => void;
 };
 
-function smallGlyph(label: string): string {
-  const ch = label.trim().charAt(0);
-  return ch ? ch.toUpperCase() : "?";
-}
-
-function FertilityIconSm({ entry }: { entry: FertilityEntry }) {
-  const [broken, setBroken] = useState(false);
-  if (broken) {
-    return (
-      <span className="fertility-ms__icon fertility-ms__icon--fallback" aria-hidden="true">
-        {smallGlyph(entry.label)}
-      </span>
-    );
-  }
-  return (
-    <span className="fertility-ms__icon fertility-ms__icon--img">
-      <img src={entry.iconUrl} alt="" width={14} height={14} loading="lazy" decoding="async" onError={() => setBroken(true)} />
-    </span>
-  );
-}
-
 export function FertilityMultiselect({ label, region, selectedIds, onToggle }: FertilityMultiselectProps) {
   const [open, setOpen] = useState(false);
-  const wrapRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
   const listId = useId();
   const titleId = useId();
-  const [popoverStyle, setPopoverStyle] = useState<CSSProperties | undefined>(undefined);
 
   const entries = FERTILITIES_BY_REGION[region];
   const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds]);
@@ -60,71 +40,17 @@ export function FertilityMultiselect({ label, region, selectedIds, onToggle }: F
   }, [region, selectedIds, entries]);
 
   const menuVisible = open && orderedEntries.length > 0;
+  const closePopover = useCallback(() => setOpen(false), []);
 
-  const updatePopoverPosition = useCallback(() => {
-    const trigger = triggerRef.current;
-    if (!trigger || !open) {
-      setPopoverStyle(undefined);
-      return;
-    }
-    const r = trigger.getBoundingClientRect();
-    const gap = 6;
-    const margin = 8;
-    const maxWidth = Math.min(22 * 16, window.innerWidth - margin * 2);
-    const left = Math.max(margin, Math.min(r.left, window.innerWidth - maxWidth - margin));
-    const spaceAbove = r.top - margin;
-    const maxHeight = Math.min(22 * 16, Math.max(160, spaceAbove - gap));
-    setPopoverStyle({
-      position: "fixed",
-      zIndex: 5001,
-      left,
-      width: maxWidth,
-      bottom: window.innerHeight - r.top + gap,
-      maxHeight,
-    });
-  }, [open]);
-
-  useLayoutEffect(() => {
-    queueMicrotask(() => {
-      updatePopoverPosition();
-    });
-  }, [open, orderedEntries.length, updatePopoverPosition]);
-
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-    const onResize = () => updatePopoverPosition();
-    window.addEventListener("resize", onResize);
-    window.addEventListener("scroll", onResize, true);
-    return () => {
-      window.removeEventListener("resize", onResize);
-      window.removeEventListener("scroll", onResize, true);
-    };
-  }, [open, updatePopoverPosition]);
-
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-    const onPointerDown = (event: PointerEvent) => {
-      const target = event.target as Node;
-      if (!wrapRef.current?.contains(target) && !popoverRef.current?.contains(target)) {
-        setOpen(false);
-      }
-    };
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-      }
-    };
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
+  const popoverStyle = useAnchoredPopover({
+    visible: menuVisible,
+    triggerRef,
+    popoverRef,
+    onClose: closePopover,
+    maxWidthRem: 22,
+    maxHeightRem: 22,
+    minHeightPx: 160,
+  });
 
   const popover =
     menuVisible && typeof document !== "undefined"
@@ -136,7 +62,7 @@ export function FertilityMultiselect({ label, region, selectedIds, onToggle }: F
                   Fertilities
                 </h4>
                 <button type="button" className="fertility-ms-popover__close" onClick={() => setOpen(false)} aria-label="Close">
-                  ×
+                  <CloseIcon />
                 </button>
               </div>
               <ul
@@ -157,11 +83,11 @@ export function FertilityMultiselect({ label, region, selectedIds, onToggle }: F
                         aria-selected={isSelected}
                         onClick={() => onToggle(entry.id)}
                       >
-                        <FertilityIconSm entry={entry} />
+                        <FertilityIcon entry={entry} size="sm" />
                         <span className="fertility-ms__option-label">{entry.label}</span>
                         {isSelected ? (
                           <span className="fertility-ms__option-check" aria-hidden="true">
-                            ✓
+                            <CheckIcon />
                           </span>
                         ) : null}
                       </button>
@@ -176,13 +102,13 @@ export function FertilityMultiselect({ label, region, selectedIds, onToggle }: F
       : null;
 
   return (
-    <div className="fertility-ms" ref={wrapRef}>
+    <div className="fertility-ms">
       <div className="island-editor__section-header">
         <h4 className="island-editor__section-label">{label}</h4>
         <button
           ref={triggerRef}
           type="button"
-          className="fertility-ms__trigger"
+          className="ui-btn ui-btn--picker fertility-ms__trigger"
           aria-expanded={menuVisible}
           aria-controls={menuVisible ? listId : undefined}
           aria-haspopup="listbox"
@@ -196,10 +122,10 @@ export function FertilityMultiselect({ label, region, selectedIds, onToggle }: F
         {selectedEntries.map((entry) => (
           <li key={entry.id}>
             <button type="button" className="fertility-ms__chip" onClick={() => onToggle(entry.id)} aria-label={`Remove ${entry.label}`}>
-              <FertilityIconSm entry={entry} />
+              <FertilityIcon entry={entry} size="sm" />
               <span className="fertility-ms__chip-label">{entry.label}</span>
               <span className="fertility-ms__chip-x" aria-hidden="true">
-                ×
+                <CloseIcon />
               </span>
             </button>
           </li>

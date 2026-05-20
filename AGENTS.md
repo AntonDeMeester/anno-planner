@@ -64,4 +64,13 @@ pnpm build
 
 **Inspired** by the in-game trade-route feel, not a pixel-perfect clone. Keep **domain and reducer logic separate** from layout so panels and map framing can change without rewriting rules.
 
+### UI consistency rules
+
+- Prefer shared UI primitives over feature-local styling: use `src/ui/panel.css` tokens/classes for buttons (`ui-btn`, variants), panel rows, helper text, and empty states.
+- Use `src/ui/icons.tsx` for UI/action icons (`BackIcon`, `CloseIcon`, `CheckIcon`, `ChevronDownIcon`, `EditIcon`, `TrashIcon`). Keep game/domain imagery separate.
+- Use `GoodsIcon` for goods and `FertilityIcon` for fertility assets so image fallback behavior stays consistent.
+- Use `SelectPopover` for simple single-select fields. For custom anchored pickers/popovers, use `useAnchoredPopover` rather than duplicating positioning, outside-click, resize/scroll, and Escape handling.
+- Default to text labels for primary and destructive actions. Use icon-only actions only for compact rows, and always provide a precise `aria-label`.
+- When adding list rows or empty/helper messages, reuse the shared `panel-row`, `panel-empty`, and `panel-help` patterns unless the map surface needs a deliberately distinct treatment.
+
 If you rename this file: some tools expect **`AGENTS.md`** (plural) at the repo root; keep that name for discoverability.

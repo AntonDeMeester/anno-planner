@@ -19,7 +19,7 @@ export function MapRegionControl({ mapViewRegion, onSelectRegion }: { mapViewReg
             aria-selected={mapViewRegion === region}
             aria-label={`${region} map`}
             title={region}
-            className={`map-region-toggle__btn ${mapViewRegion === region ? "is-active" : ""}`}
+            className={`ui-btn ui-btn--icon map-region-toggle__btn ${mapViewRegion === region ? "is-active" : ""}`}
             onClick={() => onSelectRegion(region)}
           >
             <img src={REGION_TAB_ICONS[region]} alt="" className="map-region-toggle__icon" width={28} height={28} draggable={false} />

@@ -5,18 +5,6 @@
   min-height: 0;
 }
 
-.players-tab__btn,
-.players-tab__remove {
-  font: inherit;
-  font-size: 0.74rem;
-  padding: 0.35rem 0.55rem;
-  border-radius: 4px;
-  border: 1px solid rgba(201, 162, 72, 0.28);
-  background: rgba(8, 10, 16, 0.6);
-  color: #d8dce4;
-  cursor: pointer;
-}
-
 .players-tab__add-row {
   align-self: flex-start;
 }
@@ -36,10 +24,6 @@
   grid-template-columns: auto minmax(0, 1fr) auto auto;
   gap: 0.5rem;
   align-items: end;
-  padding: 0.45rem 0.55rem;
-  border: 1px solid rgba(201, 162, 72, 0.16);
-  border-radius: 5px;
-  background: rgba(8, 10, 16, 0.45);
 }
 
 .players-tab__item label {
@@ -93,14 +77,6 @@
   width: 2rem;
   height: 2rem;
   align-self: end;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  border: 1px solid rgba(201, 162, 72, 0.28);
-  background: rgba(8, 10, 16, 0.6);
-  color: #d8dce4;
-  cursor: pointer;
 }
 
 .players-tab__icon-btn:hover {

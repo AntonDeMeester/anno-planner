@@ -89,7 +89,7 @@ export function TradeRoutesTab() {
       )}
       {session.islands.length < 2 ? (
         <section className="panel-card panel-card--muted">
-          <p className="muted">Add at least two islands on the map to build trade routes.</p>
+          <p className="panel-help muted">Add at least two islands on the map to build trade routes.</p>
         </section>
       ) : null}
     </div>

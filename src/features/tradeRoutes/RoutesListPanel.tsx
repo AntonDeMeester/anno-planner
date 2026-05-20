@@ -1,6 +1,7 @@
 import type { Dispatch, SetStateAction } from "react";
 
 import { MAX_DISTINCT_ROUTE_GOODS, type Island, type Player, type TradeRoute } from "../../domain/model";
+import { TrashIcon } from "../../ui/icons";
 import { SelectPopover, type SelectPopoverOption } from "../../ui/SelectPopover";
 import {
   sortedIslandOptions,
@@ -96,18 +97,6 @@ function itemOptionsFromLabels(labels: string[]): SelectPopoverOption[] {
   ];
 }
 
-function RemoveIcon() {
-  return (
-    <svg className="trade-routes-tab__action-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
-      <path d="M3.2 4.5h9.6" />
-      <path d="M6.3 4.5V3.2h3.4v1.3" />
-      <path d="M4.5 6.1 5 13h6l.5-6.9" />
-      <path d="M6.8 7.6v3.6" />
-      <path d="M9.2 7.6v3.6" />
-    </svg>
-  );
-}
-
 export function RoutesListPanel({
   allRouteSummaries,
   islands,
@@ -146,7 +135,11 @@ export function RoutesListPanel({
         per route).
       </p>
       <div className="trade-routes-tab__toolbar">
-        <button type="button" className="trade-routes-tab__btn-primary trade-routes-tab__btn-primary--compact" onClick={onOpenNew}>
+        <button
+          type="button"
+          className="ui-btn ui-btn--primary trade-routes-tab__btn-primary trade-routes-tab__btn-primary--compact"
+          onClick={onOpenNew}
+        >
           Add route
         </button>
         {allRouteSummaries.length > 0 ? (
@@ -186,15 +179,15 @@ export function RoutesListPanel({
       </div>
 
       {allRouteSummaries.length === 0 ? (
-        <p className="muted">No routes yet.</p>
+        <p className="panel-help muted">No routes yet.</p>
       ) : routeSummaries.length === 0 ? (
-        <p className="muted">No routes match the selected filters.</p>
+        <p className="panel-help muted">No routes match the selected filters.</p>
       ) : (
         <ul className="trade-routes-tab__route-list">
           {routeSummaries.map((summary) => (
             <li
               key={summary.route.id}
-              className="trade-routes-tab__route-row"
+              className="panel-row panel-row--compact panel-row--selectable trade-routes-tab__route-row"
               onMouseEnter={() => onSetHoveredRoute(summary.route.id)}
               onMouseLeave={() => onSetHoveredRoute(null)}
             >
@@ -223,11 +216,11 @@ export function RoutesListPanel({
               </button>
               <button
                 type="button"
-                className="trade-routes-tab__icon-action trade-routes-tab__icon-action--danger"
+                className="ui-btn ui-btn--icon ui-btn--danger trade-routes-tab__icon-action trade-routes-tab__icon-action--danger"
                 onClick={() => onRemoveRoute(summary.route.id)}
                 aria-label={`Remove ${summary.route.name}`}
               >
-                <RemoveIcon />
+                <TrashIcon />
               </button>
             </li>
           ))}

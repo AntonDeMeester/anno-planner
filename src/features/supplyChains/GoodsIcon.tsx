@@ -2,17 +2,17 @@ import { useState } from "react";
 
 import { goodsIconPath } from "../../lib/goodsIcons";
 
-type GoodsIconSize = "sm" | "md";
+type GoodsIconSize = "sm" | "md" | "lg";
 
-export function GoodsIcon({ goodName, size = "md" }: { goodName: string; size?: GoodsIconSize }) {
+export function GoodsIcon({ goodName, size = "md", title = goodName }: { goodName: string; size?: GoodsIconSize; title?: string }) {
   const [broken, setBroken] = useState(false);
   const iconUrl = goodsIconPath(goodName);
-  const sizeClass = size === "sm" ? "goods-icon--sm" : "";
+  const sizeClass = size === "sm" ? "goods-icon--sm" : size === "lg" ? "goods-icon--lg" : "";
 
   if (broken) {
-    const ch = goodName.trim().charAt(0);
+    const ch = title.trim().charAt(0);
     return (
-      <span className={`goods-icon goods-icon--fallback ${sizeClass}`} aria-hidden="true" title={goodName}>
+      <span className={`goods-icon goods-icon--fallback ${sizeClass}`} aria-hidden="true" title={title}>
         {ch ? ch.toUpperCase() : "?"}
       </span>
     );
@@ -21,7 +21,7 @@ export function GoodsIcon({ goodName, size = "md" }: { goodName: string; size?: 
     <img
       src={iconUrl}
       alt=""
-      title={goodName}
+      title={title}
       className={`goods-icon ${sizeClass}`}
       loading="lazy"
       decoding="async"

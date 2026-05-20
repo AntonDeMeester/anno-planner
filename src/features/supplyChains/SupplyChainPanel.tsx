@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { PLANNER_SUPPLY_CHAINS } from "../../data/supplyChains/plannerChains";
 import type { PopulationTier, Region, SupplyChain } from "../../domain/model";
 import { usePlannerActions, usePlannerSession, usePlannerUi } from "../../state";
-import { filterProducibleSupplyChains, filterSupplyChains } from "./supplyChainSelection";
+import { CloseIcon } from "../../ui/icons";
+import { useAnchoredPopover } from "../../ui/useAnchoredPopover";
 import { GoodsIcon } from "./GoodsIcon";
+import { filterProducibleSupplyChains, filterSupplyChains } from "./supplyChainSelection";
 
 const TIER_ORDER_BY_REGION: Record<Region, PopulationTier[]> = {
   Latium: ["Liberti", "Plebeians", "Equites", "Patricians"],
@@ -21,7 +23,6 @@ export function SupplyChainPanel() {
   const popoverRef = useRef<HTMLDivElement>(null);
   const listId = useId();
   const titleId = useId();
-  const [popoverStyle, setPopoverStyle] = useState<CSSProperties | undefined>(undefined);
 
   const selectedIsland = session.islands.find((island) => island.id === selectedIslandId) ?? null;
 
@@ -66,9 +67,7 @@ export function SupplyChainPanel() {
         ? [...TIER_ORDER_BY_REGION[region], "Infrastructure"]
         : [...TIER_ORDER_BY_REGION.Latium, ...TIER_ORDER_BY_REGION.Albion, "Infrastructure"];
 
-    return orderedTiers
-      .map((tier) => ({ tier, chains: byTier.get(tier) ?? [] }))
-      .filter((group) => group.chains.length > 0);
+    return orderedTiers.map((tier) => ({ tier, chains: byTier.get(tier) ?? [] })).filter((group) => group.chains.length > 0);
   }, [filteredChains, selectedIsland?.region]);
 
   const applyAssignment = (chain: SupplyChain) => {
@@ -81,71 +80,15 @@ export function SupplyChainPanel() {
   };
 
   const visible = open && groupedChains.length > 0;
+  const closePopover = useCallback(() => setOpen(false), []);
 
-  const updatePopoverPosition = useCallback(() => {
-    const trigger = triggerRef.current;
-    if (!trigger || !visible) {
-      setPopoverStyle(undefined);
-      return;
-    }
-    const rect = trigger.getBoundingClientRect();
-    const gap = 6;
-    const margin = 8;
-    const maxWidth = Math.min(24 * 16, window.innerWidth - margin * 2);
-    const left = Math.max(margin, Math.min(rect.left, window.innerWidth - maxWidth - margin));
-    const spaceAbove = rect.top - margin;
-    const maxHeight = Math.min(28 * 16, Math.max(180, spaceAbove - gap));
-    setPopoverStyle({
-      position: "fixed",
-      zIndex: 5001,
-      left,
-      width: maxWidth,
-      bottom: window.innerHeight - rect.top + gap,
-      maxHeight,
-    });
-  }, [visible]);
-
-  useLayoutEffect(() => {
-    queueMicrotask(() => {
-      updatePopoverPosition();
-    });
-  }, [visible, groupedChains.length, updatePopoverPosition]);
-
-  useEffect(() => {
-    if (!visible) {
-      return;
-    }
-    const onResize = () => updatePopoverPosition();
-    window.addEventListener("resize", onResize);
-    window.addEventListener("scroll", onResize, true);
-    return () => {
-      window.removeEventListener("resize", onResize);
-      window.removeEventListener("scroll", onResize, true);
-    };
-  }, [visible, updatePopoverPosition]);
-
-  useEffect(() => {
-    if (!visible) {
-      return;
-    }
-    const onPointerDown = (event: PointerEvent) => {
-      const target = event.target as Node;
-      if (!triggerRef.current?.contains(target) && !popoverRef.current?.contains(target)) {
-        setOpen(false);
-      }
-    };
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-      }
-    };
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [visible]);
+  const popoverStyle = useAnchoredPopover({
+    visible,
+    triggerRef,
+    popoverRef,
+    onClose: closePopover,
+    maxHeightRem: 28,
+  });
 
   const popover =
     visible && typeof document !== "undefined"
@@ -157,7 +100,7 @@ export function SupplyChainPanel() {
                   Add production
                 </h4>
                 <button type="button" className="production-picker-popover__close" onClick={() => setOpen(false)} aria-label="Close">
-                  ×
+                  <CloseIcon />
                 </button>
               </div>
               <div id={listId} className="production-picker-popover__list" role="listbox" aria-label="Production chains">
@@ -200,7 +143,7 @@ export function SupplyChainPanel() {
       <button
         ref={triggerRef}
         type="button"
-        className="production-picker__trigger"
+        className="ui-btn ui-btn--picker production-picker__trigger"
         aria-expanded={visible}
         aria-controls={visible ? listId : undefined}
         aria-haspopup="listbox"
@@ -210,7 +153,7 @@ export function SupplyChainPanel() {
         {selectedIsland ? (groupedChains.length === 0 ? "All production assigned" : "+ Add production") : "Open an island first"}
       </button>
       {groupedChains.length === 0 ? (
-        <p className="muted production-picker__hint">
+        <p className="panel-help muted production-picker__hint">
           {selectedIsland ? "All chains for this region are already assigned to this island." : "Open an island to pick production chains."}
         </p>
       ) : null}

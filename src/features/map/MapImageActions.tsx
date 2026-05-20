@@ -36,13 +36,17 @@ export function MapImageActions({
           />
           <button
             type="button"
-            className="map-board__action-btn map-board__action-btn--primary"
+            className="ui-btn ui-btn--primary map-board__action-btn map-board__action-btn--primary"
             onClick={() => mapFileInputRef.current?.click()}
           >
             Choose map image
           </button>
           {mapImageUrl ? (
-            <button type="button" className="map-board__action-btn map-board__action-btn--ghost" onClick={onClearMapImage}>
+            <button
+              type="button"
+              className="ui-btn ui-btn--ghost map-board__action-btn map-board__action-btn--ghost"
+              onClick={onClearMapImage}
+            >
               Remove image
             </button>
           ) : null}

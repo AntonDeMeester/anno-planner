@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 
+import { CheckIcon, ChevronDownIcon } from "./icons";
 import "./selectPopover.css";
 
 export type SelectPopoverOption = {
@@ -19,7 +20,15 @@ type SelectPopoverProps = {
   className?: string;
 };
 
-export function SelectPopover({ label, value, options, onChange, disabled = false, placeholder = "Select...", className }: SelectPopoverProps) {
+export function SelectPopover({
+  label,
+  value,
+  options,
+  onChange,
+  disabled = false,
+  placeholder = "Select...",
+  className,
+}: SelectPopoverProps) {
   const [open, setOpen] = useState(false);
   const listId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -76,7 +85,7 @@ export function SelectPopover({ label, value, options, onChange, disabled = fals
       >
         <span className="select-popover__value">{selected?.content ?? selected?.label ?? placeholder}</span>
         <span className="select-popover__chevron" aria-hidden="true">
-          ▾
+          <ChevronDownIcon />
         </span>
         <span className="sr-only">
           {label}: {selected?.label ?? placeholder}
@@ -107,7 +116,7 @@ export function SelectPopover({ label, value, options, onChange, disabled = fals
                           <span className="select-popover__option-main">{option.content ?? option.label}</span>
                           {selectedOption ? (
                             <span className="select-popover__option-check" aria-hidden="true">
-                              ✓
+                              <CheckIcon />
                             </span>
                           ) : null}
                         </button>

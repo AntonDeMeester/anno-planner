@@ -8,6 +8,33 @@
 
   /* Fallback when `.planner-shell__stage` is not an ancestor (e.g. tests). */
   --map-disk-max: min(76svh, 92vmin);
+  --ui-bg-strong: rgba(6, 8, 12, 0.75);
+  --ui-bg-panel: rgba(12, 16, 24, 0.65);
+  --ui-bg-row: rgba(8, 10, 16, 0.55);
+  --ui-bg-row-subtle: rgba(6, 8, 12, 0.45);
+  --ui-bg-hover: rgba(201, 162, 72, 0.12);
+  --ui-bg-active: rgba(201, 162, 72, 0.16);
+  --ui-bg-danger: rgba(80, 24, 24, 0.26);
+  --ui-border-subtle: rgba(201, 162, 72, 0.18);
+  --ui-border-control: rgba(201, 162, 72, 0.28);
+  --ui-border-strong: rgba(201, 162, 72, 0.5);
+  --ui-border-danger: rgba(220, 110, 110, 0.48);
+  --ui-text: #e8eef5;
+  --ui-text-soft: #d8dce4;
+  --ui-text-muted: #aeb6c2;
+  --ui-text-heading: #e8dcc4;
+  --ui-text-accent: #f1d68a;
+  --ui-text-danger: #f2b8b8;
+  --ui-gold: #c9a227;
+  --ui-radius-sm: 4px;
+  --ui-radius-md: 6px;
+  --ui-radius-lg: 8px;
+  --ui-radius-pill: 999px;
+  --ui-focus-ring: 2px solid rgba(201, 162, 72, 0.65);
+  --ui-shadow-popover: 0 14px 34px rgba(0, 0, 0, 0.45);
+  --ui-shadow-popover-strong:
+    0 8px 32px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 /*
